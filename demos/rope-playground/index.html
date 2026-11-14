@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><title>UF850 + 绳子 · 物理 Playground</title>
+  <link rel="stylesheet" href="./review.css?v=paper-controls-r3">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/postprocessing/Pass.js":"./vendor/Pass.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","@sparkjsdev/spark":"./vendor/spark.module.js"}}</script>
+</head>
+<body>
+  <header class="topbar"><div><h1>UF850 <span>绳子物理 Playground</span></h1></div><strong class="offline-badge">虚拟物理推演，不控制真机</strong></header>
+  <main class="workspace">
+    <section class="view-panel" aria-label="三维场景与显示设置">
+      <nav class="view-tools" aria-label="三维观察设置">
+        <label>Gaussian 分组 <select id="display-group"><option value="full">完整</option><option value="robot">机械臂</option><option value="environment">环境</option></select></label>
+        <label>机器人 <select id="render-mode"><option value="gs">Gaussian</option><option value="mesh">URDF Mesh</option><option value="overlay">GS + Mesh 叠加</option></select></label>
+        <button id="zed-view">已校色 ZED 视角</button>
+        <label><input type="checkbox" id="rope-visible" checked> 绳子 Gaussian</label>
+        <label><input type="checkbox" id="particles-visible"> 物理点</label>
+        <label title="最近查询子集的数值缓冲，非实测粒子半径"><input type="checkbox" id="contact-shell" disabled> 接触缓冲球</label>
+        <label title="独立显示夹爪本体、连杆与两指"><input type="checkbox" id="gripper-mesh" disabled> 夹爪 Mesh</label>
+        <label title="W桌面、B基座、F法兰、ZED光学坐标系"><input type="checkbox" id="axes" checked> 坐标轴 W · B · F · ZED</label>
+        <label><input type="checkbox" id="bbox"> 扫描分组 bbox</label>
+      </nav>
+      <p class="navigation-hint"><mark>WASD 前后左右 · Q/E 升降 · Shift 加速</mark></p>
+      <div id="loading" role="status">正在读取视觉资产…</div>
+      <div id="viewport" tabindex="0" aria-label="三维场景，自由视角，鼠标转向，WASD和QE移动"></div>
+      <div id="legacy-view-controls" hidden inert aria-hidden="true">
+        <select id="navigation"><option value="walk" selected>自由视角</option></select>
+        <select id="binding-candidate"><option value="author_bbox_baseline">作者 bbox 基线候选</option></select>
+        <button id="rope-closeup">绳子近景</button><button id="overview">全机器人总览</button><button id="frames-overview">坐标系总览</button>
+        <select id="rope-orientation"><option value="rotation" selected>随形旋转（修正）</option><option value="fixed">固定朝向（旧版对照）</option></select>
+        <input type="checkbox" id="environment" checked><span id="environment-label"></span><input type="checkbox" id="unknown">
+        <button id="static-reference">完整静态参考</button><label id="candidate-label"><select id="candidate"><option value="author_bbox">作者 bbox 规则</option><option value="conservative_support">保守 SAM 支持</option></select></label>
+        <span id="view-label"></span><span id="group-badge"></span><span id="binding-badge"></span><div id="scene-stats"></div><p id="scope-note"></p><p id="binding-note"></p>
+        <div id="touch-pad" hidden><button data-key="KeyW">前</button><button data-key="KeyA">左</button><button data-key="KeyS">后</button><button data-key="KeyD">右</button><button data-key="KeyQ">上</button><button data-key="KeyE">下</button></div>
+      </div>
+    </section>
+    <aside class="control-panel" aria-label="仿Studio的虚拟物理控制面板">
+      <section class="simulation-panel" aria-label="绳子模型控制">
+ <label>运行模式 <select id="simulation-mode" disabled><option value="physics" selected>自由物理控制</option><option value="replay">保存预测回放</option></select></label>
+ <div class="simulation-actions"><button id="simulation-reset" disabled>重置接触初态</button><button id="simulation-play" disabled>开始</button><button id="simulation-pause" disabled>暂停</button></div>
+ <input id="replay-timeline" type="range" min="0" max="150" step="1" value="0" disabled aria-label="保存预测帧">
+ <output id="simulation-time">等待模型连接</output><p id="simulation-note" role="status" aria-live="polite">正在加载虚拟物理模型；夹爪开合需等待后端报告接触能力。</p><p id="teleop-hint">短按自动执行一次；长按连续点动，松手停止。仅作用于虚拟模型。</p><p id="simulation-error" role="alert" hidden></p>
+ </section><div class="panel-heading"><div><h2>Virtual Live Control</h2><span id="virtual-state" class="state">虚拟 Ready</span></div><button id="stop" class="stop">STOP <small>暂停虚拟物理推进</small></button></div>
+      <div class="initial-row"><button id="initial">Initial Position <small>接触一致运行初态</small></button><span class="virtual-only">虚拟目标经物理模型推进</span></div>
+      <label class="speed-label">Speed <output id="speed-label">100%</output><input id="speed" type="range" min="1" max="100" value="100" aria-label="虚拟运动速度"></label>
+      <section class="joints-section"><div class="section-title"><h3>Joint Motion</h3><label>步进 <select id="joint-step"><option value="0.5">0.5°</option><option value="1" selected>1°</option><option value="5">5°</option></select></label></div><div id="joint-controls"></div></section>
+      <section class="cartesian-section">
+        <div class="section-title"><h3>TCP 笛卡尔点动</h3><select id="cartesian-frame" aria-label="笛卡尔坐标系"><option value="base">基座 B</option><option value="world">桌面 W</option></select></div>
+        <div class="cartesian-steps"><label>平移 <select id="translation-step" aria-label="平移步长"><option value="1">1 mm</option><option value="5">5 mm</option><option value="10" selected>10 mm</option></select></label><label>旋转 <select id="rotation-step" aria-label="旋转步长"><option value="0.5">0.5°</option><option value="1">1°</option><option value="5" selected>5°</option></select></label></div>
+        <div id="cartesian-controls"></div>
+        <p>沿所选轴设置 TCP 目标；旋转目标保持 TCP 位置。读数为 RPY（ZYX）。XYZ沿TCP直线平移；RX／RY／RZ固定TCP位置旋转。服务端逐步IK并遵守关节限速，受限时缩小／拒绝该步。</p>
+        <p id="cartesian-message" role="status" aria-live="polite">仅控制虚拟机器人；逆运动学未收敛时保留原目标。</p>
+      </section>
+      <section class="gripper-section"><div class="section-title"><h3>Gripper</h3><span id="gripper-value">—</span></div><div class="gripper-row"><button id="gripper-less">−</button><input id="gripper" type="range" min="0" max="0.85" step="0.001" aria-label="虚拟夹爪驱动角"><button id="gripper-more">＋</button></div><p id="gripper-note">等待后端报告夹爪 mesh 接触能力；保存预测回放保持0.732 rad。</p></section>
+      <section class="pose-section"><h3>法兰 · W 坐标</h3><div id="flange-pose">—</div><h3 style="margin-top:14px">名义 TCP · W（URDF）</h3><div id="tcp-pose">—</div><p>浏览器 FK＋服务器物理状态 · 名义工具参考，未标定接触点 · 米制新 W</p></section>
+      <details class="provenance"><summary>相机构图诊断</summary><pre id="camera-debug" style="font:10px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere">等待构图</pre></details><details class="provenance"><summary>参考、颜色与适用范围</summary><p>绳子为独立扫描原色完整SH3，未通过ZED校色验证，不使用env05增益。物理模型采用同一5秒互动拟合；时间后缀可见轨迹平均误差约19.4mm，不等于任意动作泛化验证。</p><p id="runtime-scope">等待虚拟后端能力；当前尚未确认松手／重抓。</p><p id="reference-note">加载参考来源…</p><p>环境和机器人 Gaussian 均使用通过静态区域 gate 的 gain_v2，保留 SH3。颜色通过不等于全局几何或动态外观通过。unknown 保留为独立资产。</p><p><a href="./asset_manifest.json" target="_blank" rel="noopener">公开资产身份清单</a></p></details>
+    </aside>
+  </main>
+  <script type="module" src="./review.js?v=public-portable-r1"></script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "websocket_url": "wss://bio-oxygen-blog-software.trycloudflare.com/socket",
+  "service": "isolated-virtual-rope-v1",
+  "availability": "Live physics requires the lab virtual simulator. Static viewing and saved replay remain available independently.",
+  "control_slots": 1,
+  "idle_release_seconds": 60,
+  "max_control_seconds": 600
+}

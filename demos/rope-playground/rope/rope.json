@@ -1,0 +1,229 @@
+{
+  "schema": "rope_playground.assets.v1",
+  "rows": 21625,
+  "gaussian_count": 21625,
+  "N": 2608,
+  "object_count": 2608,
+  "k": 16,
+  "frames": 151,
+  "frame_id": "workcell_20261112T212614Z/W",
+  "units": "metre",
+  "assets": {
+    "ply": {
+      "url": "rope_W_SH3.ply",
+      "sha256": "e58024b0de64a57821f00a084d7ec711d9608702410973c363e1b20232208114",
+      "bytes": 5104976,
+      "shape": [
+        21625,
+        59
+      ],
+      "dtype": "binary_little_endian PLY float32",
+      "count": 21625
+    },
+    "x_ref": {
+      "url": "x_ref.f32",
+      "sha256": "d2e1607b5a1776eae731ba59c73df160fb20f191fa34e03e332852363c487999",
+      "bytes": 31296,
+      "shape": [
+        2608,
+        3
+      ],
+      "dtype": "float32",
+      "count": 2608
+    },
+    "gs_ref": {
+      "url": "gs_ref.f32",
+      "sha256": "179e0077910f78dfd321f5b49a0c0a3b7c8e20d2585a96b77c1ff4601e03ef07",
+      "bytes": 259500,
+      "shape": [
+        21625,
+        3
+      ],
+      "dtype": "float32",
+      "count": 21625
+    },
+    "binding_indices": {
+      "url": "binding_indices.u32",
+      "sha256": "498a6595443985d2a4f4f0f56b31c32cd8da14aa836397e9d8617e5a69795759",
+      "bytes": 1384000,
+      "shape": [
+        21625,
+        16
+      ],
+      "dtype": "uint32",
+      "count": 21625
+    },
+    "binding_weights": {
+      "url": "binding_weights.f32",
+      "sha256": "00034ab4f32f6efeb3ea6b1e86cfa668ab0fd39ebefa0c53f223024451b28c18",
+      "bytes": 1384000,
+      "shape": [
+        21625,
+        16
+      ],
+      "dtype": "float32",
+      "count": 21625
+    },
+    "particle_relations": {
+      "url": "particle_relations.u32",
+      "sha256": "d7d7fc802681062530a0f058d127da97732e94b680f9261f923ce5a166042fc0",
+      "bytes": 83456,
+      "shape": [
+        2608,
+        8
+      ],
+      "dtype": "uint32",
+      "count": 2608
+    },
+    "object_sequence": {
+      "url": "object_sequence.f32",
+      "sha256": "d44a0a0c42eed7638181b6a1f31afb7fa3a6e88e586d25cee93551a7f815c55c",
+      "bytes": 4725696,
+      "shape": [
+        151,
+        2608,
+        3
+      ],
+      "dtype": "float32",
+      "count": 151
+    },
+    "gs_sequence": {
+      "url": "gs_sequence.f32",
+      "sha256": "698ec3d6ee2877785f3111946dd4798593626ebb0a392d37e83628b117b8d93d",
+      "bytes": 39184500,
+      "shape": [
+        151,
+        21625,
+        3
+      ],
+      "dtype": "float32",
+      "count": 151
+    },
+    "particle_ids": {
+      "url": "particle_ids.i32",
+      "sha256": "6e3fbca35b1d7363110b20e645a5d8357ed91a9b73934fb463a26fca3354baa4",
+      "bytes": 10432,
+      "shape": [
+        2608
+      ],
+      "dtype": "int32",
+      "count": 2608
+    },
+    "gaussian_source_ids": {
+      "url": "gaussian_source_ids.u32",
+      "sha256": "9111613788207af0fc53fd9bc61075473e85c6cea6a556faf667342f9323b63f",
+      "bytes": 86500,
+      "shape": [
+        21625
+      ],
+      "dtype": "uint32",
+      "count": 21625
+    },
+    "motion": {
+      "url": "motion.json",
+      "sha256": "fadac62514d741c2f741dbb0bedade75f24ca279078d093c76da9cb94cd64cff",
+      "bytes": 65992,
+      "shape": [
+        151
+      ],
+      "dtype": "JSON",
+      "count": 151
+    },
+    "object_sequence_frame0": {
+      "url": "object_sequence_frame0.f32",
+      "sha256": "d2e1607b5a1776eae731ba59c73df160fb20f191fa34e03e332852363c487999",
+      "bytes": 31296,
+      "shape": [
+        1,
+        2608,
+        3
+      ],
+      "dtype": "float32LE"
+    },
+    "gs_sequence_frame0": {
+      "url": "gs_sequence_frame0.f32",
+      "sha256": "179e0077910f78dfd321f5b49a0c0a3b7c8e20d2585a96b77c1ff4601e03ef07",
+      "bytes": 259500,
+      "shape": [
+        1,
+        21625,
+        3
+      ],
+      "dtype": "float32LE"
+    }
+  },
+  "reference": {
+    "q0": [
+      -0.112735,
+      -1.266263,
+      -1.372486,
+      -0.14183,
+      -0.158093,
+      -1.652468
+    ],
+    "q_rad": [
+      -0.112735,
+      -1.266263,
+      -1.372486,
+      -0.14183,
+      -0.158093,
+      -1.652468
+    ],
+    "drive_joint_rad": 0.732,
+    "gripper_UI": 118,
+    "x_ref_sha256": "716dde6a031ee4693a2ba92b10e50b273825d32bb6af300ec4c6bfcf68c529a6",
+    "binding_sha256": "b413c27d41527049c7747e098cb17caf5bcb3efab9b1c70c7ee9045c9dacd48d",
+    "source_frame_index": 861,
+    "image_timestamp_ns": "1794534898028312834"
+  },
+  "colour": {
+    "mapping_application_count": 0,
+    "validated_mapping": false,
+    "gain": [
+      1,
+      1,
+      1
+    ],
+    "bias": [
+      0,
+      0,
+      0
+    ],
+    "env05_gain_forbidden": true,
+    "rejected_rope_gain_forbidden": true,
+    "SH_degree": 3,
+    "SH_frame": "W",
+    "SH_direction": "unit camera-to-Gaussian in W, evaluate all16 real bases; lower clamp max(rgb+.5,0)",
+    "fixed_ZED_RGB_used": false
+  },
+  "geometry": {
+    "already_in_W": true,
+    "H_and_F_applied_before_export": true,
+    "reapply_H": false,
+    "reapply_F": false,
+    "covariance_source": "corrected frozen L L.T; proper rotation/log-scale factored by SVD; no covariance fit or clamp",
+    "covariance_fixed_in_default_mode": true,
+    "SH_fixed_in_default_mode": true
+  },
+  "binding": {
+    "mode": "kaifeng_centres",
+    "reference_based": true,
+    "incremental": false,
+    "particle_relations": 8,
+    "Gaussian_neighbours": 16,
+    "formula": "mu_t=sum_j w_gj*(R_j(t)*(mu_ref-x_ref_j)+x_t_j), R_j(t) from eight reference-neighbour SVD; covariance and SH reference fixed",
+    "translation_only_formula": "mu_ref+sum_j w_gj*(x_t_j-x_ref_j)",
+    "translation_only_is_approximation": true,
+    "recorded_replay_use": "gs_sequence for exact original binding; object_sequence alone needs local R as above",
+    "weight_float32_row_sum_max_error": 1.1920928955078125e-07
+  },
+  "limitations": [
+    "User adopted corrected registration; strict numeric registration gates still fail.",
+    "GS table offsets retained: visual GS not independently capped physical prior.",
+    "No new colour calibration accepted. Native rope colour retained; env05 mapping must remain independent.",
+    "Material end identity/axial roll remain uncertain.",
+    "GS sequence covers only the original recorded interaction; new controls need actual model simulation."
+  ],
+  "hardware_access": false,
+  "GPU_access": false
+}

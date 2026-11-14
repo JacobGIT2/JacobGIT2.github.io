@@ -1,0 +1,55 @@
+{
+  "schema": "rope_replay.rotation_aware_visual_derivative.v1",
+  "frames": 151,
+  "gaussians": 21625,
+  "readme": "Q_g only xyzw. Compose Q_g*q_ref and preserve scales/opacity. Evaluate current W fullSH with Q_g.T*d. Do not apply dynamic Q twice, H/F again, or env05 gains to rope. No means/physics changes. q/-q equivalent; shortest-path SLERP if interpolating. Existing Kaifeng centres-only replay remains separately preserved.",
+  "limitations": [
+    "Orientation transport is an explicit visual extension, not author default or measuredmaterialroll.",
+    "No continuumstretch/shear,covariancecap,opacityfit,SHrefit,particlebindingchange orsemanticfilter.",
+    "Selected-frame actual browser A/B and synthetic transport gates passed; no claim of perfect GS reconstruction, arbitrary deformation/roll or all-view appearance."
+  ],
+  "assets": {
+    "rotations": {
+      "filename": "quaternions_xyzw.f32",
+      "shape": [
+        151,
+        21625,
+        4
+      ],
+      "dtype": "float32LE",
+      "bytes": 52246000,
+      "sha256": "fc77b446f4e4c0b9eafaab38a6b670b1fe53606ffdd03b22467d784e528cb780"
+    },
+    "reference_quaternions": {
+      "filename": "reference_quaternions_xyzw.f32",
+      "shape": [
+        21625,
+        4
+      ],
+      "dtype": "float32LE",
+      "bytes": 346000,
+      "sha256": "94749d19f2d9dcbabce11e4998ad2e8ae99db90c939fbb1e66001283c6fb8b73"
+    },
+    "reference_scales": {
+      "filename": "reference_scales_xyz.f32",
+      "shape": [
+        21625,
+        3
+      ],
+      "dtype": "float32LE",
+      "bytes": 259500,
+      "sha256": "07b1070f1c3659ee6ee59519dc3461c120494ead3edcd736315e3d4aa154b84d"
+    },
+    "rotations_frame0": {
+      "filename": "rotations_frame0.f32",
+      "sha256": "ced7e41e2c7065d52cf790ceae2751371989a3446b233462df07f4dbe890ef5c",
+      "bytes": 346000,
+      "shape": [
+        1,
+        21625,
+        4
+      ],
+      "dtype": "float32LE"
+    }
+  }
+}

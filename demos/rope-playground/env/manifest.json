@@ -1,0 +1,928 @@
+{
+  "schema": "offline_visual_acceptance_player.v1",
+  "created_utc": "2026-11-12T22:59:58.898280+00:00",
+  "offline_only": true,
+  "frame_id": "workcell_20261112T212614Z/W",
+  "known_frame_aliases": {
+    "workcell_20261112T212614Z:W": "workcell_20261112T212614Z/W",
+    "workcell_20261112T212614Z/W": "workcell_20261112T212614Z/W"
+  },
+  "units": "metres/radians",
+  "color_mode": "gain_v2",
+  "raw_mode_offered": false,
+  "source_native_rows": 499999,
+  "source_raw_PLY_sha256": "f6a3f6ceb58e360612d4dd38ac2f8c8df7771c71c40cefddde1234967875c772",
+  "color_coefficients_sha256": "e07e9823c8aaed6c84b3e5b28b7db01e039051bcc1472fd681962f7e8d4052bc",
+  "color_acceptance_receipt_sha256": "a12813787d97b83598267b6c94c7a9985bd4ce4c37d3568d946451fd7a956495",
+  "geometry_binding_status": "bounded_covariance_only_visual_derivative;semantic_cleanup_incomplete",
+  "geometry_absolute_acceptance": false,
+  "hardware_control": false,
+  "T_world_from_base": [
+    [
+      -0.028478864027468066,
+      0.9995943795817904,
+      -0.00017496342780916235,
+      0.23301386388927178
+    ],
+    [
+      0.9995531754001814,
+      0.028479278777670414,
+      0.009076355420514538,
+      -0.442192766274196
+    ],
+    [
+      0.009077656697668881,
+      8.359904204066458e-05,
+      -0.9999587937310627,
+      -0.19757013044724586
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_world_from_normalized_sfm": [
+    [
+      0.7356896846334389,
+      0.16472100348180216,
+      0.0767011977764652,
+      0.25791791060954194
+    ],
+    [
+      -0.1731596294915883,
+      0.7325071303649848,
+      0.08777494792499722,
+      -0.1676038638323054
+    ],
+    [
+      -0.05506201451756167,
+      -0.10274088660727133,
+      0.7487775901967585,
+      0.030636023541188884
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "reference": {
+    "q6_rad": [
+      0.0002661949547473341,
+      0.0230864267796278,
+      -0.7702232003211975,
+      3.709581051225541e-07,
+      -0.7932812571525574,
+      0.00033337133936583996
+    ],
+    "q6_deg": [
+      0.015251847434698183,
+      1.3227548185104736,
+      -44.13053866146397,
+      2.1254333799692673e-05,
+      -45.45166800167369,
+      0.019100770756286106
+    ],
+    "gripper_drive_rad": 0.3979704630035804,
+    "arm_q_is_current_measured_encoder": true,
+    "scan_q_is_contemporaneous_encoder": false,
+    "gripper_drive_is_inferred": true,
+    "source_sha256": "116749a2aed44bf9893a12e8ededb43a695b81ed593f4071b62c31ae15759b28",
+    "description": "初始六关节来自本次三份一致的被动编码器读回，并与保存 Initial Position 一致；扫描当时姿态由用户回忆关联，没有同期编码器日志。夹爪 drive 由扫描几何估计，不是当前测量。"
+  },
+  "kinematics": {
+    "url": "./kinematics.json",
+    "sha256": "e3fb6f01475b5b26c9be21732588f61678bca723e3ab8472301f49f03cd4fb92"
+  },
+  "camera": {
+    "c2w": [
+      [
+        0.9983949383220616,
+        -0.04006914174320515,
+        0.0400251297668063,
+        0.18873815026398053
+      ],
+      [
+        0.055593964884066566,
+        0.5584801726824162,
+        -0.8276528304724681,
+        0.4954525722202782
+      ],
+      [
+        0.010810097194564168,
+        0.8285495522903755,
+        0.5598113800183617,
+        -0.5034340289821863
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K": [
+      [
+        1065.528564453125,
+        0.0,
+        971.564697265625
+      ],
+      [
+        0.0,
+        1065.528564453125,
+        564.2353515625
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_opencv": [
+      [
+        1065.528564453125,
+        0.0,
+        971.064697265625
+      ],
+      [
+        0.0,
+        1065.528564453125,
+        563.7353515625
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "width": 1920,
+    "height": 1080,
+    "convention": "opencv_c2w",
+    "frame_id": "workcell_20261112T212614Z/W",
+    "source_sha256": "14317c7d5919f750c869c59a61859a09f528c4ae22363056b692b2776bb2e1a2",
+    "scope": "color-pair observation agreement; notabsoluteCADsurfaceacceptance",
+    "pixel_center_rule": "reportedZEDKOpenCVpixelcenter0;GSCPUrasterizercenters.5requiresprincipal+.5"
+  },
+  "bbox": {
+    "schema": "author_bbox_UF850_adapter.v1",
+    "frame": "physical_robot_base_B_metres",
+    "min": [
+      -0.16026425868684885,
+      -0.21191629812650792,
+      0.18550000333786007
+    ],
+    "max": [
+      0.5417994732874652,
+      0.2244791352059013,
+      0.9623668766073172
+    ],
+    "strict_inside": true,
+    "moving_links": [
+      "link1",
+      "link2",
+      "link3",
+      "link4",
+      "link5",
+      "link6",
+      "xarm_gripper_base_link",
+      "left_outer_knuckle",
+      "left_finger",
+      "left_inner_knuckle",
+      "right_outer_knuckle",
+      "right_finger",
+      "right_inner_knuckle"
+    ],
+    "method": "AuthorfinalbboxfromallmovingURDFsamples,XY±0.10m,Zupper+0.10m,Zlowerunpadded",
+    "fixed_q6_rad": [
+      0.0002661949547473341,
+      0.0230864267796278,
+      -0.7702232003211975,
+      3.709581051225541e-07,
+      -0.7932812571525574,
+      0.00033337133936583996
+    ],
+    "inferred_gripper_drive_rad": 0.3979704630035804,
+    "moving_rows": 46642,
+    "static_base_bbox_min": [
+      -0.11446408091632994,
+      -0.11470940444666829,
+      -0.02
+    ],
+    "static_base_bbox_max": [
+      0.11473716242649619,
+      0.11497441095773978,
+      0.1855
+    ],
+    "static_base_rows": 19368,
+    "outside_static_rows": 433989,
+    "all_bbox_rows_assigned_nearest_link_without_distance_rejection": true,
+    "moving_distance": {
+      "n": 46642,
+      "median_m": 0.005550280051958312,
+      "p90_m": 0.013875068082655683,
+      "rms_m": 0.010383366278103313
+    },
+    "moving_farther20mm": 1883,
+    "moving_farther50mm": 253,
+    "original17viewSAM_robot_captured": 19575,
+    "original17viewSAM_robot_total": 21875,
+    "false_positive_warning": "Thebroadauthorbboxmayincluderope/cables/background;allarepreservedandflaggedfordistance/independentvisualreview,notquietlydeleted."
+  },
+  "parts": [
+    {
+      "link_name": "link_base",
+      "display_name": "静态基座/安装区域",
+      "static_link": true,
+      "gaussians": {
+        "url": "./assets/link_base.ply",
+        "sha256": "ec90eb85998acab173aa2dcdb42007a2d30dc20d060d1359d31f816c3a895345",
+        "rows": 19368,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "2d7951d2d72eea8a4f2792538fdc06603bb6cbf3266c90f67c09f31735b73b31"
+      },
+      "mesh": {
+        "url": "./assets/link_base.f32",
+        "sha256": "7a3117d63d3d320094c3998e4a33758a59437f3c3458064d8e4cac87f6ffec55",
+        "vertices": 32466,
+        "triangles": 10822,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "45c7cfc31975142401706ffd93c1a2ad3570fbe19694558c5ce75713ab07b5c7"
+      }
+    },
+    {
+      "link_name": "link1",
+      "display_name": "link1",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link1.ply",
+        "sha256": "21cdaf6ea1661a03aa69a63f5c40a1e99a12580a5ff55fc12c3fcee2355707b7",
+        "rows": 8511,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "21a17d899c9ecfd86aa649db99f187ac7db83afeb76bc38e103e4e5a150458ce"
+      },
+      "mesh": {
+        "url": "./assets/link1.f32",
+        "sha256": "a11026bcf59b7d38c9d4323a189f71a13adafd03cb1dc43aff88246cfaa5d3cd",
+        "vertices": 14958,
+        "triangles": 4986,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "4069840361c2693b5b1147da366d5ba8a49ff7ab2c52fed68e07e04e07786e3f"
+      }
+    },
+    {
+      "link_name": "link2",
+      "display_name": "link2",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link2.ply",
+        "sha256": "3cd07178ccad1a81b8bd1b6ef4c7c405f99939a95d7e3228b27fc3c1df4cf63c",
+        "rows": 7502,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "545215ef26329699552bec0c94b38d3cf8026f1bb37d60fd1b264a1f31a597b3"
+      },
+      "mesh": {
+        "url": "./assets/link2.f32",
+        "sha256": "8fb17b32c67027a10957072f6538637b00bc4a4ae13561cf89b11a7093e2b16a",
+        "vertices": 14736,
+        "triangles": 4912,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "ae2be91a991177f22dd5a12ad6533d982a9fc4f5af4749d70e2b817a312d1ed2"
+      }
+    },
+    {
+      "link_name": "link3",
+      "display_name": "link3",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link3.ply",
+        "sha256": "4c899e2436d585f6ba91472c05a02a7bae06a3b664b4b3032c64ba64f3a724ec",
+        "rows": 4512,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "b032484478f53f5f106d8255a45041e1a45fb68210994717941a25cc8a596fe9"
+      },
+      "mesh": {
+        "url": "./assets/link3.f32",
+        "sha256": "c0061082742bcbf2175bd616f60fe64c7a94feb1467ef8986e59be37a7726138",
+        "vertices": 16236,
+        "triangles": 5412,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "c5a1165e86839874e12abf7acfc0b4d5f18607408c326e7d1d1c7c7fb92217c8"
+      }
+    },
+    {
+      "link_name": "link4",
+      "display_name": "link4",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link4.ply",
+        "sha256": "2bd0e773511f674351ad713127fa9129f59dde16f55011f9b44015095c0904c4",
+        "rows": 6521,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "abe08b7be0b5f6bf0fe785d93a3e170392531aac71f13f289726d230cb0128b6"
+      },
+      "mesh": {
+        "url": "./assets/link4.f32",
+        "sha256": "9c9b955994181bbdc3444985179f3e023245c89b35eb3aa42c54a4e67dff3cd8",
+        "vertices": 14226,
+        "triangles": 4742,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "c816f4c9fae6b038ba7f6e8c7b9804769146e71199cdfe7a1a87179a56973a61"
+      }
+    },
+    {
+      "link_name": "link5",
+      "display_name": "link5",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link5.ply",
+        "sha256": "ea9b31af19fa9b7001f1ba75310903e8c4f5a7524334ab0d34932f972aac03f7",
+        "rows": 4739,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "66c4052f32a44caf32978051c08eb9a3640c2a89ba554882d0b964523e8a7579"
+      },
+      "mesh": {
+        "url": "./assets/link5.f32",
+        "sha256": "b1765d24fa9cfde302533d98fdf98b3cd85e977d62c9a970613501a742a0bc48",
+        "vertices": 8820,
+        "triangles": 2940,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "cb701fe65fd2f9fa45bbc4080ccd749bc4320ee2b8e7af0fe3e69891abb0a554"
+      }
+    },
+    {
+      "link_name": "link6",
+      "display_name": "link6",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/link6.ply",
+        "sha256": "78c3b34ea4f3439b2fe574a8ad8ca5700417e547a1b20e59aba69d4548708e80",
+        "rows": 3224,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "444fb44aa4655692f20ec4fdc92fe009d616ab32bf04dce717c01732c8966b6b"
+      },
+      "mesh": {
+        "url": "./assets/link6.f32",
+        "sha256": "798c2def205c8c2b7ea03dce1ec9a3a09eb29ff1e67351a85382d67b714512c8",
+        "vertices": 43344,
+        "triangles": 14448,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "d031adf90d7254b358ea922f8dfe3308cebec0852ba056e122a34353cc8ea9e3"
+      }
+    },
+    {
+      "link_name": "xarm_gripper_base_link",
+      "display_name": "xarm_gripper_base_link",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/xarm_gripper_base_link.ply",
+        "sha256": "99830d5b6e0e2aa45f133e24239000e0a7efa56656908ed80a94715d599f7aa9",
+        "rows": 6413,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "923f39db5b52627feb480628cb03bf8086e2bbf9238f730cbb9928b7eb485eb5"
+      },
+      "mesh": {
+        "url": "./assets/xarm_gripper_base_link.f32",
+        "sha256": "33408b870bcf6a2947e9afc65e102d3c11f5b5fb914c1e049fae56baa41234a2",
+        "vertices": 72681,
+        "triangles": 24227,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "cdaa4cff22f7c9cff05c6a8ed32f94fd2b11a69d37dd97a159ccee2d8dd32f13"
+      }
+    },
+    {
+      "link_name": "left_outer_knuckle",
+      "display_name": "left_outer_knuckle",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/left_outer_knuckle.ply",
+        "sha256": "e5609ed8aa2eaae0f39290a3c71d8ff015a282a04975fcde62a5cbe8b4e9c3f6",
+        "rows": 757,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "75145d29e7abe3c4867873bfe91e1e2d51453aaf05e3df59fd6fc94c1f495194"
+      },
+      "mesh": {
+        "url": "./assets/left_outer_knuckle.f32",
+        "sha256": "cfa8e3e3cb340d0ef4c192d750b463bee38df919c82d432903a61b6541659405",
+        "vertices": 1332,
+        "triangles": 444,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "501665812b08d67e764390db781e839adc6896a9540301d60adf606f57648921"
+      }
+    },
+    {
+      "link_name": "left_finger",
+      "display_name": "left_finger",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/left_finger.ply",
+        "sha256": "83865dcc010941902f6c6556ba81c20a34cfac7c7b4591318e38d10c4db44301",
+        "rows": 1027,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "8fa13c569f136906198663f1d27f291cd08d2015ce54b0e2d0ad2d5e5d2c0992"
+      },
+      "mesh": {
+        "url": "./assets/left_finger.f32",
+        "sha256": "715b0398b07e6014892bcc764f637141c8b3c7874b329565819092e9edebad58",
+        "vertices": 14556,
+        "triangles": 4852,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "a44756eb72f9c214cb37e61dc209cd7073fdff3e4271a7423476ef6fd090d2d4"
+      }
+    },
+    {
+      "link_name": "left_inner_knuckle",
+      "display_name": "left_inner_knuckle",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/left_inner_knuckle.ply",
+        "sha256": "ffed90e72968090663b55b7fa4c95c0acaa59301a94f29621e1aa98c5cc5c6b1",
+        "rows": 599,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "dee66a7bb90bb75108006a83bdbdaff83bf9aae6429afc5f6922ea62905e660a"
+      },
+      "mesh": {
+        "url": "./assets/left_inner_knuckle.f32",
+        "sha256": "38c2d525caf477835eda58c30be0080ee5dd560c50ceb474264e7c4a0ef49f84",
+        "vertices": 21972,
+        "triangles": 7324,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "e8e48692ad26837bb3d6a97582c89784d09948fc09bfe4e5a59017859ff04dac"
+      }
+    },
+    {
+      "link_name": "right_outer_knuckle",
+      "display_name": "right_outer_knuckle",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/right_outer_knuckle.ply",
+        "sha256": "0fe82d8d141231df572890889bcb6bf7d69e4ca9a215b6a824b746a3a81f9e80",
+        "rows": 1135,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "77ccdd5f4e4aa4c31602efcc5d821eb32aac52293c8970ded56248bcd45f2005"
+      },
+      "mesh": {
+        "url": "./assets/right_outer_knuckle.f32",
+        "sha256": "5c2042357d5818b60223a2a73a2c9febc48004a12f9d4dc92dd9d5f916473ee2",
+        "vertices": 1332,
+        "triangles": 444,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "75ca1107d0a42a0f03802a9a49cab48419b31851ee8935f8f1ca06be1c1c91e8"
+      }
+    },
+    {
+      "link_name": "right_finger",
+      "display_name": "right_finger",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/right_finger.ply",
+        "sha256": "2252523382fbd8168ca71cfb7360beb2880577340cd6b174555a6e88a16084de",
+        "rows": 1055,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "07123049d1517c0fdf4e2f6abfaac9b8ddf5812e42c7a34d403c030b2099f535"
+      },
+      "mesh": {
+        "url": "./assets/right_finger.f32",
+        "sha256": "a648e9fa8edd4d8e556f726e9f1d20bf2b066d1185f17deeb5788a77743467c0",
+        "vertices": 14556,
+        "triangles": 4852,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "c5dee87c7f37baf554b8456ebfe0b3e8ed0b22b8938bd1add6505c2ad6d32c7d"
+      }
+    },
+    {
+      "link_name": "right_inner_knuckle",
+      "display_name": "right_inner_knuckle",
+      "static_link": false,
+      "gaussians": {
+        "url": "./assets/right_inner_knuckle.ply",
+        "sha256": "8a6fa2309a39a195ff74f96f36f851430c4f23297f5a30ccdd0572c8b0838efb",
+        "rows": 647,
+        "color_mode": "gain_v2",
+        "SH_degree": 3,
+        "source_row_ids_sha256": "e0e118f62dc66f858eae7978ff9d32a44beca6007bb5b943a9e228092e46ed52"
+      },
+      "mesh": {
+        "url": "./assets/right_inner_knuckle.f32",
+        "sha256": "32e45c1e8a1efeb9e7678fbb40a23aad6e5fe1fc4e33d9ff034f4efb2a39de2f",
+        "vertices": 21972,
+        "triangles": 7324,
+        "T_link_from_visual": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_STL_sha256": "b41dd2c2c550281bf78d7cc6fa117b14786700e5c453560a0cb5fd6dfa0ffb3e"
+      }
+    }
+  ],
+  "static_assets": {
+    "conservative_environment": {
+      "url": "./assets/conservative_environment.ply",
+      "sha256": "80628480585a5210639b6f6746945c92c1680c76f2f5d29a1f102587c9ab8a3d",
+      "rows": 141125,
+      "color_mode": "gain_v2",
+      "SH_degree": 3,
+      "source_row_ids_sha256": "fc7ffc2e7f1897f20f6262408c714d5f04d743a086d7741ae0adec63bb5035b9"
+    },
+    "unknown": {
+      "url": "./assets/unknown.ply",
+      "sha256": "11501875cdb612bf94b36e56936474a9eb2c7188e53abb8f9505b1955b08d7f0",
+      "rows": 292864,
+      "color_mode": "gain_v2",
+      "SH_degree": 3,
+      "source_row_ids_sha256": "8eca2c39c97fbf4add23838b232f2d0cba66558c919c9c221461b0da9b5df85a"
+    },
+    "environment": {
+      "url": "./assets/environment.ply",
+      "sha256": "1911c7741a4dd769cc1e643219d1532fd68313e33d1c4a66ed8094f555139762",
+      "rows": 433989,
+      "color_mode": "gain_v2",
+      "SH_degree": 3,
+      "classification": "outside author robot/base ROIs, static rule candidate, not clean semantic background",
+      "source_row_ids_sha256": "d943063860acbb05ff1dcb6f133efbc5b69feabeeb0036613d2e91c13745eadc"
+    }
+  },
+  "move_speed_m_s": 0.6,
+  "source_bindings_sha256": "5c04bfccb5599486727cd7223dd62d331642c8daa26b15d830fa59255ea0c0ac",
+  "default_grouping": "author_bbox",
+  "default_static_policy": "All outside-ROI rows static by an explicit geometric candidate rule; not claimed clean semantic background",
+  "conservative_policy": "Old SAM-confirmed environment intersect new outside-ROI static IDs; the remaining outside-ROI rows are unknown and hidden during motion",
+  "limitations": [
+    "Author bbox may attach cables/background/other objects to moving links; inspect isolation and motion before acceptance.",
+    "Outside-ROI static rows may retain shadows or robot residues; no inpainting or hidden-surface completion.",
+    "Current measured q is not a contemporaneous scan encoder log; gripper opening is inferred.",
+    "All controls affect only virtual browser interpolation; no live loop, SDK or robot command."
+  ],
+  "binding_id": "bounded_covariance_cap_v1",
+  "covariance_derivative": {
+    "changed_rows": 52,
+    "changed_axes": 72,
+    "trigger_sigma_m": 0.05,
+    "cap_sigma_m": 0.035,
+    "all_other_properties_and_membership_unchanged": true,
+    "not_physical_calibration": true,
+    "export_receipt_sha256": "5b69ab6b363b170adbba8902d51a809e1d88b6585dbaa6b28dcf05278b4eca3c"
+  }
+}

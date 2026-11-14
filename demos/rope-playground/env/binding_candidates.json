@@ -1,0 +1,15 @@
+{
+  "schema": "offline_binding_comparison_registry.v1",
+  "default_id": "bounded_covariance_cap_v1",
+  "default_adoption": "bounded_covariance_visual_improvement_only;official_URDF_and_global_registration_retained;semantic_cleanup_incomplete",
+  "candidates": [
+    {
+      "id": "bounded_covariance_cap_v1",
+      "label": "长尾清理（保留原分组）",
+      "manifest_url": "./manifest.covariance_cap.json",
+      "description": "52个极长核的尺度限制：两张独立可见mask视角核心贡献损失小于0.3%，边界外泄贡献下降约74–82%；J1和腕部运动目视未见新增旧位姿残影。所有源行、分组、中心、透明度、SH3及一次gain_v2保留；仍有薄晕/静态残余，未称分组完全干净。",
+      "accepted_for_default": true,
+      "acceptance_scope": "limited_covariance_visual_improvement_only;not_semantic_or_physical_acceptance"
+    }
+  ]
+}

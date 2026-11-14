@@ -46,6 +46,7 @@ layout: default
 <section class="section" id="projects">
   <div class="container">
     <h2 class="section-title">Projects</h2>
+    <p><a href="{{ '/demos/rope-playground/' | relative_url }}">Try the interactive UF850 + rope physics playground &rarr;</a></p>
     <div class="card-list">
       {% assign sorted_projects = site.projects | sort: 'date' | reverse %}
       {% for project in sorted_projects limit:4 %}
