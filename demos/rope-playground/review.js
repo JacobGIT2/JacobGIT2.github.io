@@ -1,8 +1,8 @@
-import { publicPhysicsPost } from './api_client.js';
+import { publicPhysicsPost, startPhysicsStream, updatePhysicsStreamTarget, pausePhysicsStream } from './api_client.js?v=native30-v7-20261114';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SparkRenderer, SplatMesh, utils } from '@sparkjsdev/spark';
-import { installRopeOrientation } from './rope_orientation.js?v=orientation-v2';
+import { installRopeOrientation } from './rope_orientation.js?v=native30-v7-20261114';
 import { PREVIEW_RENDER_POLICY, previewRenderBudget } from './preview_render_budget.js?v=preview-only-r4';
 import { worldLinkTransforms } from './env/kinematics.js';
 import { solvePoseIK } from './env/cartesian_ik.js';
@@ -27,6 +27,7 @@ let capabilities={gripper_contact:false,release_regrasp:false},activeJogHold=nul
 const HOLD_DELAY_MS=250,HOLD_REPEAT_MS=80,AUTO_SETTLE_STEPS=3;
 let normalUp=new THREE.Vector3(0,0,-1),virtualFov=50,focusDistance=1,captureFraming=false,virtualView=true,drag=null;
 const jointWidgets=[],cartesianWidgets=new Map(),linkGroups=new Map(),meshGroups=new Map(),keys=new Set();
+let nativeProxyRig=null;const nativeProxyGroups=new Map();
 const gripperMeshLinks=new Set(['xarm_gripper_base_link','left_outer_knuckle','left_finger','left_inner_knuckle','right_outer_knuckle','right_finger','right_inner_knuckle']);
 const look=new THREE.Vector3(),right=new THREE.Vector3(),motion=new THREE.Vector3();
 const yaw=new THREE.Quaternion(),pitch=new THREE.Quaternion();
@@ -172,15 +173,16 @@ function requestJoint(index,value){
 function requestGripper(value){
   if(!status.ready||!ropeReady||resetPending||simulationMode!=='physics')return false;
   if(!gripperContactEnabled()){simulationNote('当前后端只支持固定夹持；未开放夹爪接触／松手。');return false;}
-  targetDrive=Math.min(.85,Math.max(0,Number(value)));
+  targetDrive=Math.min(gripperMaximum(),Math.max(0,Number(value)));
   if(!Number.isFinite(targetDrive))throw Error('Invalid virtual gripper drive');
   goalRevision++;stopGoalRevision=null;reachedCartesianGoalRevision=null;
   leaveStaticReference();stopped=false;syncControls();startJogGoal('夹爪目标已设置');return true;
 }
 function clearCartesianGoal(){controlMode='joint';targetCartesianPose=null;reachedCartesianGoalRevision=null;goalRevision++;}
 function discardJogGoal(message){pauseSimulation();clearCartesianGoal();stopGoalRevision=goalRevision;targetQ=q.slice();targetDrive=drive;stopped=true;syncControls();simulationNote(message);}
-function stop(){discardJogGoal('已停止并取消待执行目标；已发送的一个物理步会完成后停稳。');keys.clear();drag=null;status.state='virtual_stopped';}
+function stop(){discardJogGoal('已取消待执行目标；已计算并在途的状态到达后停稳。');keys.clear();drag=null;status.state='virtual_stopped';}
 function gripperContactEnabled(){return capabilities.gripper_contact===true;}
+function gripperMaximum(){return Number.isFinite(capabilities.gripper_drive_max_rad)?capabilities.gripper_drive_max_rad:.85;}
 function startJogGoal(message){
   autoJogGoal=true;autoSettleSteps=0;
   simulationNote(`${message}，自动推进。短按连续3个模型步达标后暂停；长按连续点动，松手取消积压目标并暂停。`);
@@ -191,7 +193,7 @@ function releaseJogHold({cancel=false,discard=true}={}){
   activeJogHold=null;clearTimeout(held.delayTimer);clearInterval(held.repeatTimer);held.button.classList.remove('is-held');
   if(held.pointerId!==undefined&&held.button.hasPointerCapture?.(held.pointerId))held.button.releasePointerCapture(held.pointerId);
   const long=held.repeated||performance.now()-held.started>=HOLD_DELAY_MS;
-  if(discard&&(cancel||long))discardJogGoal('长按已结束：取消尚未执行的目标并暂停；最多再提交一个已发出的物理步。');
+  if(discard&&(cancel||long))discardJogGoal('长按已结束：取消尚未执行的目标并暂停；已计算并在途的状态仍会到达。');
 }
 function bindJogHold(button,action){
   button.classList.add('jog-button');button.title='短按执行一次；长按250 ms后连续点动，松手停止';
@@ -266,10 +268,15 @@ function applyGroupVisibility(){
   updateContactShellVisibility();
   const robotVisible=displayGroup!=='environment',staticVisible=displayGroup!=='robot';
   const mode=ui['render-mode'].value;
+  const nativeProxy=simulationMode==='physics'&&capabilities.native_physics===true&&mode!=='mesh';
+  if(nativeProxyRig)nativeProxyRig.visible=nativeProxy&&robotVisible&&ui['gripper-mesh'].checked;
+  status.nativeCollisionProxyShown=Boolean(nativeProxyRig?.visible);
+  status.gripperMeshSemantics=nativeProxy?'native44 collision proxy at displayed FK':'original full URDF metal visual CAD';
+  ui['gripper-mesh'].title=status.gripperMeshSemantics;
   if(gsRig)gsRig.visible=robotVisible&&mode!=='mesh';
   if(meshRig)meshRig.visible=robotVisible&&(mode!=='gs'||ui['gripper-mesh'].checked);
   for(const [name,group] of meshGroups){
-    group.visible=gripperMeshLinks.has(name)?ui['gripper-mesh'].checked:mode!=='gs';
+    group.visible=gripperMeshLinks.has(name)?ui['gripper-mesh'].checked&&!nativeProxy:mode!=='gs';
     const overlay=mode!=='mesh';
     group.traverse(node=>{if(node.isMesh){node.material.wireframe=overlay;node.material.transparent=overlay;node.material.opacity=overlay?(mode==='gs'?.8:.45):1;node.material.depthWrite=!overlay;node.material.color.set(overlay?0x6cc8ff:0xdce4ec);node.material.needsUpdate=true;}});
   }
@@ -358,7 +365,7 @@ function buildControls(){
     bindJogHold(plus,()=>requestJoint(i,targetQ[i]+THREE.MathUtils.degToRad(Number(ui['joint-step'].value))));
     row.append(label,slider,output,minus,plus);ui['joint-controls'].append(row);jointWidgets.push({slider,output});
   }
-  ui.gripper.min=model.gripper_limit[0];ui.gripper.max=model.gripper_limit[1];
+  ui.gripper.min=model.gripper_limit[0];ui.gripper.max=Math.min(model.gripper_limit[1],gripperMaximum());
   for(const name of ['X','Y','Z','RX','RY','RZ']){
     const row=document.createElement('div');row.className='cartesian-row';
     const label=document.createElement('span');label.textContent=name;
@@ -409,6 +416,7 @@ function updateRobot(){
   const transforms=worldLinkTransforms(model,manifest.T_world_from_base,q,drive);
   for(const [name,group] of linkGroups){group.matrix.copy(matrix(transforms[name]));group.matrixWorldNeedsUpdate=true;}
   for(const [name,group] of meshGroups){group.matrix.copy(matrix(transforms[name]));group.matrixWorldNeedsUpdate=true;}
+  for(const [name,group] of nativeProxyGroups){group.matrix.copy(matrix(transforms[name]));group.matrixWorldNeedsUpdate=true;}
   const flange=transforms.link6;
   ui['flange-pose'].innerHTML=[['X',flange[3]],['Y',flange[7]],['Z',flange[11]]].map(([n,v])=>`<span><small>${n} / mm</small>${(v*1000).toFixed(1)}</span>`).join('');
   const tcp=transforms.link_tcp;
@@ -436,7 +444,20 @@ function frame(time){
   if(viewportResizePending)resize();
   if(status.ready){if(!ropeReady)animateRobot(dt);else tickReplay(dt);moveCamera(dt);if(orbit.enabled)orbit.update();updateSelfCameraFrameVisibility();}
   applyPreviewRenderBudget(time);
-  renderer.render(scene,camera);status.frameCount++;status.cameraPosition=camera.position.toArray();status.cameraQuaternion=camera.quaternion.toArray();if(status.frameCount%20===0)updateCameraDebug();
+  renderer.render(scene,camera);status.frameCount++;
+  // Count distinct real states submitted for drawing separately from idle RAF.
+  if(simulationMode==='physics'&&status.lastPhysicsStep!==undefined&&(status.lastPhysicsStep!==status.lastDrawnPhysicsStep||status.lastPhysicsGeneration!==status.lastDrawnPhysicsGeneration)){
+    status.lastDrawnPhysicsStep=status.lastPhysicsStep;
+    status.lastDrawnPhysicsGeneration=status.lastPhysicsGeneration;
+    const rows=status.nativeStateDrawHistory||(status.nativeStateDrawHistory=[]);
+    rows.push({step:status.lastPhysicsStep,generation:status.lastPhysicsGeneration,wall_ms:time,model_s:simulationTime});if(rows.length>300)rows.shift();
+  }
+  status.cameraPosition=camera.position.toArray();status.cameraQuaternion=camera.quaternion.toArray();if(status.frameCount%20===0){
+    updateCameraDebug();
+    let diagnostic=document.getElementById('native-runtime-diagnostics');
+    if(!diagnostic){diagnostic=document.createElement('output');diagnostic.id='native-runtime-diagnostics';diagnostic.hidden=true;document.body.append(diagnostic);}
+    diagnostic.textContent=JSON.stringify({schema:'web_native_state_draw_diagnostics.v1',frameCount:status.frameCount,wall_ms:time,generation:status.lastPhysicsGeneration,step:status.lastPhysicsStep,model_s:simulationTime,commitHistory:status.nativeStateCommitHistory||[],drawHistory:status.nativeStateDrawHistory||[],motion:status.serverMotion,orientation:status.ropeOrientation,liveBindingKind:status.liveBindingKind,contactRevision:status.contactRevision,contactBufferAvailable:status.contactBufferAvailable,renderArea:status.renderArea,previewRenderBudget:status.previewRenderBudget,physicsError:status.simulationError||null,hardwareControl:false,metricsScope:'actual new state commits and distinct states submitted to renderer; frameCount alone includes idle RAF; not a GPU-completion fence'});
+  }
 }
 function frameAxes(length){
   const axes=new THREE.AxesHelper(length);axes.userData.axisLength=length;
@@ -446,7 +467,7 @@ function frameAxes(length){
 function initializeRenderer(){
   renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;renderer.setClearColor(0xf4f0e8,1);
   ui.viewport.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','离线 Gaussian 与 URDF 三维场景');
-  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(50,1,.002,500);sparkRenderer=new SparkRenderer({renderer});scene.add(sparkRenderer);
+  scene=new THREE.Scene();nativeProxyRig=new THREE.Group();nativeProxyRig.visible=false;scene.add(nativeProxyRig);camera=new THREE.PerspectiveCamera(50,1,.002,500);sparkRenderer=new SparkRenderer({renderer});scene.add(sparkRenderer);
   scene.add(new THREE.HemisphereLight(0xffffff,0x66748a,2.6));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(0,-2,-4);scene.add(sun);
   meshRig=new THREE.Group();gsRig=new THREE.Group();axesRig=new THREE.Group();bboxRig=new THREE.Group();bboxRig.matrixAutoUpdate=false;bboxRig.matrix.copy(matrix(manifest.T_world_from_base));bboxRig.visible=false;scene.add(meshRig,gsRig,axesRig,bboxRig);
   if(manifest.bbox){bboxRig.add(new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(...manifest.bbox.min),new THREE.Vector3(...manifest.bbox.max)),0xffb04c));bboxRig.add(new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(...manifest.bbox.static_base_bbox_min),new THREE.Vector3(...manifest.bbox.static_base_bbox_max)),0x6ea9ff));}
@@ -487,6 +508,20 @@ async function loadMesh(asset){
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(buffer),3));geometry.computeVertexNormals();
   const material=new THREE.MeshStandardMaterial({color:0xdce4ec,metalness:.15,roughness:.55,side:THREE.DoubleSide});
   const mesh=new THREE.Mesh(geometry,material);mesh.matrixAutoUpdate=false;mesh.matrix.copy(matrix(asset.T_link_from_visual));return mesh;
+}
+async function loadNativeCollisionProxy(){
+  const url=new URL('./native_proxy/manifest.json',import.meta.url);
+  const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error('Native44 debug mesh manifest missing');
+  const proxy=await response.json();
+  if(proxy.schema!=='native44.collision_debug_mesh.v1'||proxy.meshes?.length!==2)throw Error('Wrong native44 debug geometry');
+  for(const asset of proxy.meshes){
+    if(!['left_finger','right_finger'].includes(asset.link_name)||asset.triangles!==44)throw Error('Native44 mesh identity mismatch');
+    const group=new THREE.Group();group.matrixAutoUpdate=false;
+    const mesh=await loadMesh(asset);mesh.material.wireframe=true;mesh.material.transparent=true;
+    mesh.material.opacity=.95;mesh.material.depthWrite=false;mesh.material.color.set(0x00b8cf);
+    group.add(mesh);nativeProxyRig.add(group);nativeProxyGroups.set(asset.link_name,group);
+  }
+  status.nativeCollisionProxyMetadata=proxy;
 }
 function bindEvents(){
   ui['display-group'].addEventListener('change',()=>setDisplayGroup(ui['display-group'].value));
@@ -535,6 +570,7 @@ async function boot(){
     }
   }
   await Promise.all([(async()=>{environmentGS=await loadSplats(manifest.static_assets.environment,'已校色ROI外静态');scene.add(environmentGS);staticCache.set('author_bbox',environmentGS);})(),...Array.from({length:3},()=>loadPartWorker())]);
+  await loadNativeCollisionProxy();
   ui.unknown.disabled=true;applyGroupVisibility();
   status.ready=true;status.state='ready';status.frameId=manifest.frame_id;status.robotGaussians=manifest.parts.reduce((n,p)=>n+p.gaussians.rows,0);status.environmentGaussians=manifest.static_assets.environment.rows;status.unknownGaussians=manifest.static_assets.unknown.rows;status.linkCount=manifest.parts.length;status.reference=manifest.reference;
   updateRobot();syncControls();setRenderMode('gs');showZED();ui.loading.hidden=true;
@@ -552,6 +588,7 @@ boot().catch(fail);
 // gain, and the packed-center update happens before Spark's SH fetchSplat path.
 function simulationNote(text){ui['simulation-note'].textContent=text;}
 function simulationFail(error){
+  void pausePhysicsStream().catch(()=>{});
   releaseJogHold({discard:false});autoJogGoal=false;simulationRunning=false;replayPlaying=false;pumpToken++;
   const message=error instanceof Error?error.message:String(error);
   ui['simulation-error'].hidden=false;ui['simulation-error'].textContent=`物理／回放未继续：${message}`;
@@ -572,7 +609,8 @@ function syncSimulationControls(){
   for(const button of ui['joint-controls'].querySelectorAll('button'))button.disabled=!free||resetPending;
   for(const button of ui['cartesian-controls'].querySelectorAll('button'))button.disabled=!free||resetPending;
   const grip=free&&gripperContactEnabled();
-  ui['contact-shell'].disabled=!grip||!Number.isFinite(status.contactSkinM);
+  ui['contact-shell'].disabled=!grip||!Number.isFinite(status.contactSkinM)||status.contactBufferAvailable===false;
+  ui.gripper.max=String(gripperMaximum());
   updateContactShellVisibility();
   for(const id of ['gripper','gripper-less','gripper-more'])ui[id].disabled=!grip||resetPending;
   for(const id of ['static-reference','unknown'])ui[id].disabled=true;
@@ -580,7 +618,8 @@ function syncSimulationControls(){
   const skin=Number.isFinite(status.contactSkinM)?`接触skin ${(status.contactSkinM*1000).toFixed(1)} mm；`:'接触skin待服务端读回；';
   ui['gripper-note'].textContent=grip?skin+'虚拟 mesh 接触／摩擦（0–0.85 rad）；读数是实际角。“上次闭合被拦截”描述上一闭合请求，不表示当前表面相交。物理点以2mm点标记显示；橙色“接触缓冲球”仅标记最近查询接近指面的粒子；半径等于skin，是数值缓冲，不是实测粒子半径。松手后不固定绑定，重抓取决于接触。':'当前模式／后端仅支持固定夹持：保存回放开度0.732 rad；能力未开放时禁用开合。';
   ui['runtime-scope'].textContent=!free?'保存预测回放固定夹持，不使用当前接触后端重新推演。':grip?`当前虚拟后端：机器人 mesh 接触／摩擦${capabilities.release_regrasp?'，可尝试松手和重新夹持':''}；自由模式从重新闭合的接触初态开始（${Number(status.initialGripperDriveRad??.732).toFixed(3)} rad），保存回放保持独立。原采集回放另列；尚未验收任意动作泛化。`:'当前后端为固定夹持模型；不支持松手、重抓或完整URDF／环境碰撞。';
-  ui['teleop-hint'].textContent=free?'短按：目标自动执行后停。长按：250 ms 后每80 ms追加；松手／移开／失焦取消积压目标并暂停（最多再完成一个已发步）。暂停键保留目标，开始键可持续运行。':'保存预测回放：关节／TCP／夹爪点动锁定，切回自由物理控制可操作。';
+  ui['teleop-hint'].textContent=free?'短按：目标自动执行后停。长按：250 ms 后每80 ms追加；松手／移开／失焦取消积压目标并暂停（已计算并在途的状态仍会到达）。暂停键保留目标，开始键可持续运行。':'保存预测回放：关节／TCP／夹爪点动锁定，切回自由物理控制可操作。';
+  if(grip&&status.contactBufferAvailable===false)ui['gripper-note'].textContent=skin+'原生夹爪0–'+gripperMaximum().toFixed(2)+'rad。接触诊断为非零受力三角面数，非粒子接触数；原生接口没有粒子接触范围，缓冲球关闭。';
   const active=simulationRunning||replayPlaying;
   ui['virtual-state'].textContent=free?(resetPending?'物理 Reset…':apiBusy?'物理计算中':active?'物理 Running':pendingTarget?'目标待执行':'物理 Paused'):(active?'预测 Playback':'预测 Paused');
   ui['virtual-state'].className=`state ${active?'moving':'stopped'}`;
@@ -590,6 +629,7 @@ function syncSimulationControls(){
   if(free)ui['simulation-time'].textContent=`模型时间 ${simulationTime.toFixed(3)} s · 步 ${simulationStep} · ${apiBusy?'正在计算':'停稳'}`;
 }
 function pauseSimulation(){
+  void pausePhysicsStream().catch(simulationFail);
   releaseJogHold({discard:false});autoJogGoal=false;autoSettleSteps=0;
   simulationRunning=false;replayPlaying=false;pumpToken++;
   if(ropeReady)syncSimulationControls();
@@ -624,7 +664,7 @@ function commitRopeGeometry(objects,gaussians,rotations){
   updateContactShell(objects);
   const attribute=physicalPoints.geometry.getAttribute('position');attribute.array.set(objects);attribute.needsUpdate=true;physicalPoints.geometry.computeBoundingSphere();
   status.ropeGaussianCount=ropeConfig.gaussian_count;status.physicalPointCount=ropeConfig.object_count;status.ropeUpdateCount=(status.ropeUpdateCount||0)+1;
-  status.ropeOrientation=ropeOrientation.metadata();status.ropeGeometry=simulationMode==='physics'&&status.liveBindingKind==='surface_reference_ARAP'?'live surface-reference ARAP means; rotation-aware covariance/material fullSH3; all physical particles retained':'original saved local-R means; rotation-aware covariance and material fullSH3';
+  status.ropeOrientation=ropeOrientation.metadata();status.ropeGeometry=simulationMode==='physics'?(status.liveBindingKind==='original_PhysTwin_incremental_all_particle_native'?'original PhysTwin incremental native centres/quaternions; reference SH direction retained':status.liveBindingKind==='surface_reference_ARAP'?'historical custom surface-reference ARAP; covariance/material rotation':'server-provided live GS transport; inspect packet provenance'):'historical saved custom local-R means/covariance/material SH transport';
 }
 function updateContactShellVisibility(){
   if(contactShell)contactShell.visible=simulationMode==='physics'&&gripperContactEnabled()&&ui['contact-shell'].checked&&displayGroup!=='environment';
@@ -650,6 +690,7 @@ function commitRobotState(nextQ,nextDrive=.732){
   q=nextQ.slice();drive=nextDrive;updateRobot();syncControls();
 }
 function applyPhysicsResponse(result,reset=false,responseGoalRevision=null){
+  if(typeof result.material_SH_rotation==='boolean')ropeOrientation.setRotateMaterialSH(result.material_SH_rotation);
   if(result.object_count!==ropeConfig.object_count)throw Error('响应物理粒子数改变');
   if(!reset&&result.generation!==simulationGeneration)throw Error('响应generation与当前模型不符');
   if(result.generation===undefined||!Number.isFinite(result.t_s)||!Number.isInteger(result.step))throw Error('模型响应缺少generation／时间／步');
@@ -658,7 +699,9 @@ function applyPhysicsResponse(result,reset=false,responseGoalRevision=null){
   const rotations=base64Float32(result.gaussian_rotation_xyzw_b64,ropeConfig.gaussian_count,'Gaussian旋转',4);
   // Validate both arrays and q before a single visible state commit.
   if(!Array.isArray(result.q6_rad)||result.q6_rad.length!==6||!result.q6_rad.every(Number.isFinite)||!Number.isFinite(result.gripper_drive_rad)||result.gripper_drive_rad<0||result.gripper_drive_rad>.85)throw Error('模型机器人姿态／夹爪实际角无效');
+  const wasNative=capabilities.native_physics===true;
   if(result.capabilities&&typeof result.capabilities==='object')capabilities={...capabilities,...result.capabilities};
+  if(wasNative!==(capabilities.native_physics===true))applyGroupVisibility();
   simulationGeneration=result.generation;simulationStep=result.step;simulationTime=result.t_s;
   if(reset){clearCartesianGoal();stopGoalRevision=null;targetQ=result.q6_rad.slice();targetDrive=result.gripper_drive_rad;}
   else if(stopGoalRevision===goalRevision){targetQ=result.q6_rad.slice();targetDrive=result.gripper_drive_rad;stopGoalRevision=null;}
@@ -668,7 +711,7 @@ function applyPhysicsResponse(result,reset=false,responseGoalRevision=null){
   const mask=result.contact_buffer_mask_b64;
   if(!(mask instanceof Uint8Array)||mask.length!==ropeConfig.object_count)throw Error('接触缓冲范围查询缺失');
   contactBufferMask=mask;
-  status.serverMotion=result.motion||null;status.contactSkinM=result.contact_skin_m;status.serverContact=result.contact||null;status.initialGripperDriveRad=result.initial_gripper_drive_rad;status.liveBindingKind=result.live_binding_kind;status.contactRevision=result.contact_revision;status.exactLocalRBinding=result.live_binding_kind!=='surface_reference_ARAP';
+  status.contactBufferAvailable=result.contact_buffer_available;status.serverMotion=result.motion||null;status.contactSkinM=result.contact_skin_m;status.serverContact=result.contact||null;status.initialGripperDriveRad=result.initial_gripper_drive_rad;status.liveBindingKind=result.live_binding_kind;status.contactRevision=result.contact_revision;status.exactLocalRBinding=result.live_binding_kind!=='surface_reference_ARAP';
   if(!reset&&responseGoalRevision===goalRevision&&(result.motion?.gripper_at_target||result.motion?.blocked_by_contact))targetDrive=result.gripper_drive_rad;
   if(!reset&&controlMode==='cartesian'&&responseGoalRevision===goalRevision&&result.motion?.mode==='cartesian'){
     const motion=result.motion,finite=Number.isFinite;
@@ -678,6 +721,13 @@ function applyPhysicsResponse(result,reset=false,responseGoalRevision=null){
   }
   commitRopeGeometry(objects,gaussians,rotations);commitRobotState(result.q6_rad,result.gripper_drive_rad);
   status.lastPhysicsGeneration=result.generation;status.lastPhysicsStep=result.step;
+  const commits=status.nativeStateCommitHistory||(status.nativeStateCommitHistory=[]);
+  commits.push({step:result.step,generation:result.generation,wall_ms:performance.now(),model_s:result.t_s});if(commits.length>300)commits.shift();
+  if(!reset&&responseGoalRevision===goalRevision&&result.motion?.blocked_by_table){
+    releaseJogHold({discard:false});
+    discardJogGoal('夹爪运动已被桌面约束拦截，取消剩余目标并暂停。可向远离桌面的方向点动。');
+    ui['cartesian-message'].textContent='桌面约束已拦截该目标；当前关节姿态保留。';
+  }
 }
 async function resetPhysics(){
   pauseSimulation();clearCartesianGoal();stopGoalRevision=null;const revision=++simulationRevision;resetPending=true;clearSimulationError();syncSimulationControls();
@@ -694,7 +744,7 @@ async function resetPhysics(){
 }
 function physicsStepPayload(){
   const body={generation:simulationGeneration,speed_percent:Number(ui.speed.value)};
-  if(gripperContactEnabled())body.gripper_target_drive_rad=THREE.MathUtils.clamp(targetDrive,0,.85);
+  if(gripperContactEnabled())body.gripper_target_drive_rad=THREE.MathUtils.clamp(targetDrive,0,gripperMaximum());
   if(controlMode==='cartesian'){
     if(!Array.isArray(targetCartesianPose)||targetCartesianPose.length!==16||!targetCartesianPose.every(Number.isFinite))throw Error('笛卡尔目标必须为16个有限row-major数值');
     return {...body,motion_mode:'cartesian',tcp_target_W:targetCartesianPose.slice()};
@@ -706,22 +756,29 @@ async function runPhysics(){
   clearSimulationError();if(simulationGeneration===null)await resetPhysics();
   if(simulationMode!=='physics'||resetPending||simulationGeneration===null)return;
   simulationRunning=true;const token=++pumpToken,revision=simulationRevision;syncSimulationControls();
-  simulationNote(`正在运行物理推演；时间为模型时间，可能慢于实时。${gripperContactEnabled()?'夹爪 mesh 接触／摩擦已开放；实际角由服务端返回。':'当前后端固定夹持，不支持松手重抓。'}`);
+  simulationNote('正在推进真实物理状态流；30 Hz为目标上限，实际速度由计算与传输决定。');
+  let timer=null,lastTarget='';
+  const payload=()=>({...physicsStepPayload(),_client_goal_revision:goalRevision});
   try{
-    while(simulationRunning&&token===pumpToken&&revision===simulationRevision&&simulationMode==='physics'){
-      await apiSerial(async()=>{
-        if(!simulationRunning||token!==pumpToken||revision!==simulationRevision||simulationMode!=='physics')return;
-        const sentGoalRevision=goalRevision,payload=physicsStepPayload();
-        const result=await apiPost('/api/rope/step',payload);
-        if(revision!==simulationRevision||simulationMode!=='physics')return;
-        // Pause permits the one already-running physical step to commit, then
-        // no subsequent request is issued. Reset/mode revisions reject stale.
-        applyPhysicsResponse(result,false,sentGoalRevision);
-        finishAutomaticJog(result,sentGoalRevision);
-      });
-      await new Promise(resolve=>requestAnimationFrame(resolve));
-    }
-  }finally{if(token===pumpToken){simulationRunning=false;syncSimulationControls();}}
+    const handle=await startPhysicsStream(payload(),async result=>{
+      if(revision!==simulationRevision||simulationMode!=='physics')return;
+      // Pause drains already sent states and at most one active runtime step.
+      applyPhysicsResponse(result,false,result.stream_goal_revision);
+      finishAutomaticJog(result,result.stream_goal_revision);
+      syncSimulationControls();
+    });
+    if(!simulationRunning||token!==pumpToken||revision!==simulationRevision)await pausePhysicsStream();
+    else timer=setInterval(()=>{
+      if(!simulationRunning||token!==pumpToken||revision!==simulationRevision)return;
+      const body=payload(),signature=JSON.stringify(body);
+      if(signature===lastTarget)return;
+      lastTarget=signature;void updatePhysicsStreamTarget(body).catch(simulationFail);
+    },20);
+    await handle.done;
+  }finally{
+    if(timer!==null)clearInterval(timer);
+    if(token===pumpToken){simulationRunning=false;syncSimulationControls();}
+  }
 }
 function finishAutomaticJog(result,responseGoalRevision){
   if(!autoJogGoal||activeJogHold||!simulationRunning||responseGoalRevision!==goalRevision)return;
@@ -732,6 +789,7 @@ function finishAutomaticJog(result,responseGoalRevision){
 }
 function replayIndexAt(t){let low=0,high=ropeMotion.frames.length-1;while(low<high){const mid=Math.ceil((low+high)/2);if(ropeMotion.frames[mid].time_s<=t)low=mid;else high=mid-1;}return low;}
 function showReplay(index){
+  ropeOrientation?.setRotateMaterialSH(true); // Historical saved custom visual derivative only.
   if(!ropeReady||!replayObject||!replayGS)return;
   const i=Math.max(0,Math.min(ropeMotion.frames.length-1,index)),row=ropeMotion.frames[i];
   const n=ropeConfig.object_count*3,g=ropeConfig.gaussian_count*3;
@@ -754,7 +812,7 @@ async function resetSimulation(){
   else{pauseSimulation();replayClock=0;showReplay(0);simulationNote('回放的是已保存模型预测及原关节序列；虚拟点动不可更改此轨迹。');}
 }
 async function changeSimulationMode(){
-  pauseSimulation();clearCartesianGoal();stopGoalRevision=null;simulationRevision++;resetPending=false;simulationMode=ui['simulation-mode'].value;clearSimulationError();syncSimulationControls();
+  pauseSimulation();clearCartesianGoal();stopGoalRevision=null;simulationRevision++;resetPending=false;simulationMode=ui['simulation-mode'].value;applyGroupVisibility();clearSimulationError();syncSimulationControls();
   if(simulationMode==='physics'){simulationGeneration=null;await resetPhysics();}
   else{await ensureReplayLoaded();replayClock=0;showReplay(0);simulationNote('保存预测回放：151帧真实已存模型结果，夹爪／原记录关节同步；不是当前点动的新响应。');}
 }

@@ -338,8 +338,8 @@
     },
     {
       "public": "rope_orientation.js",
-      "bytes": 3630,
-      "sha256": "f42cd8ede63ba8be348c15d95bc5303fa0c69cb8b2d8b3d761c8071753615e07",
+      "bytes": 4036,
+      "sha256": "d97766b16019a7d3037cc6c08dc62f6315fd85f91cff54d958e51785b4f1b086",
       "exact_binary_copy": true
     },
     {
@@ -347,6 +347,26 @@
       "bytes": 1083,
       "sha256": "6afaf4d109e8d8fa486c9320be48c1c18d04d415e5596585e12a3dc876a14e12",
       "exact_binary_copy": true
+    },
+    {
+      "public": "native_proxy/left_finger_native44.f32",
+      "bytes": 1584,
+      "sha256": "5d12efc1c04a2c63b2783db5d5306b6286d88df7d59327600beec5a3f168b367",
+      "exact_binary_copy": true
+    },
+    {
+      "public": "native_proxy/manifest.json",
+      "bytes": 1903,
+      "sha256": "8a98c0983e88595a0b010cd77df23355377f3bdf4ea9328d89b41f5da332f346",
+      "exact_binary_copy": true
+    },
+    {
+      "public": "native_proxy/right_finger_native44.f32",
+      "bytes": 1584,
+      "sha256": "03357a2daf1e5f573767a1584950e3652d935d2f971d1efb5b3b4f8f2a6a6916",
+      "exact_binary_copy": true
     }
-  ]
+  ],
+  "live_physics": "Kaifeng native equations and 44-face finger collision proxies; PhysTwin native incremental GS centres/quaternions; material SH direction retained",
+  "transport": "30Hz target actual-state stream; bounded sequential XOR/RLE packets; no interpolated frames"
 }

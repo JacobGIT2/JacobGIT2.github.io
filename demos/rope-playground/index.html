@@ -17,7 +17,7 @@
         <label><input type="checkbox" id="rope-visible" checked> 绳子 Gaussian</label>
         <label><input type="checkbox" id="particles-visible"> 物理点</label>
         <label title="最近查询子集的数值缓冲，非实测粒子半径"><input type="checkbox" id="contact-shell" disabled> 接触缓冲球</label>
-        <label title="独立显示夹爪本体、连杆与两指"><input type="checkbox" id="gripper-mesh" disabled> 夹爪 Mesh</label>
+        <label title="原生物理模式显示44面碰撞手指；URDF／历史回放显示完整CAD"><input type="checkbox" id="gripper-mesh" disabled> 夹爪 Mesh</label>
         <label title="W桌面、B基座、F法兰、ZED光学坐标系"><input type="checkbox" id="axes" checked> 坐标轴 W · B · F · ZED</label>
         <label><input type="checkbox" id="bbox"> 扫描分组 bbox</label>
       </nav>
@@ -57,5 +57,5 @@
       <details class="provenance"><summary>相机构图诊断</summary><pre id="camera-debug" style="font:10px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere">等待构图</pre></details><details class="provenance"><summary>参考、颜色与适用范围</summary><p>绳子为独立扫描原色完整SH3，未通过ZED校色验证，不使用env05增益。物理模型采用同一5秒互动拟合；时间后缀可见轨迹平均误差约19.4mm，不等于任意动作泛化验证。</p><p id="runtime-scope">等待虚拟后端能力；当前尚未确认松手／重抓。</p><p id="reference-note">加载参考来源…</p><p>环境和机器人 Gaussian 均使用通过静态区域 gate 的 gain_v2，保留 SH3。颜色通过不等于全局几何或动态外观通过。unknown 保留为独立资产。</p><p><a href="./asset_manifest.json" target="_blank" rel="noopener">公开资产身份清单</a></p></details>
     </aside>
   </main>
-  <script type="module" src="./review.js?v=public-portable-r1"></script>
+  <script type="module" src="./review.js?v=native30-v7-20261114"></script>
 </body></html>

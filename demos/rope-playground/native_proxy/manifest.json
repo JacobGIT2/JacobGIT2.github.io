@@ -1,0 +1,78 @@
+{
+  "schema": "native44.collision_debug_mesh.v1",
+  "meshes": [
+    {
+      "link_name": "left_finger",
+      "vertices": 132,
+      "triangles": 44,
+      "url": "../native_proxy/left_finger_native44.f32",
+      "sha256": "5d12efc1c04a2c63b2783db5d5306b6286d88df7d59327600beec5a3f168b367",
+      "T_link_from_visual": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_sha256": "a8b7e3a8d5c8db9a451a5a4bc0b86ce1226ca042b29b48c43f0186762d781efd"
+    },
+    {
+      "link_name": "right_finger",
+      "vertices": 132,
+      "triangles": 44,
+      "url": "../native_proxy/right_finger_native44.f32",
+      "sha256": "03357a2daf1e5f573767a1584950e3652d935d2f971d1efb5b3b4f8f2a6a6916",
+      "T_link_from_visual": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_sha256": "425df2efe36182375191d1a8022b35b738bf4d3b0df6dca3f648034ae9629295"
+    }
+  ],
+  "geometry": "exact original-author 44-face proxy in corresponding UF850 finger-link frame",
+  "pose": "displayed link FK at actual returned drive; native substep EEF extrapolation not visualized",
+  "original_full_URDF_visual_meshes_preserved": true,
+  "native_interpolation_note": "native physics interpolates 101 aperture samples; displayed FK is the interface pose",
+  "source": "pinned author native44 mesh; exact float32 triangle-expanded link-local geometry"
+}

@@ -4,23 +4,23 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 1097,
-      "sha256": "363defc0f9f4e5d87f247a86693157b0e829b905e88fb855f33a54091a986d03"
+      "bytes": 1625,
+      "sha256": "3fe1e8100e9ec64aebad39536fc8ab3fcf64cd8b6e057981cbbcf21934e80ad1"
     },
     {
       "path": "api_client.js",
-      "bytes": 5502,
-      "sha256": "66368a5518d7347b2d482df2f9faa28058a2528188c61ad7a823b9c289bbae50"
+      "bytes": 9410,
+      "sha256": "0309135c0469d203c7a16f9ccbecc71a70922521a0d271f79b621b692717d798"
     },
     {
       "path": "asset_manifest.json",
-      "bytes": 11578,
-      "sha256": "d78fa687a811423316349af9ed6b2426e530acd0765fd994aa89b0d9c7e496a2"
+      "bytes": 12466,
+      "sha256": "1d4208f5ab94850d9a17fe14cead709b5187462203bd8bffb2f3628470020d07"
     },
     {
       "path": "backend-config.json",
-      "bytes": 338,
-      "sha256": "d8b48b65c15dcfd8c4b25fa96bad893422cd9d9f25097724b4fbf2e9f364cfe1"
+      "bytes": 479,
+      "sha256": "21e981c67e015db4d975f9341345b3b31a77073158f82906d030de64a6684c19"
     },
     {
       "path": "env/assets/conservative_environment.ply",
@@ -209,8 +209,23 @@
     },
     {
       "path": "index.html",
-      "bytes": 8630,
-      "sha256": "9cef5175d3c1a7aa282b5f0f8170363cc618747d7037664d754947e29a738740"
+      "bytes": 8668,
+      "sha256": "7b18493cd40a9345d28c230e9ab2c2675e3cb74eceb51456318aad2ce191cc27"
+    },
+    {
+      "path": "native_proxy/left_finger_native44.f32",
+      "bytes": 1584,
+      "sha256": "5d12efc1c04a2c63b2783db5d5306b6286d88df7d59327600beec5a3f168b367"
+    },
+    {
+      "path": "native_proxy/manifest.json",
+      "bytes": 1903,
+      "sha256": "8a98c0983e88595a0b010cd77df23355377f3bdf4ea9328d89b41f5da332f346"
+    },
+    {
+      "path": "native_proxy/right_finger_native44.f32",
+      "bytes": 1584,
+      "sha256": "03357a2daf1e5f573767a1584950e3652d935d2f971d1efb5b3b4f8f2a6a6916"
     },
     {
       "path": "preview_render_budget.js",
@@ -224,8 +239,8 @@
     },
     {
       "path": "review.js",
-      "bytes": 76294,
-      "sha256": "a2aeb0c4bf889197edbcf82d38cdb53dbd78e417b74acfe8acf4b66ef58671e9"
+      "bytes": 81694,
+      "sha256": "22e597c2c6a2f711d42e82e66f02a1102ccc344cd8d69ed9e96eac3d9b429601"
     },
     {
       "path": "rope/binding_indices.u32",
@@ -324,8 +339,8 @@
     },
     {
       "path": "rope_orientation.js",
-      "bytes": 3630,
-      "sha256": "f42cd8ede63ba8be348c15d95bc5303fa0c69cb8b2d8b3d761c8071753615e07"
+      "bytes": 4036,
+      "sha256": "d97766b16019a7d3037cc6c08dc62f6315fd85f91cff54d958e51785b4f1b086"
     },
     {
       "path": "vendor/OrbitControls.js",
@@ -362,5 +377,7 @@
       "bytes": 658900,
       "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
     }
-  ]
+  ],
+  "live_runtime": "native-physics-stream-v7",
+  "dynamic_GS": "original PhysTwin incremental native; material_SH_rotation=false"
 }

@@ -17,3 +17,11 @@ Preview resolution is capped only in this website. Native simulator RGB-D,
 scientific model, contact substeps and source Gaussian assets are unchanged.
 Environment/robot use validated gain_v2 exactly once; the rope retains its own
 scan appearance and does not inherit environment gains.
+
+The current live backend uses native Kaifeng collision/integration with the
+author's 44-face finger proxies and native PhysTwin incremental Gaussian
+centres/quaternions. Material SH directions are retained for this native path.
+The 30 Hz target transmits actual successive states; it does not insert
+interpolated frames. The historical151-frame saved playback remains separate.
+The gripper-mesh toggle shows native44 collision proxies in native GS mode;
+URDF rendering and historical playback retain the original complete CAD.
