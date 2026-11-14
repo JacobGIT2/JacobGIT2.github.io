@@ -1,6 +1,7 @@
 // Public virtual physics transport. Camera/navigation rendering never awaits it.
 let socket = null, connecting = null, serial = 0, previous = null;
 let pending = null, config = null;
+let logicalEpoch = 0, wireEpoch = null, initialized = false, hasStepped = false;
 const decoder = new TextDecoder();
 
 async function unpack(buffer) {
@@ -39,13 +40,13 @@ async function connect() {
   if (connecting) return connecting;
   connecting = (async () => {
     if (typeof DecompressionStream === 'undefined') throw Error('此浏览器不支持无损物理数据解压，请更新浏览器；保存回放仍可查看');
-    config ??= await fetch(new URL('./backend-config.json', import.meta.url), {cache: 'no-store'}).then(r => {
+    config = await fetch(new URL('./backend-config.json', import.meta.url), {cache: 'no-store'}).then(r => {
       if (!r.ok) throw Error('未找到物理服务配置');return r.json();
     });
     const endpoint = new URL(config.websocket_url);
     if (!['wss:', 'ws:'].includes(endpoint.protocol) || endpoint.username || endpoint.password) throw Error('物理服务地址无效');
     if (location.protocol === 'https:' && endpoint.protocol !== 'wss:') throw Error('公网必须使用加密物理连接');
-    previous = null;
+    previous = null;initialized = false;wireEpoch = null;
     const ws = new WebSocket(endpoint);ws.binaryType = 'arraybuffer';socket = ws;
     ws.onmessage = async event => {
       try {
@@ -66,9 +67,7 @@ async function connect() {
   return connecting;
 }
 
-export async function publicPhysicsPost(endpoint, body) {
-  if (!['/api/rope/reset', '/api/rope/step'].includes(endpoint)) throw Error('未知虚拟端点');
-  const ws = await connect();
+async function send(ws, endpoint, body) {
   if (pending) throw Error('已有一个物理步正在计算，请稍候');
   return new Promise((resolve, reject) => {
     const id = ++serial;
@@ -76,6 +75,28 @@ export async function publicPhysicsPost(endpoint, body) {
     pending = {id, resolve, reject, timer};
     ws.send(JSON.stringify({request_id: id, endpoint, body}));
   });
+}
+
+export async function publicPhysicsPost(endpoint, body) {
+  if (!['/api/rope/reset', '/api/rope/step'].includes(endpoint)) throw Error('未知虚拟端点');
+  const ws = await connect();
+  if (endpoint === '/api/rope/reset') {
+    const result = await send(ws, endpoint, body);
+    wireEpoch = result.generation;initialized = true;hasStepped = false;
+    return {...result, generation: ++logicalEpoch};
+  }
+  if (body.generation !== logicalEpoch) throw Error('页面状态已过期，请重置');
+  if (!initialized) {
+    // An idle initial-state viewer reconnects without needing an extra click.
+    // A previously advanced simulation must be explicitly reset after losing
+    // its connection; do not silently replace its dynamic state with t0.
+    if (hasStepped) throw Error('物理连接已过期，请先重置接触初态');
+    const reset = await send(ws, '/api/rope/reset', {});
+    wireEpoch = reset.generation;initialized = true;
+  }
+  const result = await send(ws, endpoint, {...body, generation: wireEpoch});
+  hasStepped = true;
+  return {...result, generation: logicalEpoch};
 }
 
 window.addEventListener('pagehide', () => socket?.close());
