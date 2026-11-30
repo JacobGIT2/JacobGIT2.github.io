@@ -1,0 +1,33 @@
+---
+layout: default
+title: Pixel Code Policy
+permalink: /pixel-code-policy/
+---
+{% assign teaser_url = '/assets/img/projects/pixel-code-policy/teaser.mp4' | relative_url %}
+{% assign teaser_poster_url = '/assets/img/projects/pixel-code-policy/teaser-poster.jpg' | relative_url %}
+<div class="container pixel-policy-page">
+  <section class="pixel-policy-card" aria-labelledby="pixel-policy-title">
+    <div class="pixel-policy-copy">
+      <p class="pixel-policy-status">Planned release</p>
+      <h1 id="pixel-policy-title">Pixel Code<br>Policy</h1>
+      <p class="pixel-policy-date">
+        <time datetime="2026-11-30">November 30, 2026</time>
+        <span>U.S. Eastern Time</span>
+      </p>
+      <p class="pixel-policy-note">The paper will appear here after release.</p>
+    </div>
+    <div class="pixel-policy-art" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <section class="pixel-policy-teaser" aria-labelledby="pixel-policy-teaser-title">
+      <h2 id="pixel-policy-teaser-title">Project teaser</h2>
+      <video controls playsinline preload="none" width="960" height="544"
+             poster="{{ teaser_poster_url }}" aria-labelledby="pixel-policy-teaser-title">
+        <source src="{{ teaser_url }}" type="video/mp4">
+        <a href="{{ teaser_url }}">Watch the Pixel Code Policy teaser (MP4)</a>
+      </video>
+    </section>
+  </section>
+  <a class="back-link" href="{{ '/' | relative_url }}">&larr; Back to homepage</a>
+</div>
