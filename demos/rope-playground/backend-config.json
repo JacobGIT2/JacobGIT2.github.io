@@ -1,5 +1,5 @@
 {
-  "websocket_url": "wss://concrete-dennis-wallpaper-academy.trycloudflare.com/socket",
+  "websocket_url": "wss://frontpage-basketball-citizens-oven.trycloudflare.com/socket",
   "service": "native-physics-stream-v7",
   "availability": "Live physics requires the lab virtual simulator. Static viewing and saved replay remain available independently.",
   "control_slots": 1,
