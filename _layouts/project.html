@@ -1,23 +1,20 @@
 ---
 layout: default
 ---
-<div class="container page-content">
-  <div class="detail-header">
-    <h1>{{ page.title }}</h1>
-    <div class="detail-meta">
+<article class="profile-shell profile-project" aria-labelledby="project-title">
+  <header>
+    <h1 id="project-title">{{ page.title }}</h1>
+    <p class="profile-field">
       {% if page.github %}<a href="{{ page.github }}">GitHub</a> &middot; {% endif %}
+      {% if page.project_context %}
+      {{ page.project_context }}
+      {% else %}
       {{ page.date | date: "%B %Y" }}
-    </div>
-    {% if page.tags.size > 0 %}
-    <div class="tags">
-      {% for tag in page.tags %}
-      <span class="tag">{{ tag }}</span>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
+      {% endif %}
+    </p>
+  </header>
   <div class="detail-content">
     {{ content }}
   </div>
-  <a href="{{ '/projects/' | relative_url }}" class="back-link">&larr; Back to Projects</a>
-</div>
+  <a href="{{ '/' | relative_url }}#projects" class="back-link">&larr; Back to Research</a>
+</article>

@@ -1,5 +1,5 @@
 title: Jacob Gong
-description: "CS Researcher — Robotics, Computer Vision, GPU Simulation"
+description: "Columbia University computer science student working on robot learning, manipulation, and real-robot evaluation."
 url: "https://jacobgit2.github.io"
 baseurl: ""
 
@@ -7,9 +7,10 @@ collections:
   projects:
     output: true
     permalink: /projects/:name/
+  project_summaries:
+    output: false
 
 markdown: kramdown
-permalink: /blog/:year/:month/:title/
 
 defaults:
   - scope:
@@ -17,8 +18,3 @@ defaults:
       type: "projects"
     values:
       layout: "project"
-  - scope:
-      path: "_posts"
-      type: "posts"
-    values:
-      layout: "post"

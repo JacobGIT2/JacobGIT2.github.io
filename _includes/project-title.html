@@ -1,0 +1,8 @@
+<h3>
+  {% if include.project.collection == 'projects' %}
+  {% assign project_path = include.project.url | relative_url %}
+  <a href="{{ include.project.external_url | default: project_path }}">{{ include.title }}</a>
+  {% else %}
+  {{ include.title }}
+  {% endif %}
+</h3>
