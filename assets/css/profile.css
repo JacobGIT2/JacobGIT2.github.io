@@ -117,21 +117,6 @@
   font-size: 0.875rem;
 }
 
-.profile-contact .profile-cv {
-  display: inline-block;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--profile-accent);
-  border-radius: 4px;
-  background: var(--profile-accent);
-  color: #fff;
-  text-decoration: none;
-}
-
-.profile-contact .profile-cv:hover {
-  background: #19483e;
-  text-decoration: underline;
-}
-
 .profile-section {
   padding-block: 1.55rem 1.8rem;
   border-top: 1px solid var(--profile-rule);
