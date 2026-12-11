@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c32">
+  <title>双鞋入盒 · 逆序指令回放</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="media/replay.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong><span class="mark" aria-hidden="true">◎</span> 双鞋入盒 <span class="task">place_dual_shoes</span></strong>
+      <nav aria-label="实验导航"><a href="../index.html">实验首页</a><a href="../feature_review/index.html?episode=test-000#replay">正向回放</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>指令倒放，两只鞋的距离会怎样变化？</h1>
+      <p>给冻结的动力学模型 D 依次送入原示范的最后一条指令，直到第一条。两种初始化分别从末帧图像的 E 读数、正向 D 的预测终点出发，随后都只用上一预测和当前指令递推。</p>
+      <p>3 条外部轨迹的 RGB 取自正向录制的示范，按帧倒放，供核对离线预测与独立读图标注。相机画面记录的是原示范中的实际运动。</p>
+    </div>
+    <section aria-labelledby="replay-title">
+      <div class="section-head">
+        <h2 id="replay-title">逐步回放</h2>
+        <label>外部轨迹 <select id="episode"><option value="000">测试 000</option><option value="001">测试 001</option><option value="002">测试 002</option></select></label>
+      </div>
+      <div class="card">
+        <video id="video" controls playsinline preload="auto" width="1088" height="540" src="media/test-000-reverse.mp4"
+               aria-label="原示范倒放与两种逆序预测的同步对照"></video>
+        <div class="controls">
+          <div class="status"><strong id="step-label">逆序步 0</strong><span id="frame-label"></span><span id="command-label"></span></div>
+          <label class="visually-hidden" for="scrubber">逆序步</label>
+          <input id="scrubber" type="range" min="0" max="278" value="0" step="1">
+          <div class="buttons">
+            <button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button>
+            <button type="button" id="first">到终态 <b>k=0</b></button><button type="button" id="last">到原始首帧</button>
+            <a id="video-link" href="media/test-000-reverse.mp4">打开本段 MP4 ↗</a>
+          </div>
+        </div>
+        <div class="readouts">
+          <div>
+            <h3>当前帧读数 <small>原图像素 px</small></h3>
+            <table class="measurements">
+              <thead><tr><th scope="col">来源</th><th scope="col">左鞋</th><th scope="col">右鞋</th><th scope="col">左误差</th><th scope="col">右误差</th></tr></thead>
+              <tbody id="current-values"></tbody>
+            </table>
+          </div>
+          <div class="caption">
+            <p>左鞋和右鞋按示范起点的位置区分。绿十字是左鞋的下排目标，橙十字是右鞋的上排目标。白点为 reader 标注的鞋心。达到 100 px 封顶时，画面省略白点。</p>
+            <p>图中深灰实线为独立标注，绿实线为末帧 E 初始化，橙虚线为正向 D 终点初始化。误差是预测与独立标注的绝对差。</p>
+          </div>
+        </div>
+        <details class="command">
+          <summary>查看当前输入 D 的 14 维指令</summary>
+          <p>原指令按时间倒序逐条输入，保留记录的数值。每侧依次为 6 个关节的绝对目标（弧度）和 1 个夹爪目标（1 张开，0 闭合）。</p>
+          <div id="action"></div>
+        </details>
+      </div>
+      <p class="links"><a id="labels-link" href="../test_reader/000/labels.csv">本段 reader 标注 CSV</a><a id="evidence-link" href="../test_reader/000/evidence.jpg">本段读图示例</a><a href="frames.csv">全部逐步结果 CSV</a></p>
+    </section>
+    <section aria-labelledby="result-title">
+      <div class="section-head"><h2 id="result-title">三条轨迹的平均绝对误差</h2></div>
+      <div class="card result">
+        <table>
+          <thead><tr><th scope="col">外部轨迹</th><th scope="col">预测步数</th><th scope="col">正向基线</th><th scope="col">逆序 · 末帧 E</th><th scope="col">逆序 · 正向 D 终点</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+        <p>每个预测步先取两鞋绝对误差的均值，再按步数汇总，单位为 px。各方向均从第一次送入指令开始计分，独立标注来自对应的原视频帧。</p>
+        <a class="example" href="?episode=001&amp;step=104">查看测试 001 第 104 步的右鞋预测偏差 →</a>
+      </div>
+      <p class="links"><a href="summary.json">完整统计 JSON</a><a href="evaluate.py">评估代码</a><a href="render.py">视频生成代码</a></p>
+    </section>
+    <noscript><p>启用 JavaScript 可逐步查看读数。三段同步标注视频可直接播放。</p><p><a href="media/test-000-reverse.mp4">测试 000</a> · <a href="media/test-001-reverse.mp4">测试 001</a> · <a href="media/test-002-reverse.mp4">测试 002</a></p></noscript>
+  </main>
+</body>
+</html>

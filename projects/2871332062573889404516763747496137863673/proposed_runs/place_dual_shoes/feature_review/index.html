@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>双鞋入盒 · 特征回看</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="media/data.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>特征回看 <span class="task-id">place_dual_shoes</span></div>
+      <nav aria-label="页面导航"><a href="#features">静态测量</a><a href="#replay">动态回放</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>两只鞋，各自离放置目标多远？</h1>
+        <ol class="state-definition">
+          <li><strong>起初在左边的鞋</strong>，从它的鞋心量到盒内<strong>下排中心</strong>（靠画面底边的一排）。</li>
+          <li><strong>起初在右边的鞋</strong>，从它的鞋心量到盒内<strong>上排中心</strong>。</li>
+        </ol>
+        <p>每只鞋各给一个数，单位是 RGB 图上的像素。鞋心越接近自己的目标，数值越小。相距 100 像素或更远都记作 100。</p>
+      </div>
+      <div class="formula"><span>示例帧的 E 输出 · 单位 px</span><strong id="example-state"></strong><span>第一项看左鞋，第二项看右鞋。</span></div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <noscript><p>请启用 JavaScript 查看逐帧测量与回放。</p></noscript>
+    <section id="features" aria-labelledby="static-title">
+      <div class="section-title"><h2 id="static-title">静态测量</h2><span class="meta" id="example-label"></span></div>
+      <div class="panel static-panel">
+        <div class="measurement-layout" id="measurement-layout">
+          <div class="viewer-column">
+            <figure class="frame">
+              <div class="image-box" id="static-box">
+                <img id="static-img" width="320" height="240" alt="静态示例的原始相机帧">
+                <svg class="overlay" id="static-overlay" viewBox="0 0 320 240" aria-hidden="true"></svg>
+              </div>
+              <figcaption><span>相机 RGB</span><span>320 × 240 px</span></figcaption>
+            </figure>
+          </div>
+          <div class="details-column">
+            <div class="table-heading"><h3>两个特征，每行一个</h3><span>单位 px</span></div>
+            <div id="static-table"></div>
+            <p class="table-hint">从左到右分别看同一距离的读图估计、开环预测和参考标注。点选一行，沿引线看这只鞋对应的目标。</p>
+            <div class="layers" id="static-layers" role="group" aria-label="静态画面的图层"></div>
+            <div class="reading-help">
+              <p><strong>如何读图</strong> 十字标出固定目标。E 根据当前图像的亮度、对比度和色差，在相近的训练帧间插值得到两个距离。D 只在首帧读取 E，随后按指令递推。实线圆和虚线圆分别表示 E 和 D 的距离，同一半径对应多个方向。</p>
+              <p>白点是参考鞋心，白线连向目标。鞋心取鞋尖与鞋跟的中点。Agent 在 RGB 画面上复核锚点，再用光流等方法估计中间帧，遮挡时有误差。</p>
+            </div>
+            <a class="jump" href="#replay" id="jump-example">在回放中查看此帧 <span aria-hidden="true">↓</span></a>
+          </div>
+          <svg aria-hidden="true" id="leaders"></svg>
+        </div>
+        <div class="panel-note"><span class="cap-icon" aria-hidden="true">≥</span><p><strong>100 px 封顶</strong>　读数达到 100 时，圆标示距离下界，鞋心可以在圆上或圆外。参考距离封顶时隐藏参考鞋心。</p></div>
+      </div>
+    </section>
+    <section id="replay" aria-labelledby="replay-title">
+      <div class="section-title"><h2 id="replay-title">动态回放</h2><div class="episode-control"><label for="episode">选择片段</label><select id="episode"></select></div></div>
+      <div class="panel">
+        <div class="playback-layout">
+          <div class="viewer-column">
+            <figure class="frame">
+              <div class="image-box">
+                <canvas id="replay-image" width="320" height="240" aria-label="当前回放帧"></canvas>
+                <svg class="overlay" id="replay-overlay" viewBox="0 0 320 240" aria-hidden="true"></svg>
+              </div>
+              <figcaption><span id="current-frame"></span><span id="current-time"></span></figcaption>
+              <div id="error-strip" class="error-strip" aria-label="当前帧的绝对误差，单位为原图像素">
+                <strong id="frame-error-label">本帧绝对误差</strong>
+                <span>左鞋 <b id="left-error">—</b></span><span>右鞋 <b id="right-error">—</b></span>
+                <span>两鞋平均 <b id="mean-error">—</b></span>
+              </div>
+            </figure>
+            <div class="transport">
+              <label class="visually-hidden" for="scrubber">跳到指定帧</label>
+              <input type="range" id="scrubber" min="0" value="0" step="1">
+              <div class="transport-buttons">
+                <button class="play" id="play" type="button"><span class="play-icon" aria-hidden="true"></span><span id="play-label">播放</span></button>
+                <button id="previous" type="button" aria-label="上一帧" title="上一帧">‹</button>
+                <button id="next" type="button" aria-label="下一帧" title="下一帧">›</button>
+                <button id="first" type="button">回到首帧</button>
+                <a href="#" class="video-link" id="raw-video" target="_blank" rel="noopener">原始视频 ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="details-column">
+            <div class="table-heading"><h3>逐帧距离</h3><span>单位 px</span></div>
+            <div id="replay-table"></div>
+            <div class="layers" id="replay-layers" role="group" aria-label="回放画面的图层"></div>
+            <div class="trace-heading"><h3>整段距离变化</h3><span>0–100 px</span></div>
+            <div id="plots"></div>
+            <p id="replay-note" class="table-hint"></p>
+            <div id="reader-links" class="reader-links" hidden>
+              <a id="reverse-frame">在同一 RGB 帧查看反向预测</a>
+              <a id="score-video" target="_blank" rel="noopener">打开带逐帧误差的 MP4 ↗</a>
+              <a id="score-csv">逐帧预测与误差 CSV</a>
+              <a id="label-csv">Reader 原始标注 CSV</a>
+              <a id="reader-evidence" target="_blank" rel="noopener">查看 reader 读图示例 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
