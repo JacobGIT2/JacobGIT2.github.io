@@ -1,0 +1,35 @@
+<h3>E 看见了红块的哪一部分？</h3>
+<p>先看回放中橙色的方块底行和蓝色的横杆底行。夹爪下降、方块仍搁在桌上时，蓝色横杆会往下走，橙色底行停在原处。抓举开始后，方块底行往上走，行号随之减小。两者的距离是 D 判断接近程度的依据。像素原点在 84 × 84 原图左上角，列向右、行向下，从 0 起算。</p>
+<table>
+  <thead><tr><th>冻结状态的分量</th><th>它在单帧里的含义</th><th>怎样读叠加图</th></tr></thead>
+  <tbody>
+    <tr><td><code>x</code>，px</td><td>红块可用列范围的中点 (最左列 + 最右列)/2。</td><td>绿尺两端给出列范围。中央刻度标出中点，可以落在两列之间。</td></tr>
+    <tr><td><code>y</code>，px</td><td>红块轮廓最低的合格行。阴影下面的深红尖角也可能贡献读数。</td><td>方块两侧的橙线与底行齐平，橙色还标出该行的合格轮廓像素及其上方提供支撑的像素。</td></tr>
+    <tr><td><code>bar</code>，px</td><td>中央第 31 至 52 列中，至少 14 个像素满足 98 &lt; G &lt; 195 且 |R−G| &lt; 18 的最后一行。没有合格行时存 0。</td><td>蓝色标出该行通过阈值的灰色像素。无合格行时，回放在读数旁说明。</td></tr>
+    <tr><td><code>v</code>，0/1</td><td>全图至少有 6 个强红种子像素时为 1。否则 <code>(x,y)</code> 都存 0，任务读数返回缺失值。</td><td>紫点逐个标出强红种子像素。横杆底行独立测量。</td></tr>
+  </tbody>
+</table>
+<p>初版直接取强红种子的极值，阈值为 R−G &gt; 40、R−B &gt; 22、G &lt; 135。修订版保留种子，纳入满足「R−G &gt; 22 且 G &lt; 118」或「R−G ≥ 10 且 G &lt; 92」的暗红像素，选取含种子最多的八连通区域。取左右边缘时，一列至少要有两个 R−G &gt; 17 的区域像素。取底行时，该像素正上方相邻三列中至少有两个区域像素。若行或列无有效支持则退回种子。回放把方块的左右端列和中点标成绿色，把底行标成橙色。<a href="../lift/model.py">E 的 shaded_outline、Encoder.encode 和 readout</a></p>
+
+<h3>一处阴影怎样改变了开环预测？</h3>
+<p>开发演示 009 第 28 帧（1.40 秒），人工读到第 37–44 列、底行 48。初版只选到较亮的红面，报告 <code>(39.5,45)</code>。修订版跟到暗红下缘，报告 <code>(40.5,48)</code>。两版在各自 E 下重新拟合 D，同一段指令从第 0 帧推到这里，预测从 <code>(40.57,45.62)</code> 变为 <code>(40.48,47.62)</code>。初版在第 0 帧已经把人工底行 47 读为 45，偏差在执行第一条命令前就出现了。<a href="../lift/read_009.png">带坐标的历史原图</a> · <a href="../lift/manual.txt">人工读数</a> · <a href="../lift/case_note.md">修改前的诊断</a> · <a href="../lift/first_checks.json">初版逐例记录</a> · <a href="../lift/revised_checks.json">修订版逐例记录</a></p>
+<p>在五条开发演示的 60 个终点，按人工读数计算的底行平均绝对误差，同帧 E 从 0.850 降至 0.167 px，从第 0 帧推演的 D 从 1.266 降至 0.568 px。在三条外评演示的 36 个终点，同帧底行误差从 0.278 升至 0.472 px，而开环底行误差从 0.912 降至 0.568 px。修订版仍会合并不同画面，如开发演示 009 的第 45 和 47 帧都给出 <code>(40.5,45,37,1)</code>，人工底行分别为 46 和 45。图像压缩、遮挡和约一像素的目测精度都影响这种差异。<a href="../lift/first_metrics.json">初版开发汇总</a> · <a href="../lift/revised_metrics.json">修订版开发汇总</a> · <a href="../lift/evidence.json">完整状态相同的逐例对照</a> · <a href="../lift/test/rgb_scores.json">外评人工对照</a></p>
+
+<h3>D 怎样把指令变成像素位移？</h3>
+<p>指令 <code>a = (dx,dy,dz,rx,ry,rz,g)</code> 的七个数是发送的平移、旋转和夹爪命令，时间间隔为 0.05 秒。拟合样本为 <code>(E(Iₜ), aₜ, E(Iₜ₊₁))</code>。只保留两端都有红块的相邻帧。开发阶段 45 条演示共 2,199 对，均在每条最多 64 对的上限内。E 的阈值固定，每改一次 E，两端状态和 D 的系数都重新计算。<a href="../pipeline.py">相邻帧采样与开环 rollout</a> · <a href="../lift/audit.py">尺寸与指令对齐检查</a></p>
+<p>D 先计算接近度 <code>n = clip((bar−y+18)/6, 0, 1)</code>，闭爪门控 <code>c = n·1[g&gt;0]</code>，正向竖直命令 <code>u = max(0,dz)</code>，横杠在画面上部的指示量 <code>f = 1[bar≤11]</code>。方块距离横杠至少 18 px 时 <code>n=0</code>，距离缩到 12 px 时 <code>n=1</code>。<code>c</code> 表示模型判断当前可能抓住方块的程度，单帧没有接触力、夹持偏移或滑脱读数。</p>
+<ul>
+  <li>方块的 9 项特征 <code>φ = (f, n−c, c, c·u, c·u², c·dx, c·dy, 3c·ry, 2c·rz)</code> 同时预测水平中点和底行的增量。横杠位于上方时的指示量可吸收接近初期方块底行轻微下移。</li>
+  <li>夹爪的 13 项特征 <code>ψ = (1, dx, dy, dz, 4rx, 3ry, 2rz, g, (bar−30)/20, n, n·dx, n·dz, f)</code> 预测横杠行的增量。</li>
+</ul>
+<p>两组分别求岭回归 <code>W = (XᵀX + I)⁻¹XᵀΔ</code>。第一组取 <code>X=φ, Δ=(Δx,Δy)</code>，第二组取 <code>X=ψ, Δ=Δbar</code>。单步把 <code>(φW块, ψW杠)</code> 加到前三项，再逐项限制在拟合帧观测最小值减 2 px 到最大值加 2 px 之间，<code>v</code> 沿用上一状态。开环时仅第一帧经过 E，后续每步用刚刚预测的状态及下一条命令。<a href="../lift/model.py">features、ridge、Transition 和 step</a></p>
+
+<h3>R 怎样用四个数画出方块和夹爪？</h3>
+<p>R 的拟合样本为同帧的 <code>(sᵢ=E(Iᵢ), Iᵢ)</code>，每条示范均匀选最多 48 帧。开发时 45 条演示给出 2,105 个样本，另 5 条给出 226 帧用于评价。外评前的冻结版本使用全部 50 条、2,331 对。R 每次只输入一个四维向量。<a href="../rgb_decoder/helper.py">配对采样</a> · <a href="../rgb_decoder/lift/fit.json">冻结拟合与哈希</a></p>
+<ol>
+  <li><strong>拟合外观。</strong>由训练图像的中位数和桌面两侧的颜色逐行插出桌面背景。用 <code>bar</code> 在各训练帧提取手腕中心、横杠倾斜率和左右指爪延伸量。将 <code>(x,y,bar)</code> 分别除以 <code>(1.6,1.7,2.3)</code> 并取整分格，每格取一个姿态接近典型值的实例，剔除原方块、保留手部作底图。另从 <code>v=1</code> 且 <code>y−bar≥21</code> 的样本中优先选取方块，按中点和底行对齐 17 × 15 像素图块，用桌面的绿色通道差和颜色掩模估计透明度，选出最接近中位图块的一个。</li>
+  <li><strong>画夹爪。</strong>令 <code>p=(x,y,bar)</code>。训练姿态的距离 <code>dᵢ=‖(p−pᵢ)/(1.4,1.7,3.2)‖²</code>，权重 <code>wᵢ∝exp[−0.5·min(dᵢ−min d,70)]</code>。加权平均得到目标手腕中心、倾斜率和左右延伸量。再按状态和目标姿态挑最多 6 张底图，按复合距离 <code>q</code> 赋权 <code>w∝exp[−0.7(q−min q)]</code>，局部平移、剪切、调整指宽，用裁到 ±3 px 的局部光流配准纹理并混合成手部图 <code>H</code>。这些额外姿态量来自训练时的 RGB，测试时根据输入状态估计。</li>
+  <li><strong>放方块。</strong><code>v&gt;0.5</code> 时，用位移 <code>(x−8,y−12)</code> 将代表图块的锚点放到 <code>(x,y)</code>。若 <code>T</code> 是桌面、<code>S</code> 是移动后的方块，则图像为 <code>H + α·m·(S−H)</code>。其中 <code>α</code> 是图块透明度，<code>m=max(clip((H绿−T绿+67)/45,0,1), smoothstep((行−bar−4)/3))</code> 表示指爪遮挡后可见的程度。<code>v≤0.5</code> 时只返回手部图。<a href="../rgb_decoder/lift/decoder.py">_geometry、_sprite、Decoder._hand 和 render</a></li>
+</ol>
+<p>用冻结权重做一次单变量检查。外评 000 第 0 帧的状态为 <code>(40.5,44,8,1)</code>，经 R 画图再用 E 测量，仍得到同一向量。仅把 <code>x</code> 加 2 px，重测中点为 42.5。仅把 <code>v</code> 改成 0，重测结果为 <code>(0,0,8,0)</code>，红块消失，横杠仍在第 8 行。这是对解码器输入的人工扰动。<a href="../rgb_decoder/lift/test_states.npz">该帧实测状态</a> · <a href="../rgb_decoder/lift/weights.pkl.gz">冻结 R 权重</a></p>
+<p>外评完整 131 帧上，静态中位图、<code>R(E(Iₜ))</code>、<code>R(D 从首帧推演的状态)</code> 的全图 RGB 通道平均绝对误差依次为 10.36、5.22、5.85（0–255）。腕部旋转、红块偏航、三维高度和实际夹持情况在这四个数里无法唯一辨认。不同画面只要得到同一状态，就会解码成同一合成画面，抓起时偶尔可见指尖与块之间出现窄缝。<a href="../rgb_decoder/lift/test_metrics.json">外评像素误差及定义</a> · <a href="../rgb_decoder/lift/notes.md">历史 R 的训练说明与局限</a> · <a href="../rgb_decoder/lift/development.jpg">开发集真实帧与解码帧</a></p>

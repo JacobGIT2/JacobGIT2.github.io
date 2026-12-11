@@ -1,0 +1,59 @@
+{
+  "title": "方块在哪里，夹爪离它还有多远？",
+  "summary": "初版 E 从强红像素量出方块中点与底行，并记录夹爪横杆底行及方块检测标记。四个读数使用页首同一帧。",
+  "frame": "开发 009 · 第 28 帧",
+  "image": "media/examples/lift/frame.png",
+  "width": 640,
+  "height": 480,
+  "groups": [
+    {
+      "label": "方块与夹爪",
+      "rows": [
+        {
+          "name": "方块横向中点 x",
+          "value": "39.5 px",
+          "how": "在满足 R−G>40、R−B>22、G<135 的强红像素中，取最左第 36 列与最右第 43 列的中点。",
+          "index": 0,
+          "target": [
+            288,
+            414
+          ],
+          "layer": "examples/first/lift/midpoint.png"
+        },
+        {
+          "name": "方块底行 y",
+          "value": "45 px",
+          "how": "取强红像素的最低一行。第 45 行仍有 6 个像素达标，下方暗红尖角未通过颜色阈值。",
+          "index": 1,
+          "target": [
+            312,
+            312
+          ],
+          "layer": "examples/first/lift/bottom.png"
+        },
+        {
+          "name": "夹爪横杆底行 bar",
+          "value": "39 px",
+          "how": "在第 31–52 列找至少有 14 个灰色像素的行。最下方是第 39 行，有 19 个。",
+          "index": 2,
+          "target": [
+            472,
+            216
+          ],
+          "layer": "media/examples/lift/bar.png"
+        },
+        {
+          "name": "方块检测标记 v",
+          "value": "1",
+          "how": "全图共有 38 个强红像素，达到 6 个就记为 1。每个紫点代表一个计入的像素。",
+          "index": 3,
+          "target": [
+            264,
+            264
+          ],
+          "layer": "media/examples/lift/detected.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "training_episodes": 50,
+  "training_pairs": 2400,
+  "dimension": 5,
+  "shape": [
+    240,
+    320,
+    3
+  ],
+  "decoder_sha256": "a860776a71dcf9d5ca80ba809a23e500f4dc347532bcf5479007adb4108964e2",
+  "ed_sha256": "4e0cdc3267fc31d2b20322c2dfd3c8fe2d6eb050121855793034c6cdda500fe3",
+  "weights_sha256": "1722849966ac7bdabe4c697da0523d132c79251037e7571330600459bbd0a1de"
+}

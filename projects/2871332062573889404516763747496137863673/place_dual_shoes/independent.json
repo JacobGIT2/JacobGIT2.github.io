@@ -1,0 +1,422 @@
+[
+  {
+    "episode": "009",
+    "frame": 20,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "009",
+    "frame": 44,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "009",
+    "frame": 69,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "009",
+    "frame": 93,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "009",
+    "frame": 118,
+    "near": 0,
+    "far": null,
+    "note": "left edge sliver borderline"
+  },
+  {
+    "episode": "009",
+    "frame": 142,
+    "near": 114,
+    "far": 85,
+    "note": "right partly covered by wrist"
+  },
+  {
+    "episode": "009",
+    "frame": 167,
+    "near": 106,
+    "far": 0,
+    "note": "wrist and gray paddle only above"
+  },
+  {
+    "episode": "009",
+    "frame": 191,
+    "near": 107,
+    "far": 13,
+    "note": "thin tongue tip above"
+  },
+  {
+    "episode": "009",
+    "frame": 216,
+    "near": 107,
+    "far": 101,
+    "note": "second shoe passing over tongue"
+  },
+  {
+    "episode": "009",
+    "frame": 240,
+    "near": 106,
+    "far": 101,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "009",
+    "frame": 265,
+    "near": 106,
+    "far": 101,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "009",
+    "frame": 289,
+    "near": 106,
+    "far": 100,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "019",
+    "frame": 20,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "019",
+    "frame": 46,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "019",
+    "frame": 72,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "019",
+    "frame": 97,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "019",
+    "frame": 123,
+    "near": 0,
+    "far": 37,
+    "note": "heel at left"
+  },
+  {
+    "episode": "019",
+    "frame": 149,
+    "near": 111,
+    "far": 119,
+    "note": "visible wings either side of wrist"
+  },
+  {
+    "episode": "019",
+    "frame": 175,
+    "near": 105,
+    "far": 0,
+    "note": "paddle and arm only above"
+  },
+  {
+    "episode": "019",
+    "frame": 201,
+    "near": 105,
+    "far": 0,
+    "note": "tiny tip below cutoff"
+  },
+  {
+    "episode": "019",
+    "frame": 227,
+    "near": 105,
+    "far": 104,
+    "note": "two wings of passing shoe"
+  },
+  {
+    "episode": "019",
+    "frame": 252,
+    "near": 105,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "019",
+    "frame": 278,
+    "near": 105,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "019",
+    "frame": 304,
+    "near": 105,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "029",
+    "frame": 20,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "029",
+    "frame": 44,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "029",
+    "frame": 68,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "029",
+    "frame": 92,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "029",
+    "frame": 116,
+    "near": 0,
+    "far": 18,
+    "note": "sole on left"
+  },
+  {
+    "episode": "029",
+    "frame": 140,
+    "near": 113,
+    "far": null,
+    "note": "possible sliver beyond gray paddle"
+  },
+  {
+    "episode": "029",
+    "frame": 165,
+    "near": 108,
+    "far": 12,
+    "note": "small white wedge under wrist"
+  },
+  {
+    "episode": "029",
+    "frame": 189,
+    "near": 109,
+    "far": 20,
+    "note": "tongue reaches upper strip"
+  },
+  {
+    "episode": "029",
+    "frame": 213,
+    "near": 108,
+    "far": 69,
+    "note": "two separate visible pieces across strip"
+  },
+  {
+    "episode": "029",
+    "frame": 237,
+    "near": 108,
+    "far": 92,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "029",
+    "frame": 261,
+    "near": 109,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "029",
+    "frame": 285,
+    "near": 109,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "039",
+    "frame": 20,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "039",
+    "frame": 44,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "039",
+    "frame": 69,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "039",
+    "frame": 93,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "039",
+    "frame": 118,
+    "near": 0,
+    "far": 0,
+    "note": "wood"
+  },
+  {
+    "episode": "039",
+    "frame": 142,
+    "near": 114,
+    "far": 42,
+    "note": "only heel clears depth cutoff"
+  },
+  {
+    "episode": "039",
+    "frame": 167,
+    "near": 106,
+    "far": 0,
+    "note": "gray paddle and wrist only above"
+  },
+  {
+    "episode": "039",
+    "frame": 191,
+    "near": 106,
+    "far": 0,
+    "note": "wood"
+  },
+  {
+    "episode": "039",
+    "frame": 216,
+    "near": 106,
+    "far": 30,
+    "note": "only right heel clears cutoff"
+  },
+  {
+    "episode": "039",
+    "frame": 240,
+    "near": 106,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "039",
+    "frame": 265,
+    "near": 106,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "039",
+    "frame": 289,
+    "near": 106,
+    "far": 99,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "049",
+    "frame": 20,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "049",
+    "frame": 45,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "049",
+    "frame": 69,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "049",
+    "frame": 94,
+    "near": 0,
+    "far": 0,
+    "note": "both empty"
+  },
+  {
+    "episode": "049",
+    "frame": 119,
+    "near": 0,
+    "far": 25,
+    "note": "sole on left"
+  },
+  {
+    "episode": "049",
+    "frame": 144,
+    "near": 110,
+    "far": 100,
+    "note": "heel visible beyond gray paddle"
+  },
+  {
+    "episode": "049",
+    "frame": 168,
+    "near": 104,
+    "far": 0,
+    "note": "open tool above"
+  },
+  {
+    "episode": "049",
+    "frame": 193,
+    "near": 103,
+    "far": 0,
+    "note": "tiny sliver below cutoff"
+  },
+  {
+    "episode": "049",
+    "frame": 218,
+    "near": 104,
+    "far": 95,
+    "note": "raised shoe across far row"
+  },
+  {
+    "episode": "049",
+    "frame": 243,
+    "near": 104,
+    "far": 98,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "049",
+    "frame": 267,
+    "near": 104,
+    "far": 98,
+    "note": "two broad shoes, tool overlaps middle"
+  },
+  {
+    "episode": "049",
+    "frame": 292,
+    "near": 104,
+    "far": 98,
+    "note": "two broad shoes, tool overlaps middle"
+  }
+]

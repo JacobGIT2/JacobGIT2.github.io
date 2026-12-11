@@ -1,0 +1,18 @@
+{
+  "question": "How far does the lid free edge project perpendicular to its hinge, in pixels? Outer cover negative, display face positive, zero at edge-on.",
+  "method": "Visual estimates at the exposed side in native-resolution RGB crops. Use the lid pivot near the back of the base and a parallel to the long lid edge through it. Project the free corner normally to that line, allowing extrapolation from a visible edge segment. Ignore casing thickness. Blank estimates represent unreadable evidence.",
+  "readings": {
+    "009": {"0":-34, "20":-34, "35":-34, "51":-34, "66":-34, "82":-34, "97":-22, "113":-21, "128":-13, "144":-5, "159":-2, "175":6, "190":7},
+    "019": {"0":-21, "20":-21, "38":-21, "57":-21, "75":-21, "93":-6, "112":-3, "130":15, "149":20, "167":32, "185":34, "204":46, "222":46},
+    "029": {"0":-50, "20":-50, "37":-50, "53":-50, "70":-50, "87":-46, "104":-32, "120":-30, "137":-21, "154":-11, "171":-9, "187":10, "204":11},
+    "039": {"0":-36, "20":-36, "39":-36, "58":-36, "77":-36, "96":-21, "115":-19, "133":-4, "152":3, "171":20, "190":20, "209":39, "228":39},
+    "049": {"0":-42, "20":-42, "39":-42, "58":-42, "78":-41, "97":-32, "116":-29, "135":-16, "154":-14, "173":null, "193":4, "212":23, "231":23}
+  },
+  "notes": {
+    "009": "Thin purple display edge appears late. Faint white lid over white desk at first. A short side edge persists after approach.",
+    "019": "Bright yellow lid and purple panel. Pivot is just above the broad black trim. Hands cover part of the top edge.",
+    "029": "Large white lid with dark logo. Keyboard texture emerges while the logo is still present. A narrow black display strip remains at end.",
+    "039": "Silver lid, dark keyboard. Blue visible near edge-on and broad later. Mid-approach fingers hide the right side.",
+    "049": "Pale reflective laptop. At 173 casing and screen blend at the tangent, cannot assign sign. Small blue strip by 193."
+  }
+}

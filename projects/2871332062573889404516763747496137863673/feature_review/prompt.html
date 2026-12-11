@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原始 E/D prompt</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 "Inter","PingFang SC",sans-serif; color: #183139; background: #f7f8f4; }
+  main { max-width: 92ch; margin: 2rem auto; padding: 0 clamp(1rem,3vw,2rem); }
+  a { color: #03665c; text-underline-offset: 3px; }
+  h1 { font-size: clamp(1.5rem,4vw,2.2rem); line-height: 1.25; }
+  pre { padding: clamp(1rem,3vw,1.5rem); background: white; border: 1px solid #cbd8d4; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.6 "IBM Plex Mono",Menlo,monospace; }
+</style>
+<style>pre span:target{background:#fff0b8;scroll-margin-top:2rem}</style>
+</head>
+<body>
+<main id="code">
+  <a href="index.html">返回特征回放</a>
+  <h1>原始 E/D prompt</h1>
+  <pre><span id="L1"># Discover a task-specific visual state and learn its forward dynamics
+</span><span id="L2">
+</span><span id="L3">Build an executable world model from demonstrations. Discover what changes matter for this task, design a compact observation program E, and learn a numerical transition D. A useful state must distinguish important outcomes in real images AND support prediction of their evolution under commands. Optimize these together across rounds.
+</span><span id="L4">
+</span><span id="L5">## Inputs and objective
+</span><span id="L6">
+</span><span id="L7">Read interface.md and schema.txt. Audit all 50 anonymous episodes under train/ for counts, timing, shape and action alignment. Only these single-camera RGB frames and synchronized issued commands are evidence. Use Python, NumPy, SciPy, Pillow and classical OpenCV. No neural methods, pretrained models, external data or services, task descriptions, simulator, robot assets, measured state, calibration, annotations, other solutions or prior results. Do not use names, IDs, clocks, frame numbers, episode length or progress as inputs. Work offline in this packet.
+</span><span id="L8">
+</span><span id="L9">At inference, s = E(current RGB) and next_s = D(s, current action). Only the initial image and subsequent commands are available for open-loop prediction. Never synthesize images or fit an image decoder. Keep future images exclusively for target construction and checking.
+</span><span id="L10">
+</span><span id="L11">## 1. Understand the task and discover effects
+</span><span id="L12">
+</span><span id="L13">Inspect diverse fit demonstrations before coding. Identify recurring interactions, relevant entities, relations, changes and plausible subgoals. Distinguish task effects from incidental motion. Identify important intervals where a proxy like robot movement can disagree with the actual outcome. State what can be inferred from a single view, what is ambiguous and what can be ignored.
+</span><span id="L14">
+</span><span id="L15">Before comparing models, define one or more simple, falsifiable task questions with answers that a reader could check on RGB. Cover the main manipulated-object effects, including distinct roles if present. Choose the units and interpretation yourself. Include intermediate changes, quiet periods and difficult interactions. Keep the questions and reference convention fixed across candidates.
+</span><span id="L16">
+</span><span id="L17">## 2. Discover and compare robust visual features
+</span><span id="L18">
+</span><span id="L19">Write a deterministic single-image Python program. Choose the representation, dimensionality and units to suit the task. Consider shape, appearance, extent, configuration, relative geometry, interaction cues, discrete modes or combinations. Geometry and depth proxies are optional. Explain why the state retains each important effect and which ambiguities could make prediction fail. Do not require points, physical coordinates, a particular object count or a shared feature vocabulary.
+</span><span id="L20">
+</span><span id="L21">### Cross-demonstration reliability and information preservation
+</span><span id="L22">
+</span><span id="L23">Define a transparent arithmetic readout of each task answer from a state for evaluation. The readout may simply select a component. On development RGB, check answers independently using direct visual inspection or a distinct measurement. Record image evidence at fixed episode/frame pairs across multiple demos, including difficult cases. Mark unreadable evidence unknown. Check specifically for different visible outcomes that E maps to the same state, swaps, occlusion, and changes induced by irrelevant motion. Reject shortcuts that predict a constant, background, robot motion alone, or delete a hard but important effect. Do not use reference readings to fit parameters.
+</span><span id="L24">
+</span><span id="L25">### Observation boundary
+</span><span id="L26">
+</span><span id="L27">Use the same frozen E on every single frame within one round. Fit any numeric visual parameters on fit RGB only. No past or future frames, actions, cached episode context or hidden state when encoding a query. Expose uncertainty or missingness explicitly when needed.
+</span><span id="L28">
+</span><span id="L29">## 3. Learn stable action-conditioned transitions
+</span><span id="L30">
+</span><span id="L31">Use pipeline.fit. For each sampled adjacent pair independently encode both endpoints with this E. Fit D numerically on (E(I_t), a_t) against E(I_{t+1}). Describe the loss, feature scaling, treatment of uncertainty, and parameter estimation. Choose an interpretable non-neural learner from demonstration evidence. Preserve command cadence. Consider mode changes and compounding errors. Never confuse commands with achieved motion.
+</span><span id="L32">
+</span><span id="L33">Roll out with pipeline.rollout, feeding each prediction into the next step. Compare one step, 5 and 20 steps, and trajectories from frame zero to intermediate and final images. Do not refresh the state mid-rollout. Compare with holding the initial state and substituting commands on the same starts. Command substitution tests sensitivity only.
+</span><span id="L34">
+</span><span id="L35">## 4. Task-aware verification and revision
+</span><span id="L36">
+</span><span id="L37">Use five whole development demonstrations to guide program changes. Compare forecasts against fresh measurements by this round&#x27;s E and independently check task answers on the actual images. Compare both E and D with the same visible evidence. Separate errors in extraction, missing state information, and dynamics when evidence permits. Report unresolved disagreements.
+</span><span id="L38">
+</span><span id="L39">Run the first complete pair BEFORE designing a revision. Save first_metrics.json and case_note.md with a real development discrepancy, episode/time, prediction, remeasurement, independent RGB evidence and a specific proposed change to E. Then implement a materially different extractor or representation motivated by that evidence. Regenerate all targets and refit the same learning procedure from scratch. Keep both pairs. Changes to feature count or semantics are welcome.
+</span><span id="L40">
+</span><span id="L41">Compare candidates on the same task questions, frames and readable support. Report per-effect errors in fixed units, coverage and failures. Raw state losses across representations are incomparable. Prefer preserving actual task information and forecasting its changes over an easy self-prediction score. Freeze the choice on development, retaining the first pair if warranted. If neither works, report the failure and best available pair.
+</span><span id="L42">
+</span><span id="L43">## 5. Implementation and offline validation
+</span><span id="L44">
+</span><span id="L45">Deliver standalone model.py, runnable development code, first_metrics.json, revised_metrics.json, case_note.md, the independent checks and author_notes.md. Record task hypotheses, feature definitions, fitting method, actual results, ambiguous cases, and selection rationale. Distinguish evidence under recorded commands from causal generalization. The external evaluator refits frozen code on all 50 after selection. No access to test inputs or scores during search.
+</span></pre>
+</main>
+</body>
+</html>

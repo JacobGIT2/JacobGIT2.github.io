@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原提案的两个循环 · Generic prompt</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 "Inter","PingFang SC",sans-serif; color: #183139; background: #f7f8f4; }
+  main { max-width: 92ch; margin: 2rem auto; padding: 0 clamp(1rem,3vw,2rem); }
+  a { color: #03665c; text-underline-offset: 3px; }
+  h1 { font-size: clamp(1.5rem,4vw,2.2rem); line-height: 1.25; }
+  pre { padding: clamp(1rem,3vw,1.5rem); background: white; border: 1px solid #cbd8d4; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.6 "IBM Plex Mono",Menlo,monospace; }
+</style>
+<style>pre span:target{background:#fff0b8;scroll-margin-top:2rem}</style>
+</head>
+<body>
+<main id="code">
+  <a href="index.html">返回特征回放</a>
+  <h1>原提案的两个循环 · Generic prompt</h1>
+  <pre><span id="L1"># Discover a primary visual feature, fit its dynamics, then learn to extract it
+</span><span id="L2">
+</span><span id="L3">Build an executable task-specific world model from the 50 anonymous demonstrations in this packet. The model has two programs. E maps one RGB image to the primary feature. D maps that feature and the issued action to the feature at the next frame. The primary feature can be a vector. Choose what it means from the demonstrations.
+</span><span id="L4">
+</span><span id="L5">## Data and inference contract
+</span><span id="L6">
+</span><span id="L7">Read schema.txt and inspect the RGB and action arrays. Use the five whole episodes whose identifiers end in 9 for validation and the other 45 for fitting. Use identifiers only to split or locate samples. Only the supplied single-camera RGB videos and synchronized issued commands are available. Create your own annotations from these images. Work offline with Python, NumPy, SciPy, Pillow or classical OpenCV. Use no neural networks, pretrained models, external annotations or data, calibration, robot assets, simulator, or measured robot state.
+</span><span id="L8">
+</span><span id="L9">At inference E sees only the current RGB image. D sees only the current feature and current command. For an open-loop rollout, initialize once with E and then apply D recursively using the recorded commands. Neither program may use episode identity, frame number, elapsed time or demonstration progress as inputs.
+</span><span id="L10">
+</span><span id="L11">## Loop 1 — Explore the primary feature until the dynamics comparison passes
+</span><span id="L12">
+</span><span id="L13">1. **Define the primary feature.** Inspect fit demonstrations. Decide what the task requires tracking and define a feature a reader can measure on RGB. Write down its components, units and annotation convention. You choose the representation. Define how to measure feature similarity and prediction error in those units. If a threshold is supplied as a percentage, specify its reference scale using the feature definition or fit data before scoring validation.
+</span><span id="L14">2. **Fully annotate the primary feature.** Make a frame-indexed annotation of the defined feature throughout all 50 demonstrations, including the validation videos. Annotations supply the state during this loop, before E exists. Record how they were made. If the video leaves a value genuinely unreadable, mark it explicitly, report the gap, and distinguish incomplete annotation from a successful full annotation. Keep validation labels out of fitting.
+</span><span id="L15">3. **Write and fit D.** On the fit demonstrations learn the transition from the annotated feature at frame t and its issued command to the annotated feature at frame t+1. Keep track of the annotation version that D used.
+</span><span id="L16">4. **Compare similar frames on validation.** Find pairs of validation frames with similar *annotated primary features*. Select the pairs by the features alone, before looking at prediction errors. For each frame in a pair, give D that frame&#x27;s annotated feature and its own actual action. Compare each prediction with the annotation at its own next frame. Record the two frame addresses, feature distance, both prediction errors, the threshold and the comparison result. Write down the pairing and pass rule so another reader can repeat the decision. A lack of comparable frames supplies no evidence of a pass.
+</span><span id="L17">
+</span><span id="L18">If the comparison fails, return to step 1. Reconsider the primary feature in light of the failed frames, fully annotate the revised feature, fit D and repeat the comparison. When the comparison passes, freeze the accepted primary feature definition, annotations and fitted D for the next loop.
+</span><span id="L19">
+</span><span id="L20">## Loop 2 — Write E until its validation error passes
+</span><span id="L21">
+</span><span id="L22">1. **Write E.** Implement a deterministic single-frame visual extractor for the accepted primary feature. Use the fit images and annotations for development or fitting. E must return the components in precisely the order, units and convention used by D.
+</span><span id="L23">2. **Evaluate E on validation.** Compare E applied to each validation image with its saved feature annotation. Report the error in the declared units and against the threshold. Inspect disagreements, revise E, and repeat until the validation error is below the threshold. Keep the feature, annotations and D fixed throughout this loop.
+</span><span id="L24">
+</span><span id="L25">## Deliverables
+</span><span id="L26">
+</span><span id="L27">Save the feature definition, frame-indexed annotations and their provenance, executable D and E with their fitting and evaluation code, and a short record of each actual iteration. Include the validation pairs and errors used for the D decision and the validation measurements used for the E decision. State which loops passed and which remain open. If progress is blocked, preserve the evidence and the last runnable version. Keep external test demonstrations and scores outside the search.
+</span></pre>
+</main>
+</body>
+</html>

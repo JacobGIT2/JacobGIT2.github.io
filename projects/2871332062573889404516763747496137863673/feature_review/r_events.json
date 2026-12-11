@@ -1,0 +1,80 @@
+[
+  {
+    "heading": "接手冻结的 E/D，配对状态与 RGB",
+    "passages": [
+      "Use helper.py to obtain the fixed 45 fit and five development episodes."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "新作者接手冻结的 15 维状态",
+        "detail": "render_a 读取 R prompt、采样程序和已选定的 E/D 代码。从一条拟合示范和五条开发示范各抽四帧，拼图查看鞋、夹爪和鞋盒的外观。",
+        "evidence": "render_a 会话 16:41:06–16:41:15（纽约） · 状态与 RGB 配对程序",
+        "href": "../rgb_decoder/helper.py"
+      },
+      "open_laptop": {
+        "title": "新作者对照开盖画面与 5 维状态",
+        "detail": "render_b 读取 R prompt、状态定义和已选定的 E/D 代码，再从拟合与开发录像各取若干示范，每条查看五个时刻。随后按示范统计有符号盖宽的分位数和其余四维的中位数。",
+        "evidence": "render_b 会话 16:41:10–16:41:29（纽约） · 状态与 RGB 配对程序",
+        "href": "../rgb_decoder/helper.py"
+      },
+      "lift": {
+        "title": "新作者查看方块和夹爪的 4 维状态",
+        "detail": "render_c 读取 R prompt、采样程序和冻结的 E/D 代码。作者查看拟合帧与开发帧，在图下标出方块横向中点、底行和夹爪横梁行，核对数字在画面中的位置。",
+        "evidence": "render_c 会话 16:41:13–16:41:37（纽约） · 状态与 RGB 配对程序",
+        "href": "../rgb_decoder/helper.py"
+      }
+    }
+  },
+  {
+    "heading": "构建并拟合解码器 R",
+    "passages": [
+      "Your decoder may use nonparametric retrieval, local regression, spatial compositing, or other non-neural approaches."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "按三条采样带的读数检索鞋盒照片",
+        "detail": "对齐跨度、中点偏移、达标列数、暗像素和挡片占比。支持鞋材的列很少时，减小中点偏移在距离中的权重。作者同时试了单张近邻照片与多张近邻照片加权平均。",
+        "evidence": "双鞋 R 的拟合、检索与距离计算",
+        "href": "../rgb_decoder/place_dual_shoes/decoder.py"
+      },
+      "open_laptop": {
+        "title": "用转轴位置和有符号盖宽摆放笔记本纹理",
+        "detail": "从拟合照片取出键盘、外盖与屏幕纹理，投到随状态改变的四边形上。作者还试过剪下机械臂一起合成，手臂在图上断成几块，冻结版本只绘制桌面与笔记本。",
+        "evidence": "笔记本 R 的纹理选取、投影与机械臂试验记录",
+        "href": "../rgb_decoder/open_laptop/notes.md"
+      },
+      "lift": {
+        "title": "按目标位置合成夹爪与红块",
+        "detail": "用拟合照片估计夹爪的中心、倾斜和开合，选出相似姿态，用光流对齐夹爪纹理再混合。把一张清晰的红块图像移到状态指定的横向中点和底行。",
+        "evidence": "方块 R 的姿态拟合、光流配准与红块放置",
+        "href": "../rgb_decoder/lift/decoder.py"
+      }
+    }
+  },
+  {
+    "heading": "根据验证集结果选择并冻结 R",
+    "passages": [
+      "Use the five development episodes to choose a decoding approach and inspect real-vs-reconstructed images of held-out configurations."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "看过夹爪重影后，保留 600 张代表照片",
+        "detail": "五条开发示范上，整图 RGB 平均绝对误差（0–255）为静态均值 33.95、全库最近邻 18.17、多图平均 19.34、代表图库 18.87。多图平均出现半透明夹爪。作者选用每次返回一张实拍的代表图库，将图片存储从约 475 MiB 减至 21 MiB。",
+        "evidence": "开发指标、图片对照与冻结理由",
+        "href": "../rgb_decoder/place_dual_shoes/notes.md"
+      },
+      "open_laptop": {
+        "title": "比较连续开盖效果，选用几何渲染",
+        "detail": "在五条开发示范上，整图 RGB 平均绝对误差（0–255）为几何渲染 23.94、静态均值 32.65、最近邻照片 27.42。最近邻照片切换时外观会跳变，但用 E 重读盖宽的误差只有 1.46 px，几何渲染为 15.28 px。作者保留了能连续显示盖宽变化的几何方案。",
+        "evidence": "开发集的像素、盖宽与连续性比较",
+        "href": "../rgb_decoder/open_laptop/notes.md"
+      },
+      "lift": {
+        "title": "比较静态图、最近邻与合成图，保留合成方案",
+        "detail": "在五条开发示范的 226 帧上，整图 RGB 平均绝对误差（0–255）为静态中位图 10.07、最近邻照片 7.68、合成图 5.71。用 E 重读合成图，方块底行与输入状态的平均绝对差为 0.00 px。两条腕部旋转明显的示范里，画出的手腕转幅仍偏小。",
+        "evidence": "五条开发示范的数值与逐图检查",
+        "href": "../rgb_decoder/lift/notes.md"
+      }
+    }
+  }
+]

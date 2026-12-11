@@ -1,0 +1,82 @@
+{
+  "task": "lift",
+  "version": "revised",
+  "ed_sha256": "90520ff666f20da02b021684e82c61b2499fb0111e4795c98c57c8fb2a303afa",
+  "decoder_sha256": "e91fe77a428f7e7e4d1618135a0ec24b671d876c37e9599273db83f31a58d0c3",
+  "dev_comparison": {
+    "episode": "009",
+    "frame": 28,
+    "versions": {
+      "first": {
+        "readout": [
+          39.5,
+          45.0
+        ],
+        "forecast": [
+          40.57077787607641,
+          45.62198581542679
+        ]
+      },
+      "revised": {
+        "readout": [
+          40.5,
+          48.0
+        ],
+        "forecast": [
+          40.48414893592713,
+          47.62390217216698
+        ]
+      }
+    }
+  },
+  "test": [
+    {
+      "id": "000",
+      "frames": 40,
+      "native_shape": [
+        84,
+        84,
+        3
+      ],
+      "state_dimension": 4,
+      "fps": "20",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "75711910b064"
+    },
+    {
+      "id": "001",
+      "frames": 49,
+      "native_shape": [
+        84,
+        84,
+        3
+      ],
+      "state_dimension": 4,
+      "fps": "20",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "c0aaefe7a8f6"
+    },
+    {
+      "id": "002",
+      "frames": 42,
+      "native_shape": [
+        84,
+        84,
+        3
+      ],
+      "state_dimension": 4,
+      "fps": "20",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "378b36c02d72"
+    }
+  ]
+}

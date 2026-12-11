@@ -1,0 +1,59 @@
+{
+  "title": "初版 E 怎样从暗轮廓估计盖宽？",
+  "summary": "初版用锚点右侧 12 列的暗轮廓估算盖宽，另记锚点列、轮廓底行和有效列占比。",
+  "frame": "开发 039 · 第 228 帧",
+  "image": "media/examples/laptop/frame.png",
+  "width": 712,
+  "height": 608,
+  "groups": [
+    {
+      "label": "盖板",
+      "rows": [
+        {
+          "name": "暗轮廓换算盖宽 d",
+          "value": "+36.10 px",
+          "how": "在锚点右侧 12 列分别取最下与最上暗像素的行号差。绿线标出排序后居中的两个高度 84 和 86 px。中位数 85 px 代入 1.06 × 高度 − 54 得到盖宽估计。",
+          "index": 0,
+          "target": [
+            246,
+            318
+          ],
+          "layer": "examples/first/open_laptop/silhouette-height.png"
+        },
+        {
+          "name": "锚点横坐标 x",
+          "value": "144 px",
+          "how": "从左向右累计灰度低于 201 的像素。第 6 个暗像素所在的列就是锚点。",
+          "index": 1,
+          "target": [
+            178,
+            214
+          ],
+          "layer": "media/examples/laptop/anchor-x.png"
+        },
+        {
+          "name": "暗轮廓底行",
+          "value": "176 px",
+          "how": "每列取最下方暗像素的行号。12 个底行的中间两项为 175 和 177，蓝色虚线标出中位数第 176 行。",
+          "index": 2,
+          "target": [
+            278,
+            490
+          ],
+          "layer": "examples/first/open_laptop/bottom-row.png"
+        },
+        {
+          "name": "有效采样列占比",
+          "value": "12 / 12 = 1.00",
+          "how": "采样范围是 x = 156 至 167。列中有至少一个灰度 < 201 的像素就算有效。紫色短线逐列标出有效位置。",
+          "index": 3,
+          "target": [
+            250,
+            554
+          ],
+          "layer": "examples/first/open_laptop/valid-columns.png"
+        }
+      ]
+    }
+  ]
+}

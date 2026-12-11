@@ -1,0 +1,201 @@
+[
+  {
+    "heading": "定义一级feature",
+    "passages": [
+      "Read interface.md and schema.txt. Audit all 50 anonymous episodes under train/ for counts, timing, shape and action alignment.",
+      "Inspect diverse fit demonstrations before coding. Identify recurring interactions, relevant entities, relations, changes and plausible subgoals."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "核对 RGB 和动作，查看双鞋进入鞋盒的过程",
+        "detail": "两只鞋先后进入盒子时，近排和远排分别露出了多少鞋材？\nagent 首先读 prompt 和接口，接着核对数据格式，列出 50 条示范的图像与动作形状，从 5 条拟合示范各取 6 帧拼图。它随后放大鞋经过盒沿和夹爪离开后的画面。",
+        "evidence": "12:44:13–12:44:29 · 拟合示范拼图 fit.jpg",
+        "href": "../place_dual_shoes/fit.jpg"
+      },
+      "open_laptop": {
+        "title": "核对 RGB 和动作，观察盖板开合",
+        "detail": "夹爪接近并合拢后，盖板实际打开了多少？\nagent 首先读 prompt 和接口，然后核对数据格式，检查 50 条示范的数组，从 6 条拟合示范各取 6 帧。它看到夹爪接近后，盖板外侧逐渐转走，有的画面露出键盘和屏幕。仅看夹爪是否合拢无法量出开盖程度。",
+        "evidence": "12:44:17–12:44:29 · 拟合示范拼图 fit_inspection.jpg",
+        "href": "../open_laptop/fit_inspection.jpg"
+      },
+      "lift": {
+        "title": "核对 RGB 和动作，观察红块何时离开桌面",
+        "detail": "夹爪移动时，红块横向移了多少，又被提起了多少？\nagent 首先读 prompt 和接口，然后核对数据格式，列出 50 条示范的长度和形状，再从 5 条拟合示范各取 7 帧。拼图里夹爪先移动，红块仍在原处。夹爪合拢后，红块才随手上移。",
+        "evidence": "12:44:23–12:44:32 · 拟合示范拼图 look.jpg",
+        "href": "../lift/look.jpg"
+      }
+    }
+  },
+  {
+    "heading": "partial annotation",
+    "passages": [
+      "Before comparing models, define one or more simple, falsifiable task questions with answers that a reader could check on RGB.",
+      "On development RGB, check answers independently using direct visual inspection or a distinct measurement."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "确定近排、远排各露出多宽的鞋材",
+        "detail": "两只鞋会经过同一片区域。agent 按它们在盒里的位置分排，各量最左到最右达标列的跨度。每列至少要有 4 个可见鞋材像素。它在五条开发示范的固定帧上另行读尺，供两版共同核对。\n两版 E 可以用不同规则识别鞋材，但都要回答同一问题：近排和远排分别露出了多宽的鞋材？",
+        "evidence": "12:45:14–12:45:43 · 测量约定 questions.md",
+        "href": "../place_dual_shoes/questions.md"
+      },
+      "open_laptop": {
+        "title": "用有符号的盖板投影宽度衡量开合",
+        "detail": "在较少遮挡的一端，沿转轴法线量到盖板自由边的投影距离。可见外盖记负，屏幕面记正，侧立时接近零。agent 先在五条开发示范的固定帧上独立估读，给分辨不清的帧留空。\n两版 E 都用这把尺评价开盖程度。初版从暗轮廓估宽，修订版从转轴与盖边估宽，评价两者时用同一组独立读数。",
+        "evidence": "12:46:07 · RGB 读数与约定 references.json",
+        "href": "../open_laptop/references.json"
+      },
+      "lift": {
+        "title": "定下红块横向中点与底行两把尺",
+        "detail": "横向位置取可见红块最左和最右列的平均值，底行取方块轮廓最下方的像素行。agent 在放大的开发帧上读坐标，保留暗红棱角，排除灰色手指。边缘读不清时记为未知。\n两版 E 可以用不同的像素规则找红块，但都要对照同一组中点与底行读数。",
+        "evidence": "12:45:07–12:45:45 · 固定的逐帧读数 manual.txt",
+        "href": "../lift/manual.txt"
+      }
+    }
+  },
+  {
+    "heading": "选辅助feature，写E",
+    "passages": [
+      "Choose the representation, dimensionality and units to suit the task."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "三条采样带各取四项特征，共 12 维",
+        "detail": "在近排、远排和盒口上方分别量鞋材跨度、跨度中点相对盒心的偏移、达标列数和暗像素占比。此时还没有单列灰色夹爪挡片的占比。",
+        "evidence": "初版 E 的特征定义 · model.py",
+        "href": "../place_dual_shoes/model.py",
+        "features": "first"
+      },
+      "open_laptop": {
+        "title": "选取盖宽、锚点、局部底行和有效列占比",
+        "detail": "初版 E 在锚点附近取 12 个采样列，按暗轮廓高度估算有符号盖宽，并记录锚点横坐标、局部底行和有效列占比，得到 4 维状态。",
+        "evidence": "初版 E 的特征定义 · model.py",
+        "href": "../open_laptop/model.py",
+        "features": "first"
+      },
+      "lift": {
+        "title": "选取红块中点、底行、夹爪横梁行和可见标记",
+        "detail": "初版 E 用高饱和红像素的边界确定方块的横向中点与底行，再加入夹爪横梁行和方块可见标记，得到 4 维状态。",
+        "evidence": "初版 E 的特征定义 · model.py",
+        "href": "../lift/model.py",
+        "features": "first"
+      }
+    }
+  },
+  {
+    "heading": "写D",
+    "passages": [
+      "Fit D numerically on (E(I_t), a_t) against E(I_{t+1})."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "id": "shoes-d-fit",
+        "title": "固定 12 维 E，每步用 14 条相似的历史转移预测下一帧",
+        "detail": "训练时，45 条示范各抽 64 对相邻帧。两帧都用同一个 E 读数，得到 2,880 条「当前帧特征、当步动作、下一帧特征」记录。D 用这些记录计算各维特征的取值范围，建立检索索引。下一帧的训练目标也来自 E。\n预测时，D 按「当前特征 + 当步动作」的加权距离，找出最相似的 14 条记录。代码预设邻居数为 14、状态斜率为 0.8。每一步实际从数据估计的是这组邻居的局部截距，因此无需预先拟合一套全局回归系数。",
+        "explanation": {
+          "summary": "用一个鞋宽读数看懂局部截距怎么算",
+          "paragraphs": [
+            "假设当前远排鞋宽是 42 px。有一条近邻记录，当时的 E 读数是 40 px，执行相似动作后，下一帧的 E 读数是 50 px。这条记录给出的预测是 50 + 0.8 × (42 − 40) = 51.6 px。",
+            "14 条记录各给一个预测，距离越近权重越大。对任一特征，记当前读数为 s，第 i 条近邻的前后帧读数为 sᵢ、s′ᵢ，归一化权重为 wᵢ。把加权平均展开，预测值 = 0.8 × s + b，其中 b = Σᵢ wᵢ(s′ᵢ − 0.8 × sᵢ)。这个 b 就是用本次 14 条记录估计的截距，每个特征各有一个。",
+            "代码最后把各维预测限制在训练读数的取值范围内。开环回放时，用这次预测的状态和下一条动作重新查邻居。"
+          ]
+        },
+        "evidence": "初版拟合后的开发记录 · first_metrics.json",
+        "href": "../place_dual_shoes/first_metrics.json"
+      },
+      "open_laptop": {
+        "title": "固定 4 维 E，在相似状态和动作中学习转移",
+        "detail": "用同一个 E 编码 45 条拟合示范中的 2,880 对相邻帧。D 根据当前状态和动作，在邻近训练样本中估计下一帧的状态。",
+        "evidence": "初版拟合后的开发记录 · first_metrics.json",
+        "href": "../open_laptop/first_metrics.json"
+      },
+      "lift": {
+        "title": "固定 4 维 E，用岭回归学习位移",
+        "detail": "用这个 E 编码 45 条拟合示范中的 2,199 对相邻帧。D 用岭回归拟合状态变化，把夹爪与红块的距离及开合命令纳入预测。",
+        "evidence": "初版拟合后的开发记录 · first_metrics.json",
+        "href": "../lift/first_metrics.json"
+      }
+    }
+  },
+  {
+    "heading": "验证集评估：一级feature监督E，E result（所有feature）监督D",
+    "passages": [
+      "Compare forecasts against fresh measurements by this round's E and independently check task answers on the actual images."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "发现 E 和 D 一起把夹爪当成鞋材",
+        "detail": "开发 039 第 142 帧，远排鞋跟在右边，左边露出灰色夹爪挡片。RGB 读尺约 42 px，E 量出 109 px，从起点开环的 D 给出 111 px。两者只差 2 px，却都明显高估了鞋宽。\n拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。",
+        "evidence": "12:46:25 · 首轮反馈 case_note.md",
+        "href": "../place_dual_shoes/case_note.md"
+      },
+      "open_laptop": {
+        "title": "发现夹爪会挤进用于量盖宽的窄带",
+        "detail": "开发 019 第 112 帧，RGB 中只露出约 −3 px 外盖，E 却量成 +40.3 px，开环 D 给出 +20.2 px。机器人和底座都被计入暗轮廓。另一条开发示范 039 中，初版甚至给明显宽盖和近侧立盖板几乎相同的读数。\n拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。",
+        "evidence": "12:46:58 · 首轮反馈 case_note.md",
+        "href": "../open_laptop/case_note.md"
+      },
+      "lift": {
+        "title": "发现低饱和度的暗红尖角被漏掉",
+        "detail": "开发 009 第 28 帧，RGB 可见的最低点在第 48 行。第一版 E 只读到 45 行，开环 D 给出 45.62 行。核对原图还发现，第 0 帧 E 的底行已经偏上，部分开环误差从起点就存在。\n拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。",
+        "evidence": "12:46:54 · 首轮反馈 case_note.md",
+        "href": "../lift/case_note.md"
+      }
+    }
+  },
+  {
+    "heading": "第二轮 · 选辅助feature，写E → 写D → 验证集评估",
+    "passages": [
+      "Then implement a materially different extractor or representation motivated by that evidence. Regenerate all targets and refit the same learning procedure from scratch."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "扣除灰色挡片，把每条带的挡片占比加进 E",
+        "detail": "agent 在拟合帧里检查挡片的灰度与形状，再用它们筛掉鞋材候选中的挡片。三条带各多一项读数，状态由 12 维变成 15 维。重新取训练目标、拟合 D 后，同一帧远排的 E 为 42 px，D 仍高估到 85.4 px。",
+        "evidence": "12:46:30–12:46:55 · 拟合帧里的挡片",
+        "href": "../place_dual_shoes/fit_paddles.png",
+        "features": "revised"
+      },
+      "open_laptop": {
+        "title": "改用转轴与盖边几何，重新拟合 D",
+        "detail": "正视和斜视分别找底座、转轴或盖边。E 输出盖宽、锚点横坐标、转轴行、转轴方向和规则分数 q。按新 E 重算目标并训练同一种 D。019 第 112 帧的 E 改为 −10.9 px，开环 D 改为 −5.0 px。",
+        "evidence": "12:48:02–12:48:36 · 修订 E 与重训结果的同帧对照",
+        "href": "media/open_laptop_revision_019.png",
+        "features": "revised"
+      },
+      "lift": {
+        "title": "从强红核心扩展到相连暗边，重新训练 D",
+        "detail": "保留原来的 4 个状态量。E 从高饱和红区向相连的暗色表面扩展，对底端的单个像素要求上一行有相邻像素支撑。用新轮廓重算目标并重训岭回归后，009 同一帧的 E 读到 48 行，D 给出 47.62 行。",
+        "evidence": "12:47:22–12:47:25 · 两版 E/D 的同帧对照",
+        "href": "media/lift_revision.png",
+        "features": "revised"
+      }
+    }
+  },
+  {
+    "heading": "冻结E/D",
+    "passages": [
+      "Freeze the choice on development, retaining the first pair if warranted."
+    ],
+    "tasks": {
+      "place_dual_shoes": {
+        "title": "按两排的开发误差取舍，冻结修订版",
+        "detail": "相对独立 RGB 读数，远排 E 的平均绝对误差从 3.84 降到 1.02 px，开环 D 从 8.87 降到 8.10 px。近排两项略有上升（E 0.45→0.77，D 3.99→4.07 px）。agent 为减少远排误检，保留修订版。\n两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。",
+        "evidence": "12:47:09 · 版本选择与逐排误差",
+        "href": "../place_dual_shoes/author_notes.md"
+      },
+      "open_laptop": {
+        "title": "按 59 个可读开发终点冻结几何版",
+        "detail": "对独立 RGB 读数，盖宽的平均绝对误差从 15.82 降到 8.85 px，从起点开环的 D 从 13.09 降到 6.90 px。开发 039 第 20 帧仍有较大误差。外盖约 −36 px，修订 E 读成了 0 px。\n两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。",
+        "evidence": "12:49:19 · 版本选择与未解决的失败",
+        "href": "../open_laptop/author_notes.md"
+      },
+      "lift": {
+        "title": "底行观测和开环预测都改善，冻结新轮廓",
+        "detail": "60 个开发终点上，底行 E 的平均绝对误差从 0.850 降到 0.167 px，开环 D 从 1.266 降到 0.568 px。横向开环误差为 0.245 px，直接保持初始横向位置也有 0.241 px。改进最明显的是竖直方向。\n两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。",
+        "evidence": "12:47:46 · 版本选择与逐项误差",
+        "href": "../lift/author_notes.md"
+      }
+    }
+  }
+]

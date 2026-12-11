@@ -1,0 +1,102 @@
+{
+  "task": "lift",
+  "frames": 131,
+  "clips": [
+    {
+      "clip": "000",
+      "frames": 40,
+      "errors": {
+        "frame": {
+          "count": 846720,
+          "static": 8049679,
+          "measured": 3492245,
+          "predicted": 3623031
+        },
+        "detail": {
+          "count": 182400,
+          "static": 4129918,
+          "measured": 1481253,
+          "predicted": 1617002
+        },
+        "changed_since_5": {
+          "count": 88944,
+          "static": 4392575,
+          "measured": 1852435,
+          "predicted": 1867677
+        }
+      }
+    },
+    {
+      "clip": "001",
+      "frames": 49,
+      "errors": {
+        "frame": {
+          "count": 1037232,
+          "static": 10624301,
+          "measured": 5986265,
+          "predicted": 7154083
+        },
+        "detail": {
+          "count": 223440,
+          "static": 5658350,
+          "measured": 2765161,
+          "predicted": 3276506
+        },
+        "changed_since_5": {
+          "count": 110784,
+          "static": 5775115,
+          "measured": 3396287,
+          "predicted": 3967283
+        }
+      }
+    },
+    {
+      "clip": "002",
+      "frames": 42,
+      "errors": {
+        "frame": {
+          "count": 889056,
+          "static": 10040987,
+          "measured": 4988119,
+          "predicted": 5453765
+        },
+        "detail": {
+          "count": 191520,
+          "static": 5508182,
+          "measured": 2430948,
+          "predicted": 2637120
+        },
+        "changed_since_5": {
+          "count": 103740,
+          "static": 5678283,
+          "measured": 2909526,
+          "predicted": 3323753
+        }
+      }
+    }
+  ],
+  "mae": {
+    "frame": {
+      "static": 10.355169188116298,
+      "measured": 5.216944559842597,
+      "predicted": 5.853167030170847
+    },
+    "detail": {
+      "static": 25.606753046738984,
+      "measured": 11.178120396410874,
+      "predicted": 12.60651533413687
+    },
+    "changed_since_5": {
+      "static": 52.216289691170076,
+      "measured": 26.883388034323225,
+      "predicted": 30.1801606759197
+    }
+  },
+  "crop_xyxy": [
+    24,
+    20,
+    62,
+    60
+  ],
+  "definition": "Mean absolute RGB channel difference in native 0..255 values, before video encoding. Static is a per-pixel training median over 151 frames. Detail uses the displayed fixed crop. Changed pixels differ from the frame 5 commands earlier by summed absolute RGB >36. Scores pool channel values over all three test clips."
+}

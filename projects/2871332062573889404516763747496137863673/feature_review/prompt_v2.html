@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposed pipeline · E/D 通用 prompt</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 "Inter","PingFang SC",sans-serif; color: #183139; background: #f7f8f4; }
+  main { max-width: 92ch; margin: 2rem auto; padding: 0 clamp(1rem,3vw,2rem); }
+  a { color: #03665c; text-underline-offset: 3px; }
+  h1 { font-size: clamp(1.5rem,4vw,2.2rem); line-height: 1.25; }
+  pre { padding: clamp(1rem,3vw,1.5rem); background: white; border: 1px solid #cbd8d4; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.6 "IBM Plex Mono",Menlo,monospace; }
+</style>
+<style>pre span:target{background:#fff0b8;scroll-margin-top:2rem}</style>
+</head>
+<body>
+<main id="code">
+  <a href="index.html">返回特征回放</a>
+  <h1>Proposed pipeline · E/D 通用 prompt</h1>
+  <pre><span id="L1"># Learn task-specific dynamics on the demonstration distribution
+</span><span id="L2">
+</span><span id="L3">Build a world model for one anonymous task. First discover a primary feature set whose dynamics are predictable when its values are independently annotated. Then write a single-frame extractor E for that feature set. The final model receives one initial RGB frame and the subsequent issued commands. It must predict task-relevant changes on new demonstrations from the same distribution.
+</span><span id="L4">
+</span><span id="L5">## 1. Inputs and split
+</span><span id="L6">
+</span><span id="L7">Work offline with ./py. Read schema.txt and check that command t connects RGB frames t and t+1. Your only scene evidence is the 50 supplied single-camera RGB videos and synchronized commands. Use pipeline.episodes() for the 45 fit and five whole validation episodes. Use Python, NumPy, SciPy, Pillow and classical OpenCV. Neural networks, pretrained models, external annotations or data, simulator state, measured EE pose, URDF and calibration are outside the information set. Episode identity, time, progress and future frames are unavailable as model inputs.
+</span><span id="L8">
+</span><span id="L9">## 2. Fix the task question before exploring features
+</span><span id="L10">
+</span><span id="L11">Inspect diverse fit videos. Identify which object changes indicate task progress and where robot motion alone could give a misleading answer. Define one or more outcomes y that a reader can check on RGB. Fix their meaning, units, reading convention, critical intervals and evaluation protocol across candidates. For each candidate primary feature vector z, specify how to read those same outcomes from z. A candidate may include information needed to forecast y even if it is unnecessary for measuring y in the current frame.
+</span><span id="L12">
+</span><span id="L13">Before inspecting validation scores, record numerical error tolerances for D, E and the composed rollout, minimum readable coverage, and the required comparison with holding the starting value. Justify them using task significance and repeatability of readings on fit RGB. Specify how they apply to quiet and changing intervals. For a new feature component, set its E tolerance before evaluating that candidate.
+</span><span id="L14">
+</span><span id="L15">## 3. Explore primary features with full annotation and D
+</span><span id="L16">
+</span><span id="L17">1. **Define z.** Start with the simplest observable candidate that could predict the fixed outcomes under commands. Document each component, its units and its visibility conditions. Let the demonstrations determine the representation.
+</span><span id="L18">2. **Fully annotate the candidate.** Record z for every frame of all 50 author-visible episodes, with per-component readability masks. Keep independent RGB readings of y for scoring. RGB measurement tools and assisted annotation are allowed. Audit their outputs against original frames across episodes, especially around changes and occlusions. Keep the reference procedure independent of the candidate E and D. Mark unresolved values unknown. When z changes, reuse valid annotations and acquire the affected components. Track coverage by component and interval.
+</span><span id="L19">3. **Fit D on annotated transitions.** Use the 45 fit episodes to learn (annotated z_t, issued action_t) → annotated z_(t+1) from valid adjacent pairs. Explain the learner, its fitted quantities and its treatment of missing values. Write an annotation-based fitting driver. The supplied pipeline.fit builds targets with E and is unsuitable for this operation. Use pipeline.rollout or equivalent open-loop code at the recorded command cadence.
+</span><span id="L20">4. **Test distinguishability.** Across different validation demonstrations, find segments with similar annotated starting features **and similar subsequent command sequences**. Define the distance scales on fit data and report match quality and count. Check whether their independently read future outcomes diverge over a task-relevant horizon, and whether D&#x27;s errors on each segment exceed tolerance. Diverging futures motivate a search for missing observable state. If the futures agree but D misses them, investigate D first. If there are too few comparable segments, report the uncertainty.
+</span><span id="L21">5. **Decide on the whole validation set.** Roll out from annotated starts for 1, 5 and 20 steps where available, and from frame zero through intermediate and final outcomes. Report per-outcome errors, coverage and the hold baseline, including the critical intervals. Use matched segments to diagnose failures. Use the predeclared criteria on the full validation set to decide whether to accept. If a criterion fails, revise z or D according to the evidence and repeat. If the data cannot resolve the failure, report the best candidate and the unmet criterion.
+</span><span id="L22">
+</span><span id="L23">## 4. Learn E with the selected z and D fixed
+</span><span id="L24">
+</span><span id="L25">Write deterministic code E(current RGB) → z. E may use visual cues internally. A separate auxiliary-feature output is optional. Develop the extraction rules and calibrate numerical parameters on fit data. On validation, compare each output component directly with its independent annotation. Inspect actual frames, record failure cases, and revise E until its error and coverage criteria pass. If a required feature is repeatedly unreadable from a single frame, return to feature selection or model its missingness explicitly. Recheck D whenever the state definition changes.
+</span><span id="L26">
+</span><span id="L27">## 5. Freeze and test the actual rollout
+</span><span id="L28">
+</span><span id="L29">Run the following comparison on validation before freezing. If only the E-start rollout fails, inspect initial extraction errors and how D amplifies them. Record any unresolved failure. Freeze the feature definition, E, D procedure, thresholds and scoring rules. The external evaluator may refit D on annotated transitions from all 50 episodes using that frozen procedure. Reserve separate same-distribution test episodes for the evaluator, which obtains independent references under the frozen reading convention.
+</span><span id="L30">
+</span><span id="L31">Report three results on the same test episodes. Use identical actions, the same fitted D and common readable targets for the two rollouts.
+</span><span id="L32">
+</span><span id="L33">- **D alone** — start from the annotated initial z and roll out D.
+</span><span id="L34">- **E alone** — compare E on individual real frames with their annotated z.
+</span><span id="L35">- **Delivered world model** — start from E(initial RGB) and roll out D without refreshing from later RGB. Score the fixed task outcomes against independent readings.
+</span><span id="L36">
+</span><span id="L37">The third result determines whether the in-distribution goal is met. Use the first two to explain the result. Keep test results out of model selection. If you only have the author packet, deliver the evaluator entry point and mark external acceptance pending.
+</span><span id="L38">
+</span><span id="L39">## Deliverables
+</span><span id="L40">
+</span><span id="L41">Deliver executable E and D, the annotation-based fitting and evaluation scripts, versioned annotations and masks, and a short experiment record. For each revision, record the observed failure, the change, the comparable validation results and the decision. Supply commands to reproduce the selected fit and the three evaluations. A new author should be able to tell what was measured, what was learned and which claims the available demonstrations support.
+</span></pre>
+</main>
+</body>
+</html>

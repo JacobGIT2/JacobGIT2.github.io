@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冻结 E/D 后给 R 作者的 prompt</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 "Inter","PingFang SC",sans-serif; color: #183139; background: #f7f8f4; }
+  main { max-width: 92ch; margin: 2rem auto; padding: 0 clamp(1rem,3vw,2rem); }
+  a { color: #03665c; text-underline-offset: 3px; }
+  h1 { font-size: clamp(1.5rem,4vw,2.2rem); line-height: 1.25; }
+  pre { padding: clamp(1rem,3vw,1.5rem); background: white; border: 1px solid #cbd8d4; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.6 "IBM Plex Mono",Menlo,monospace; }
+</style>
+<style>pre span:target{background:#fff0b8;scroll-margin-top:2rem}</style>
+</head>
+<body>
+<main id="code">
+  <a href="index.html">返回特征回放</a>
+  <h1>冻结 E/D 后给 R 作者的 prompt</h1>
+  <pre><span id="L1"># Decode a frozen visual state into RGB
+</span><span id="L2">
+</span><span id="L3">Learn an executable, non-neural mapping R from the full numerical state of the supplied frozen model to a representative native-resolution RGB image. The intended use is to view an open-loop dynamics rollout. The original E and D and their selection are fixed. The only scene evidence is the 50 anonymous RGB and synchronized-command episodes in this packet. Do not consult external data, other projects, other models, annotations, test sets, or networks. Use NumPy, SciPy, OpenCV, or Pillow. No neural models or pretrained weights.
+</span><span id="L4">
+</span><span id="L5">Use helper.py to obtain the fixed 45 fit and five development episodes. It pairs each real RGB frame with the state produced by the selected single-frame encoder, sampling up to 48 uniformly spaced frames per episode. Fit on those (state, RGB) pairs. Use the five development episodes to choose a decoding approach and inspect real-vs-reconstructed images of held-out configurations. All 50 observations can be used for a final refit only after freezing the code. Commands remain available in the packet, but neither fit_decoder nor the decoder takes actions. Do not use additional data to tune the decoder.
+</span><span id="L6">
+</span><span id="L7">Deliver standalone decoder.py exposing fit_decoder(states, images) and a fitted, pickleable object with render(state) -&gt; uint8 [H,W,3] RGB at original resolution. Fit on the supplied arrays only. render receives exactly one state and is deterministic, with no episode memory. It must also accept fractional, finite predicted states. It never receives a test frame, initial RGB, episode index, time, progress, or commands. Never alter or optimize E or D. Your decoder may use nonparametric retrieval, local regression, spatial compositing, or other non-neural approaches. Focus on faithfully showing object configuration and task changes that the state supports. Document whether your image is a retrieved exemplar, a synthesis/average, or a combination. Any loss of information must remain explicit.
+</span><span id="L8">
+</span><span id="L9">Implement and run a development comparison with a simple static-image baseline from fit RGB. Inspect output images as well as quantitative fit, including changing parts of images or task regions. Watch for rendering the wrong task state, ghosting, viewpoint/identity mismatches, unstable changes, and a static background dominating the pixel score. Save reproducible development code, compact metrics, and notes on the frozen choice and limitations. Keep the inference module self-contained and importable (no file IO, script execution or side effects on import). Prefer CPU-efficient fitting, rendering, and compact fitted parameters for external refitting and dense movie generation. Work only inside this packet using its ./py launcher.
+</span></pre>
+</main>
+</body>
+</html>

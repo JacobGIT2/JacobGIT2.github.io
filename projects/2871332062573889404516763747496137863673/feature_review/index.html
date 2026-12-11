@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E 在这一帧看到了什么 · 实验回看</title>
+<script>
+const source = new URLSearchParams(location.search).get('source');
+if (source === 'prompt' || source === 'rprompt') {
+  location.replace(source + '.html#code');
+}
+</script>
+<style>
+:root{--ink:#183139;--teal:#03665c;--muted:#516770;--line:#cbd8d4;--paper:#f7f8f4;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Inter","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+main,nav{max-width:1230px;margin:auto;padding:0 27px}
+main{padding-bottom:34px}
+header{background:#14323b;color:white}
+.project-phases{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;max-width:1230px;margin:0 auto;padding:14px 27px 10px;border-bottom:1px solid #ffffff38;font-size:15px}
+.project-phases dt{font-weight:650;color:#bde4da}
+.project-phases dd{margin:0}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px}
+nav b{font-weight:650}
+nav a{font-size:14px;color:white;text-decoration:none;margin-left:18px}
+h1{font-size:clamp(32px,4.2vw,54px);line-height:1.14;margin:33px 0 12px;letter-spacing:-.03em}
+h2{font-size:27px;line-height:1.25;margin:37px 0 14px}
+h3{font-size:20px;line-height:1.45;margin:24px 0 8px}
+h4{margin-bottom:4px}
+p{margin:8px 0 14px}
+a{color:var(--teal);text-underline-offset:3px}
+.intro{color:var(--muted);max-width:900px}
+.box{background:white;border:1px solid var(--line);border-radius:10px;padding:17px 21px}
+.tabs,.controls,.control-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.control-row{justify-content:space-between}
+.tabs{margin:21px 0 12px}
+button,select{font:inherit;border:1px solid #9fb3af;border-radius:6px;background:white;color:var(--ink);padding:5px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+label{font-size:14px;color:var(--muted)}
+figure{margin:13px 0 4px}
+video{display:block;width:100%;height:auto;border-radius:5px;background:#ecf0ed}
+figcaption,.small{font-size:14px;color:var(--muted);margin-top:8px}
+#readout{margin-bottom:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+td,th{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0}
+code{font:0.9em "IBM Plex Mono",Menlo,monospace;overflow-wrap:anywhere}
+#laptop-q{margin-top:12px}
+#laptop-q summary{cursor:pointer;color:var(--teal);font-weight:600}
+@media(max-width:720px){
+  main,nav{padding-inline:13px}
+  .project-phases{padding-inline:13px;column-gap:10px;font-size:14px}
+  header nav{flex-wrap:wrap;justify-content:flex-start;gap:0 15px;padding-block:5px}
+  header nav a{display:inline-block;margin:0 10px 0 0}
+  .box{padding:11px}
+  h2{font-size:23px}
+  #laptop-q td,#laptop-q th{padding:5px 4px;font-size:13px}
+}
+#features,.replay-title{scroll-margin-top:16px}
+#features .tabs{margin:25px 0 0;gap:0;border-bottom:1px solid var(--line)}
+#tasks button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:8px 20px;font-size:16px}
+#tasks button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:650}
+#features h1{margin:23px 0 8px;font-size:clamp(30px,3.2vw,47px)}
+#features .intro{max-width:100%;margin-bottom:21px}
+.example-card{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.example-bar,.example-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.example-bar{padding:14px 20px;border-bottom:1px solid #e4e9e6}
+.example-bar h2{margin:0;font-size:19px}
+.feature-groups{display:flex;align-items:center;gap:4px}.feature-groups:empty{display:none}
+.feature-groups button{border:1px solid transparent;background:#eef3ef;color:#425b5b;font-size:14px;min-width:52px;padding:3px 12px}
+.feature-groups button[aria-pressed=true]{background:#135a50;border-color:#135a50;color:white}
+.measurement-map{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;padding:14px 19px}
+.reading-table table{width:100%;table-layout:fixed;margin:0;font-size:14px;line-height:1.45}
+.reading-table table th,.reading-table table td{border-color:#e2e9e5}
+.reading-table thead th{background:transparent;color:#5a6d6e;font-weight:560;font-size:13px;padding:5px 7px 9px;text-align:left}
+.reading-table thead th:first-child{width:28%}
+.reading-table thead th:nth-child(2){width:21%}
+.reading-table tbody td,.reading-table tbody th{background:transparent;padding:10px 7px;vertical-align:middle}
+.reading-table tbody tr:last-child>:is(th,td){border-bottom:0}
+.reading-table tbody tr{cursor:pointer}
+.reading-table tbody tr.selected{background:#f1f7f4}
+.reading-table .field-button{font:inherit;font-weight:650;color:var(--ink);text-align:left;width:100%;border:0;border-left:3px solid var(--field);border-radius:0;padding:1px 0 1px 9px;background:transparent;line-height:1.35}
+.reading-table .field-button[aria-pressed=true]{background:transparent;color:var(--ink)}
+.field-button:focus-visible,.feature-groups button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.reading-table .field-value{font-family:"IBM Plex Mono",Menlo,monospace;font-size:14px;font-weight:650;white-space:nowrap;color:var(--field)}
+.reading-table .field-how{position:relative;color:#344d52;padding-right:20px}
+.wire-start{position:absolute;right:0;top:50%;width:6px;height:6px;border-radius:50%;background:var(--field);transform:translateY(-50%)}
+.evidence-photo{position:relative;width:100%;max-height:440px;max-width:100%;justify-self:center;isolation:isolate}
+.evidence-photo img{display:block;width:100%;height:100%;object-fit:fill}
+.frame-photo{border-radius:4px;outline:1px solid #172e3016}
+.feature-layers,.feature-layers img{position:absolute;inset:0;pointer-events:none}
+.feature-layers img{opacity:.92}
+.feature-layers img.dim{opacity:.07}
+.feature-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.feature-wires g.dim{opacity:.13}
+.example-note{border-top:1px solid #e4e9e6;background:#f6f8f4;padding:8px 20px;color:var(--muted);font-size:13px}
+.replay-title h2{margin-top:32px}
+#frame-dialog{border:1px solid var(--line);border-radius:9px;padding:0;background:var(--paper);color:var(--ink);max-width:96vw;max-height:95dvh}
+#frame-dialog::backdrop{background:#102327bd}
+.frame-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px}
+.frame-scroll{overflow:auto;max-height:calc(95dvh - 66px);max-width:96vw}
+.frame-scroll canvas{display:block}
+#inspect-frame:disabled{opacity:.5;cursor:default}
+@media(max-width:720px){
+  header nav{flex-wrap:wrap;justify-content:flex-start;gap:0 15px;padding-block:5px}
+  header nav a{display:inline-block;margin:0 10px 0 0}
+}
+@media(max-width:950px) and (min-width:711px){.measurement-map{gap:22px;padding:12px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.reading-table tbody td,.reading-table tbody th{padding:8px 4px}.reading-table .field-how{padding-right:13px}.reading-table .field-value{font-size:12px}}
+@media(max-width:710px){#features .tabs{margin-top:14px}#tasks button{padding:7px 13px}#features h1{margin:18px 0 7px}.example-bar{padding:12px;gap:6px}.example-bar h2{font-size:17px}.feature-groups{gap:3px}.feature-groups button{padding:3px 8px;min-width:40px}.measurement-map{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px 37px 8px 9px}.evidence-photo{order:-1;align-self:center}.reading-table thead th:first-child{width:27%}.reading-table thead th:nth-child(2){width:24%}.reading-table table{font-size:13px}.reading-table thead th,.reading-table tbody td,.reading-table tbody th{padding:7px 3px}.reading-table .field-how{padding-right:10px}.reading-table .field-value{white-space:normal;font-size:12px}.reading-table .field-button{padding-left:5px}.example-note{padding:8px 12px;gap:3px}.example-note span{display:block}.replay-title h2{font-size:21px}}
+.frame-photo{position:absolute;inset:0}
+.feature-guide{border-top:1px solid var(--line);padding:16px 20px}
+.feature-guide h3{font-size:18px;margin:0 0 12px}
+.feature-guide p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.column-ruler{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:5px;align-items:center;max-width:740px;font-size:14px}
+.column-ruler svg{display:block;width:100%;height:17px;background:#f0f3ef}
+.ruler-axis{grid-column:2;display:flex;justify-content:space-between;font:12px/1.5 Menlo,monospace;color:var(--muted)}
+#rule-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
+#rule-frames section{border-top:1px solid var(--line);padding-top:8px}
+#rule-frames h4{margin:0 0 7px}
+#rule-frames img{display:block;width:100%;max-height:190px;object-fit:contain;background:#f4f5f2}
+#rule-frames dl{font-size:14px;margin:10px 0 0}
+#rule-frames dt{font-size:12px;color:var(--muted)}
+#rule-frames dd{margin:0 0 7px}
+@media(max-width:710px){.feature-guide{padding:14px 12px}.column-ruler{font-size:13px;column-gap:8px}}
+@media(prefers-reduced-motion:no-preference){.feature-layers img,.feature-wires g{transition:opacity 120ms ease}}
+
+#iteration-questions{margin-top:40px;scroll-margin-top:14px}
+#iteration-questions h2{margin:0 0 12px}
+#iteration-questions ul{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:8px;background:white}
+#iteration-questions li+li{border-top:1px solid var(--line)}
+#iteration-questions label{display:flex;align-items:baseline;gap:10px;padding:10px 14px;font-size:15px;line-height:1.55;color:var(--ink);cursor:pointer}
+#iteration-questions input{flex:none;margin:0;accent-color:var(--teal)}
+#iteration-questions label:focus-within{outline:2px solid var(--teal);outline-offset:-2px}
+.pipeline-layout{margin-top:40px}
+#iterations{scroll-margin-top:14px;border-top:1px solid var(--line);cursor:zoom-out;overflow-anchor:none}
+.trace-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:24px 0 0}
+.trace-header h2{margin:0}
+#timeline-view-toggle,.trace-zoom-step{font:inherit;color:inherit;text-align:left;border:0;background:transparent;border-radius:2px;padding:0;cursor:inherit}
+#timeline-view-toggle:focus-visible,.trace-zoom-step:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.trace-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.trace-tabs a{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding:4px 8px}
+.trace-tabs a[aria-current=page]{font-weight:650;color:var(--teal);border-color:var(--teal)}
+.trace-caption{color:var(--muted);font-size:14px;margin:8px 0 16px}
+.trace-caption:has(+.trace-split){margin-bottom:0}
+.trace-split{margin-top:2px}
+.trace{--quote-width:37%;--bridge:clamp(25px,4vw,65px);--axis:calc(var(--quote-width) + var(--bridge));--axis-color:#769e96;list-style:none;position:relative;margin:0;padding:8px 0 24px;isolation:isolate}
+.trace[hidden]{display:none}
+.trace::before{content:"";position:absolute;left:var(--axis);top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--axis-color)}
+.trace::after{content:"";position:absolute;bottom:0;left:var(--axis);width:8px;height:8px;border:solid var(--axis-color);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+.trace-event{display:grid;grid-template-columns:var(--quote-width) var(--bridge) minmax(0,1fr);align-items:center;padding-block:12px;position:relative}
+.trace-prompt{grid-column:1;grid-row:1;background:#eef3ef;border:1px solid #cbd9d3;border-radius:7px;padding:11px 16px;overflow-wrap:anywhere}
+.trace-prompt a,.trace-author,.trace-evidence{font-size:13px}
+.trace-prompt a{font-weight:600}
+.trace-prompt blockquote{margin:5px 0 0;font:15px/1.5 Georgia,"Times New Roman",serif;color:#253c40;white-space:pre-line}
+.trace-prompt blockquote+a{display:inline-block;margin-top:8px}
+.trace-arrow{grid-column:2;grid-row:1;position:relative;display:block;margin-right:7px;height:1.5px;background:var(--teal)}
+.trace-arrow::after{content:"";position:absolute;right:0;top:50%;border:solid var(--teal);border-width:1.5px 1.5px 0 0;width:6px;height:6px;transform:translateY(-50%) rotate(45deg)}
+.trace-action{grid-column:3;grid-row:1;position:relative;background:#fff;border:1px solid var(--line);border-left:2px solid var(--axis-color);border-radius:0 8px 8px 0;padding:12px 18px 11px;overflow-wrap:anywhere}
+.trace-action::before{content:"";position:absolute;top:50%;left:-2px;width:10px;height:10px;box-sizing:border-box;background:var(--teal);border:2px solid var(--paper);border-radius:50%;transform:translate(-50%,-50%);outline:1px solid var(--axis-color)}
+.trace-author{color:#526c69;font-weight:550}
+.trace-action h4{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:3px 0;color:var(--ink);font-size:18px;line-height:1.4}
+.trace-zoom-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;align-content:center;min-height:36px;width:100%}
+.trace-toggle{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid transparent;background:transparent}
+.trace-toggle:hover{background:#edf4f0;border-color:var(--line)}
+.trace-zoom-step:hover{color:var(--teal)}
+.trace-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.trace-number{font:600 13px/1.4 Menlo,monospace;color:var(--teal)}
+.trace-switch-icon{align-self:center;position:relative;width:14px;height:14px;color:var(--teal)}
+.trace-switch-icon::before,.trace-switch-icon::after{content:"";position:absolute;top:6px;left:1px;width:12px;height:2px;background:currentColor}
+.trace-switch-icon::after{transform:rotate(90deg)}
+.trace-toggle[aria-expanded="true"] .trace-switch-icon::after{display:none}
+.trace-detail{margin:5px 0 2px}
+.trace-event[id]{scroll-margin-block-start:16px}
+.trace-event[data-stage="E/D"] + .trace-event[data-stage="R"]{margin-top:12px;border-top:2px solid var(--axis-color);padding-top:24px}
+.trace-action p{font-size:15px;margin:4px 0 7px;line-height:1.55}
+.trace-evidence{overflow-wrap:anywhere}
+.trace-action[id]{scroll-margin-block-start:16px}
+.trace-explanation{margin:8px 0;padding:6px 10px;border-left:2px solid var(--axis-color);background:#f2f6f3}
+.trace-explanation summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600}
+.trace-explanation[open] p{margin:8px 0}
+@media(max-width:620px){
+  .trace{--quote-width:35%;--bridge:18px}
+  .trace-event{padding-block:9px}
+  .trace-prompt{padding:7px}
+  .trace-prompt blockquote{font-size:13px;line-height:1.35}
+  .trace-arrow{margin-right:6px}
+  .trace-action{padding:9px 9px 9px 11px}
+  .trace-action h4{font-size:16px}
+  .trace-action p{font-size:14px}
+  .trace-evidence,.trace-prompt a,.trace-author{font-size:12px}
+}
+
+.trace-sample{margin:0;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0;scroll-margin-block-start:16px}
+.trace-sample figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin:0;padding:9px 12px;background:#f1f6f2;border-radius:8px 8px 0 0;border-bottom:1px solid var(--line)}
+.trace-sample figcaption b{color:var(--ink);font-size:16px}
+.trace-sample figcaption span{font-size:13px}
+.trace-sample .feature-groups:not(:empty){padding:7px 12px 0}
+.trace-sample .measurement-map{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px 38px 8px 9px}
+.trace-sample .evidence-photo{order:-1;align-self:center}
+.trace-sample .reading-table table{font-size:13px}
+.trace-sample .reading-table :is(th,td){padding:5px 3px}
+.trace-sample .reading-table .field-how{padding-right:12px}
+.trace-sample .reading-table .field-value{font-size:12px;white-space:normal}
+.trace-sample .reading-table .field-button{padding-left:5px}
+@media(min-width:901px){
+  .trace{--quote-width:23%;--bridge:clamp(25px,3vw,44px)}
+  .trace-event.with-sample{grid-template-columns:var(--quote-width) var(--bridge) minmax(0,.76fr) minmax(0,1.24fr)}
+  .trace-sample{grid-row:1;grid-column:4;margin-left:14px}
+}
+@media(max-width:900px){
+  .trace-sample{grid-row:2;grid-column:1/-1;margin-top:8px;isolation:isolate}
+}
+
+.pipeline-layout:has(> .is-overview){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#iterations.is-overview{grid-column:1;grid-row:1 / span 15;display:grid;grid-template-rows:subgrid;min-width:0;border-top:0;cursor:zoom-in}
+.is-overview .trace-header{margin:0 0 10px}
+.is-overview .trace-header h2{width:100%;font-size:clamp(16px,1.7vw,21px)}
+.is-overview .trace-tabs,.is-overview .trace-caption,.is-overview .trace-prompt,.is-overview .trace-arrow,.is-overview .trace-sample,.is-overview .trace-toggle{display:none}
+.is-overview .trace{--axis:8px;padding:0 0 12px}
+.is-overview .trace:not([hidden]){display:grid;grid-template-rows:subgrid;grid-row:2 / span 14}
+.is-overview .trace-event:first-child{grid-row:1 / span 3}
+.pipeline-layout:has(#proposal-definition:not([hidden]) #proposal-feature-steps:not([hidden])) .is-overview .trace-event:first-child{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+.is-overview .trace-event:first-child .trace-action{grid-column:1;grid-row:3;align-self:start}
+.is-overview .trace-event{display:block;padding:3px 0 3px var(--axis)}
+.is-overview .trace-action{padding:3px 9px 3px 12px;border-radius:0 5px 5px 0}
+.is-overview .trace-action::before{width:7px;height:7px}
+.is-overview .trace-action h4{display:block;margin:0;font-size:14px;line-height:1.35}
+.is-overview .trace-zoom-step{min-height:23px;gap:7px}
+.is-overview .trace-number{font-size:11px}
+.is-overview .trace-event[data-stage="E/D"] + .trace-event[data-stage="R"]{margin-top:5px;padding-top:8px}
+@media(max-width:620px){
+  .is-overview .trace-action{padding:3px 5px 3px 8px}
+  .is-overview .trace-action h4{font-size:13px}
+  .is-overview .trace-zoom-step{gap:4px}
+}
+
+#proposed-pipeline{min-width:0;margin-top:32px;border-top:1px solid var(--line);padding-top:20px;scroll-margin-top:14px}
+#proposed-title{margin:0 0 12px}
+#proposed-pipeline h3,#proposed-pipeline h4{margin:0}
+#proposed-pipeline h3{font-size:16px}
+#proposed-pipeline h4{font-size:15px}
+.proposal-explore,.proposal-encoder{min-width:0;border-left:2px solid var(--axis-color,#769e96);padding:3px 0 3px 10px;margin-left:8px}
+.proposal-toggle{position:relative;display:flex;align-items:baseline;gap:7px;padding:5px 10px 5px 9px;width:100%;text-align:left;font:inherit;line-height:1.4;font-weight:650;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:#eff5f1;overflow-wrap:anywhere}
+.proposal-toggle::before{content:"";flex:none;width:0;height:0;border:4px solid transparent;border-left:6px solid var(--teal);align-self:center;margin:0 -2px 0 1px}
+.proposal-toggle[aria-expanded=true]::before{transform:rotate(90deg);transform-origin:3px 4px}
+.proposal-toggle:hover,.proposal-toggle:focus-visible{border-color:var(--teal)}
+#proposal-definition{padding-left:10px}
+.proposal-rule{padding-top:5px}
+.proposal-rule p,.proposal-steps p{margin:4px 0 2px;color:var(--muted);font-weight:400;font-size:14px;line-height:1.5}
+.proposal-steps{margin:0;padding:0 0 0 10px;list-style:none}
+.proposal-steps li{margin:3px 0;border-left:2px solid #a8c4b9;padding:4px 10px;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.is-overview + #proposed-pipeline{grid-column:2;grid-row:1 / span 9;display:grid;grid-template-rows:subgrid;align-items:start;margin:0;padding:0 0 0 clamp(8px,2vw,28px);border:0}
+.is-overview + #proposed-pipeline #proposed-title{grid-row:1;margin:0 0 10px;font-size:clamp(16px,1.7vw,21px)}
+.is-overview + #proposed-pipeline .proposal-explore{display:grid;grid-template-rows:subgrid;grid-row:2 / span 7;align-self:stretch;padding-block:0}
+.is-overview + #proposed-pipeline .proposal-explore h3{grid-row:1;align-self:start;padding-top:3px}
+.is-overview + #proposed-pipeline #proposal-definition:not([hidden]){display:grid;grid-template-rows:subgrid;grid-row:2 / span 6}
+.is-overview + #proposed-pipeline #proposal-feature-steps:not([hidden]){display:grid;grid-template-rows:subgrid;grid-row:2 / span 5}
+.is-overview + #proposed-pipeline #proposal-feature-steps li{align-self:start}
+.is-overview + #proposed-pipeline #proposal-feature-steps li:nth-child(3){grid-row:4}
+.is-overview + #proposed-pipeline #proposal-feature-steps li:nth-child(4){grid-row:5}
+.is-overview + #proposed-pipeline .proposal-encoder{grid-row:9}
+.is-overview + #proposed-pipeline h3,.is-overview + #proposed-pipeline h4{font-size:14px}
+@media(max-width:620px){
+  .is-overview + #proposed-pipeline .proposal-explore,.is-overview + #proposed-pipeline .proposal-encoder{margin-left:0;padding-left:5px}
+  .is-overview + #proposed-pipeline :is(#proposal-definition,.proposal-steps){padding-left:4px}
+  .is-overview + #proposed-pipeline :is(h3,h4,li,p){font-size:13px}
+  .is-overview + #proposed-pipeline .proposal-toggle{gap:4px;padding:4px}
+}
+
+</style>
+</head>
+<body>
+<header>
+<dl id="project-phases" class="project-phases" aria-label="项目阶段">
+  <dt lang="en">current project phase</dt><dd>给定 demonstrations，拟合其分布内的 dynamics。</dd>
+  <dt lang="en">next phase</dt><dd>如何让 demonstration 的分布足够多样，能用来训练 policy？</dd>
+</dl>
+<nav aria-label="页面导航">
+  <b>视觉状态与动力学 · 实验回看</b>
+  <div><a href="#features">静态特征</a><a href="#replay">动态特征</a><a href="#iteration-questions">迭代过程</a></div>
+</nav>
+</header>
+<main><section id="features">
+<div class="tabs" id="tasks" aria-label="选择任务"></div>
+<h1 id="feature-title"></h1><p class="intro" id="feature-summary"></p>
+<div class="example-card">
+<div class="example-bar"><h2>这一帧的特征读数</h2><div id="feature-groups" class="feature-groups" role="group" aria-label="选择采样带"></div></div>
+<div class="measurement-map" id="measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="evidence-photo"><img class="frame-photo" id="frame-photo" alt=""><div class="feature-layers" id="feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="feature-wires" aria-hidden="true"></svg>
+</div>
+
+<div class="example-note"><span id="example-caption"></span><span>点选一行可单独查看，再点一次显示全部。</span></div>
+<div id="column-guide" class="feature-guide" hidden>
+  <h3 id="ruler-title"></h3>
+  <div class="column-ruler" aria-hidden="true">
+    <span>两端之间</span><svg id="span-strip" preserveAspectRatio="none"></svg>
+    <span>达标的列</span><svg id="count-strip" preserveAspectRatio="none"></svg>
+    <div class="ruler-axis"><span id="ruler-left"></span><span id="ruler-center"></span><span id="ruler-right"></span></div>
+  </div>
+  <p id="ruler-caption"></p>
+</div>
+<div id="rule-guide" class="feature-guide" hidden>
+  <h3 id="rule-title"></h3><div id="rule-frames"></div><p id="rule-note"></p>
+<details id="laptop-q">
+  <summary>查看全部 10 个测量分支及其 q 值</summary>
+<p>E 先检验正视规则。找不到合适的底座边或表面边，才尝试斜视规则。每一行对应一个实际返回盖宽的分支。表中“边”均指通过位置、方向和灰度筛选的候选线段，仍可能选错物体。</p>
+<table aria-label="笔记本 E 的十个测量分支与置信档位"><thead><tr><th>规则</th><th>从图上取到的依据</th><th>怎样得到盖宽 d</th><th>q</th></tr></thead><tbody>
+  <tr><td>正视</td><td>从底座前沿外推出转轴，检测到的平行盖边比转轴高出 7 px 以上。</td><td>两者沿转轴法线的间距，取正。</td><td>0.90</td></tr>
+  <tr><td>正视</td><td>已用前沿估出转轴，同时找到表面边和另一条与它平行的外盖自由边。</td><td>两条盖边沿法线的间距，取负。</td><td>0.86</td></tr>
+  <tr><td>正视</td><td>缺少外盖自由边，表面边旁的小块灰度均匀且偏暗。</td><td>填固定估计 −22 px。</td><td>0.58</td></tr>
+  <tr><td>正视</td><td>同样缺少自由边，小块灰度也未通过上述检验。</td><td>用转轴行号减去表面边行号，再减 5 px。</td><td>0.52</td></tr>
+  <tr><td>斜视</td><td>转轴端附近有一条明暗对比强、方向符合条件的盖板侧边。</td><td>把侧边长度投到转轴法线上。</td><td>0.87</td></tr>
+  <tr><td>斜视</td><td>有可作转轴的底边，也有近似平行的屏幕上沿候选。</td><td>取合格上沿到转轴的最大法向间距，取正。</td><td>0.86</td></tr>
+  <tr><td>斜视</td><td>缺少上沿，但底边附近色块均匀、外观符合条件，还能找到一条内部斜边。</td><td>把内部斜边长度投到转轴法线上。</td><td>0.76</td></tr>
+  <tr><td>斜视</td><td>相同的底边和局部外观条件成立，找不到合格的内部斜边。</td><td>填固定估计 −32 px。</td><td>0.55</td></tr>
+  <tr><td>斜视</td><td>有底边，缺少合格上沿，底边附近的其他外观条件也未满足。</td><td>填 0 px。</td><td>0.50</td></tr>
+  <tr><td>斜视回退</td><td>侧边和底边规则都未能量出盖宽，只剩锚点旁窄带内的暗色轮廓。</td><td>用暗轮廓高度近似盖宽。</td><td>0.25</td></tr>
+</tbody></table>
+<p>开发记录称 q 为启发式置信度。两个分支预设为同一档时，D 搜索相似示范帧，在 q 这一维上计算出的距离就是零。低档位的帧仍参与学习。记录未给出为 0.86 定值的误差统计，也未比较 q 和分类编码的效果。<a href="../open_laptop/author_notes.md">E 与 D 的开发记录</a> · <a href="../open_laptop/model.py">冻结的分支实现</a></p>
+<h4 id="laptop-q-origin">0.86 是在哪一步定下来的？</h4>
+<p>12 月 8 日的原始开发命令保留了写入顺序（纽约时间）。12:48:02，coding agent 写出修订版 E，两处 <code>return</code> 已分别写入 <code>.86</code>。此前它在拟合示范上查看了线段的位置、方向和两侧灰度。12:48:32，它调整找边的几何与灰度阈值，并为两条新增的回退规则直接写入 <code>.58</code> 和 <code>.55</code>，原有两处 <code>.86</code> 都保留。12:48:36，它才运行 <code>develop.compare("revised")</code> 评估整个修订版。在这些命令中看不到按盖宽误差估计 q 或比较候选 q 的步骤。<a href="../open_laptop/develop.py">开发评估程序</a></p>
+</details>
+</div>
+</div></section>
+<section id="replay"><div class="replay-title"><h2>沿一条 rollout 看这些特征怎样变化</h2></div><div class="box"><div class="control-row"><div class="controls"><label for="ep">外评轨迹</label><select id="ep"><option>000</option><option>001</option><option>002</option></select><button id="back">上一帧</button><button id="next">下一帧</button><button id="inspect-frame" type="button" disabled>原尺寸查看当前帧</button></div><a id="download">打开标注视频</a></div>
+<figure><video id="vid" controls preload="auto" playsinline></video><figcaption id="legend"></figcaption></figure><p class="small" id="readout"></p></div></section>
+<dialog id="frame-dialog" aria-labelledby="frame-label"><div class="frame-toolbar"><b id="frame-label"></b><button id="close-frame" type="button">关闭</button></div><div class="frame-scroll" tabindex="0" aria-label="原尺寸帧，可横向或纵向滚动"><canvas id="frame-detail"></canvas></div></dialog>
+<section id="iteration-questions" aria-labelledby="iteration-questions-title">
+  <h2 id="iteration-questions-title">迭代问题清单</h2>
+  <ul>
+    <li><label><input type="checkbox"><span><strong>一级feature能否完整表示任务所需的 state？</strong> 目前对一级feature的探索还不充分。双鞋的 feature 缺少盒外信息，例如鞋子入盒前的位置。</span></label></li>
+    <li><label><input type="checkbox"><span><strong>partial annotation 够用吗？</strong> 增加标注是否一定会更好？</span></label></li>
+    <li><label><input type="checkbox"><span><strong>是否需要两级feature结构？</strong> 为了让 E 从 RGB 预测一级feature，是否必须显式定义辅助feature？目前的判断是可以直接写 E。</span></label></li>
+    <li><label><input type="checkbox"><span><strong>怎样判断已经充分迭代？</strong> 当前只迭代了两轮，也没有设定达到什么目标就停止。</span></label></li>
+    <li><label><input type="checkbox"><span><strong>怎样分开检验 feature extraction 和 dynamics prediction？</strong> 当前两者一起迭代。给 D 准确的一级feature，它能否预测好下一步？单独看 E，它能否从 RGB 准确提取这个 feature？</span></label></li>
+  </ul>
+</section>
+<div class="pipeline-layout">
+<section id="iterations" aria-labelledby="timeline-title">
+  <div class="trace-header"><h2 id="timeline-title"><button type="button" id="timeline-view-toggle" aria-pressed="false" title="缩小为半宽总览">迭代过程</button></h2><div class="trace-tabs" aria-label="选择迭代记录">
+    <a data-timeline-task="place_dual_shoes" href="?task=place_dual_shoes#iterations">双鞋入盒</a>
+    <a data-timeline-task="open_laptop" href="?task=open_laptop#iterations">打开笔记本</a>
+    <a data-timeline-task="lift" href="?task=lift#iterations">提起方块</a>
+  </div></div>
+  <p class="trace-caption">三个任务共用这 12 个步骤。点击时间轴可缩小为半宽总览，再点可还原。用步骤旁的 ＋ 查看具体操作。左侧引文来自当时的 prompt。</p>
+  <p class="trace-caption trace-split">每个任务用 45 条示范拟合、5 条示范验证选型（记录中称为开发集）。版本冻结后用这 50 条重新拟合，另用 3 条测试轨迹独立外评。事件时间为 12 月 8 日纽约时间。</p>
+  <ol class="trace" data-trace="place_dual_shoes" aria-label="双鞋入盒的迭代过程" hidden><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-1"><div class="trace-prompt"><a href="prompt.html#L7">E/D prompt · 输入与目标</a><blockquote lang="en">Read interface.md and schema.txt. Audit all 50 anonymous episodes under train/ for counts, timing, shape and action alignment.</blockquote><a href="prompt.html#L13">E/D prompt · §1</a><blockquote lang="en">Inspect diverse fit demonstrations before coding. Identify recurring interactions, relevant entities, relations, changes and plausible subgoals.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">01</span><span class="trace-step-title">定义一级feature</span><span class="trace-task-title" hidden>核对 RGB 和动作，查看双鞋进入鞋盒的过程</span></button><button type="button" class="trace-toggle" aria-label="步骤 1 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-1-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-1-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>两只鞋先后进入盒子时，近排和远排分别露出了多少鞋材？</p><p>agent 首先读 prompt 和接口，接着核对数据格式，列出 50 条示范的图像与动作形状，从 5 条拟合示范各取 6 帧拼图。它随后放大鞋经过盒沿和夹爪离开后的画面。</p><a class="trace-evidence" href="../place_dual_shoes/fit.jpg">12:44:13–12:44:29 · 拟合示范拼图 fit.jpg</a></div></article></li><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-2"><div class="trace-prompt"><a href="prompt.html#L15">E/D prompt · §1</a><blockquote lang="en">Before comparing models, define one or more simple, falsifiable task questions with answers that a reader could check on RGB.</blockquote><a href="prompt.html#L23">E/D prompt · §2</a><blockquote lang="en">On development RGB, check answers independently using direct visual inspection or a distinct measurement.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">02</span><span class="trace-step-title">partial annotation</span><span class="trace-task-title" hidden>确定近排、远排各露出多宽的鞋材</span></button><button type="button" class="trace-toggle" aria-label="步骤 2 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-2-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-2-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>两只鞋会经过同一片区域。agent 按它们在盒里的位置分排，各量最左到最右达标列的跨度。每列至少要有 4 个可见鞋材像素。它在五条开发示范的固定帧上另行读尺，供两版共同核对。</p><p>两版 E 可以用不同规则识别鞋材，但都要回答同一问题：近排和远排分别露出了多宽的鞋材？</p><a class="trace-evidence" href="../place_dual_shoes/questions.md">12:45:14–12:45:43 · 测量约定 questions.md</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="place_dual_shoes-step-3"><div class="trace-prompt"><a href="prompt.html#L19">E/D prompt · §2</a><blockquote lang="en">Choose the representation, dimensionality and units to suit the task.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">03</span><span class="trace-step-title">选辅助feature，写E</span><span class="trace-task-title" hidden>三条采样带各取四项特征，共 12 维</span></button><button type="button" class="trace-toggle" aria-label="步骤 3 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-3-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-3-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>在近排、远排和盒口上方分别量鞋材跨度、跨度中点相对盒心的偏移、达标列数和暗像素占比。此时还没有单列灰色夹爪挡片的占比。</p><a class="trace-evidence" href="../place_dual_shoes/model.py">初版 E 的特征定义 · model.py</a></div></article><figure id="place_dual_shoes-first-features" class="trace-sample" data-version="first"><figcaption><b>初版 E 的特征读数</b><span>开发 039 · 第 142 帧</span></figcaption><div class="feature-groups" id="place_dual_shoes-first-features-feature-groups" role="group" aria-label="初版采样带"></div><div class="measurement-map" id="place_dual_shoes-first-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="place_dual_shoes-first-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="place_dual_shoes-first-features-evidence-photo"><img class="frame-photo" id="place_dual_shoes-first-features-frame-photo" alt=""><div class="feature-layers" id="place_dual_shoes-first-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="place_dual_shoes-first-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-4"><div class="trace-prompt"><a href="prompt.html#L31">E/D prompt · §3</a><blockquote lang="en">Fit D numerically on (E(I_t), a_t) against E(I_{t+1}).</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action" id="shoes-d-fit"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">04</span><span class="trace-step-title">写D</span><span class="trace-task-title" hidden>固定 12 维 E，每步用 14 条相似的历史转移预测下一帧</span></button><button type="button" class="trace-toggle" aria-label="步骤 4 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-4-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-4-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>训练时，45 条示范各抽 64 对相邻帧。两帧都用同一个 E 读数，得到 2,880 条「当前帧特征、当步动作、下一帧特征」记录。D 用这些记录计算各维特征的取值范围，建立检索索引。下一帧的训练目标也来自 E。</p><p>预测时，D 按「当前特征 + 当步动作」的加权距离，找出最相似的 14 条记录。代码预设邻居数为 14、状态斜率为 0.8。每一步实际从数据估计的是这组邻居的局部截距，因此无需预先拟合一套全局回归系数。</p><details class="trace-explanation"><summary>用一个鞋宽读数看懂局部截距怎么算</summary><p>假设当前远排鞋宽是 42 px。有一条近邻记录，当时的 E 读数是 40 px，执行相似动作后，下一帧的 E 读数是 50 px。这条记录给出的预测是 50 + 0.8 × (42 − 40) = 51.6 px。</p><p>14 条记录各给一个预测，距离越近权重越大。对任一特征，记当前读数为 s，第 i 条近邻的前后帧读数为 sᵢ、s′ᵢ，归一化权重为 wᵢ。把加权平均展开，预测值 = 0.8 × s + b，其中 b = Σᵢ wᵢ(s′ᵢ − 0.8 × sᵢ)。这个 b 就是用本次 14 条记录估计的截距，每个特征各有一个。</p><p>代码最后把各维预测限制在训练读数的取值范围内。开环回放时，用这次预测的状态和下一条动作重新查邻居。</p></details><a class="trace-evidence" href="../place_dual_shoes/first_metrics.json">初版拟合后的开发记录 · first_metrics.json</a></div></article></li><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-5"><div class="trace-prompt"><a href="prompt.html#L37">E/D prompt · §4</a><blockquote lang="en">Compare forecasts against fresh measurements by this round&#x27;s E and independently check task answers on the actual images.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">05</span><span class="trace-step-title">验证集评估：一级feature监督E，E result（所有feature）监督D</span><span class="trace-task-title" hidden>发现 E 和 D 一起把夹爪当成鞋材</span></button><button type="button" class="trace-toggle" aria-label="步骤 5 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-5-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-5-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>开发 039 第 142 帧，远排鞋跟在右边，左边露出灰色夹爪挡片。RGB 读尺约 42 px，E 量出 109 px，从起点开环的 D 给出 111 px。两者只差 2 px，却都明显高估了鞋宽。</p><p>拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。</p><a class="trace-evidence" href="../place_dual_shoes/case_note.md">12:46:25 · 首轮反馈 case_note.md</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="place_dual_shoes-step-6"><div class="trace-prompt"><a href="prompt.html#L39">E/D prompt · §4</a><blockquote lang="en">Then implement a materially different extractor or representation motivated by that evidence. Regenerate all targets and refit the same learning procedure from scratch.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">06</span><span class="trace-step-title">第二轮 · 选辅助feature，写E → 写D → 验证集评估</span><span class="trace-task-title" hidden>扣除灰色挡片，把每条带的挡片占比加进 E</span></button><button type="button" class="trace-toggle" aria-label="步骤 6 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-6-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-6-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>agent 在拟合帧里检查挡片的灰度与形状，再用它们筛掉鞋材候选中的挡片。三条带各多一项读数，状态由 12 维变成 15 维。重新取训练目标、拟合 D 后，同一帧远排的 E 为 42 px，D 仍高估到 85.4 px。</p><a class="trace-evidence" href="../place_dual_shoes/fit_paddles.png">12:46:30–12:46:55 · 拟合帧里的挡片</a></div></article><figure id="place_dual_shoes-revised-features" class="trace-sample" data-version="revised"><figcaption><b>修订版 E 的特征读数</b><span>开发 039 · 第 142 帧</span></figcaption><div class="feature-groups" id="place_dual_shoes-revised-features-feature-groups" role="group" aria-label="修订版采样带"></div><div class="measurement-map" id="place_dual_shoes-revised-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="place_dual_shoes-revised-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="place_dual_shoes-revised-features-evidence-photo"><img class="frame-photo" id="place_dual_shoes-revised-features-frame-photo" alt=""><div class="feature-layers" id="place_dual_shoes-revised-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="place_dual_shoes-revised-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-7"><div class="trace-prompt"><a href="prompt.html#L41">E/D prompt · §4</a><blockquote lang="en">Freeze the choice on development, retaining the first pair if warranted.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">07</span><span class="trace-step-title">冻结E/D</span><span class="trace-task-title" hidden>按两排的开发误差取舍，冻结修订版</span></button><button type="button" class="trace-toggle" aria-label="步骤 7 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-7-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-7-detail" hidden><div class="trace-author">E/D 作者 · state_a</div><p>相对独立 RGB 读数，远排 E 的平均绝对误差从 3.84 降到 1.02 px，开环 D 从 8.87 降到 8.10 px。近排两项略有上升（E 0.45→0.77，D 3.99→4.07 px）。agent 为减少远排误检，保留修订版。</p><p>两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。</p><a class="trace-evidence" href="../place_dual_shoes/author_notes.md">12:47:09 · 版本选择与逐排误差</a></div></article></li><li class="trace-event" data-stage="E/D" id="place_dual_shoes-step-8"><div class="trace-prompt"><a href="prompt.html#L45">E/D prompt · §5</a><blockquote lang="en">The external evaluator refits frozen code on all 50 after selection. No access to test inputs or scores during search.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">08</span><span class="trace-step-title">测试集评估（useless）</span><span class="trace-task-title" hidden>用全部 50 条示范重拟合，在 3 条外评轨迹上测试</span></button><button type="button" class="trace-toggle" aria-label="步骤 8 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-8-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-8-detail" hidden><div class="trace-author">独立外评</div><p>这里的「useless」指测试误差不会反馈给 agent 继续修改 E/D。版本已经选定，评估器用原来的 45 条拟合示范加上 5 条验证示范，为两版冻结的程序重新拟合。独立外评器在另外 3 条测试轨迹上各选 12 个时刻读图，用这些参考读数报告 E 和开环 D 在新轨迹上的误差。</p><a class="trace-evidence" href="../place_dual_shoes/test/rgb_scores.json">独立 RGB 读数的外评结果 · rgb_scores.json</a></div></article></li><li class="trace-event" data-stage="R" id="place_dual_shoes-step-9"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use helper.py to obtain the fixed 45 fit and five development episodes.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">09</span><span class="trace-step-title">接手冻结的 E/D，配对状态与 RGB</span><span class="trace-task-title" hidden>新作者接手冻结的 15 维状态</span></button><button type="button" class="trace-toggle" aria-label="步骤 9 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-9-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-9-detail" hidden><div class="trace-author">R 作者 · render_a</div><p>render_a 读取 R prompt、采样程序和已选定的 E/D 代码。从一条拟合示范和五条开发示范各抽四帧，拼图查看鞋、夹爪和鞋盒的外观。</p><a class="trace-evidence" href="../rgb_decoder/helper.py">render_a 会话 16:41:06–16:41:15（纽约） · 状态与 RGB 配对程序</a></div></article></li><li class="trace-event" data-stage="R" id="place_dual_shoes-step-10"><div class="trace-prompt"><a href="rprompt.html#L7">R prompt · 第 3 段</a><blockquote lang="en">Your decoder may use nonparametric retrieval, local regression, spatial compositing, or other non-neural approaches.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">10</span><span class="trace-step-title">构建并拟合解码器 R</span><span class="trace-task-title" hidden>按三条采样带的读数检索鞋盒照片</span></button><button type="button" class="trace-toggle" aria-label="步骤 10 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-10-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-10-detail" hidden><div class="trace-author">R 作者 · render_a</div><p>对齐跨度、中点偏移、达标列数、暗像素和挡片占比。支持鞋材的列很少时，减小中点偏移在距离中的权重。作者同时试了单张近邻照片与多张近邻照片加权平均。</p><a class="trace-evidence" href="../rgb_decoder/place_dual_shoes/decoder.py">双鞋 R 的拟合、检索与距离计算</a></div></article></li><li class="trace-event" data-stage="R" id="place_dual_shoes-step-11"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use the five development episodes to choose a decoding approach and inspect real-vs-reconstructed images of held-out configurations.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">11</span><span class="trace-step-title">根据验证集结果选择并冻结 R</span><span class="trace-task-title" hidden>看过夹爪重影后，保留 600 张代表照片</span></button><button type="button" class="trace-toggle" aria-label="步骤 11 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-11-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-11-detail" hidden><div class="trace-author">R 作者 · render_a</div><p>五条开发示范上，整图 RGB 平均绝对误差（0–255）为静态均值 33.95、全库最近邻 18.17、多图平均 19.34、代表图库 18.87。多图平均出现半透明夹爪。作者选用每次返回一张实拍的代表图库，将图片存储从约 475 MiB 减至 21 MiB。</p><a class="trace-evidence" href="../rgb_decoder/place_dual_shoes/notes.md">开发指标、图片对照与冻结理由</a></div></article></li><li class="trace-event" data-stage="R" id="place_dual_shoes-step-12"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">All 50 observations can be used for a final refit only after freezing the code.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">12</span><span class="trace-step-title">全量重拟合 R，生成测试回放</span><span class="trace-task-title" hidden>重拟合 R，生成 3 条外评回放</span></button><button type="button" class="trace-toggle" aria-label="步骤 12 的具体操作" aria-expanded="false" aria-controls="place_dual_shoes-step-12-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="place_dual_shoes-step-12-detail" hidden><div class="trace-author">独立外评</div><p>评估器用全部 50 条示范的 2,400 对状态与 RGB 重拟合 R。回放按帧并排显示实拍 RGB、R 解码的 E 实测状态，以及 R 解码的 D 开环预测。</p><a class="trace-evidence" href="../rgb_decoder/place_dual_shoes/rollout_000.mp4">查看外评回放 · 轨迹 000</a></div></article></li></ol>
+<ol class="trace" data-trace="open_laptop" aria-label="打开笔记本的迭代过程" hidden><li class="trace-event" data-stage="E/D" id="open_laptop-step-1"><div class="trace-prompt"><a href="prompt.html#L7">E/D prompt · 输入与目标</a><blockquote lang="en">Read interface.md and schema.txt. Audit all 50 anonymous episodes under train/ for counts, timing, shape and action alignment.</blockquote><a href="prompt.html#L13">E/D prompt · §1</a><blockquote lang="en">Inspect diverse fit demonstrations before coding. Identify recurring interactions, relevant entities, relations, changes and plausible subgoals.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">01</span><span class="trace-step-title">定义一级feature</span><span class="trace-task-title" hidden>核对 RGB 和动作，观察盖板开合</span></button><button type="button" class="trace-toggle" aria-label="步骤 1 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-1-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-1-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>夹爪接近并合拢后，盖板实际打开了多少？</p><p>agent 首先读 prompt 和接口，然后核对数据格式，检查 50 条示范的数组，从 6 条拟合示范各取 6 帧。它看到夹爪接近后，盖板外侧逐渐转走，有的画面露出键盘和屏幕。仅看夹爪是否合拢无法量出开盖程度。</p><a class="trace-evidence" href="../open_laptop/fit_inspection.jpg">12:44:17–12:44:29 · 拟合示范拼图 fit_inspection.jpg</a></div></article></li><li class="trace-event" data-stage="E/D" id="open_laptop-step-2"><div class="trace-prompt"><a href="prompt.html#L15">E/D prompt · §1</a><blockquote lang="en">Before comparing models, define one or more simple, falsifiable task questions with answers that a reader could check on RGB.</blockquote><a href="prompt.html#L23">E/D prompt · §2</a><blockquote lang="en">On development RGB, check answers independently using direct visual inspection or a distinct measurement.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">02</span><span class="trace-step-title">partial annotation</span><span class="trace-task-title" hidden>用有符号的盖板投影宽度衡量开合</span></button><button type="button" class="trace-toggle" aria-label="步骤 2 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-2-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-2-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>在较少遮挡的一端，沿转轴法线量到盖板自由边的投影距离。可见外盖记负，屏幕面记正，侧立时接近零。agent 先在五条开发示范的固定帧上独立估读，给分辨不清的帧留空。</p><p>两版 E 都用这把尺评价开盖程度。初版从暗轮廓估宽，修订版从转轴与盖边估宽，评价两者时用同一组独立读数。</p><a class="trace-evidence" href="../open_laptop/references.json">12:46:07 · RGB 读数与约定 references.json</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="open_laptop-step-3"><div class="trace-prompt"><a href="prompt.html#L19">E/D prompt · §2</a><blockquote lang="en">Choose the representation, dimensionality and units to suit the task.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">03</span><span class="trace-step-title">选辅助feature，写E</span><span class="trace-task-title" hidden>选取盖宽、锚点、局部底行和有效列占比</span></button><button type="button" class="trace-toggle" aria-label="步骤 3 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-3-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-3-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>初版 E 在锚点附近取 12 个采样列，按暗轮廓高度估算有符号盖宽，并记录锚点横坐标、局部底行和有效列占比，得到 4 维状态。</p><a class="trace-evidence" href="../open_laptop/model.py">初版 E 的特征定义 · model.py</a></div></article><figure id="open_laptop-first-features" class="trace-sample" data-version="first"><figcaption><b>初版 E 的特征读数</b><span>开发 039 · 第 228 帧</span></figcaption><div class="feature-groups" id="open_laptop-first-features-feature-groups" role="group" aria-label="初版采样带"></div><div class="measurement-map" id="open_laptop-first-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="open_laptop-first-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="open_laptop-first-features-evidence-photo"><img class="frame-photo" id="open_laptop-first-features-frame-photo" alt=""><div class="feature-layers" id="open_laptop-first-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="open_laptop-first-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="open_laptop-step-4"><div class="trace-prompt"><a href="prompt.html#L31">E/D prompt · §3</a><blockquote lang="en">Fit D numerically on (E(I_t), a_t) against E(I_{t+1}).</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">04</span><span class="trace-step-title">写D</span><span class="trace-task-title" hidden>固定 4 维 E，在相似状态和动作中学习转移</span></button><button type="button" class="trace-toggle" aria-label="步骤 4 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-4-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-4-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>用同一个 E 编码 45 条拟合示范中的 2,880 对相邻帧。D 根据当前状态和动作，在邻近训练样本中估计下一帧的状态。</p><a class="trace-evidence" href="../open_laptop/first_metrics.json">初版拟合后的开发记录 · first_metrics.json</a></div></article></li><li class="trace-event" data-stage="E/D" id="open_laptop-step-5"><div class="trace-prompt"><a href="prompt.html#L37">E/D prompt · §4</a><blockquote lang="en">Compare forecasts against fresh measurements by this round&#x27;s E and independently check task answers on the actual images.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">05</span><span class="trace-step-title">验证集评估：一级feature监督E，E result（所有feature）监督D</span><span class="trace-task-title" hidden>发现夹爪会挤进用于量盖宽的窄带</span></button><button type="button" class="trace-toggle" aria-label="步骤 5 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-5-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-5-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>开发 019 第 112 帧，RGB 中只露出约 −3 px 外盖，E 却量成 +40.3 px，开环 D 给出 +20.2 px。机器人和底座都被计入暗轮廓。另一条开发示范 039 中，初版甚至给明显宽盖和近侧立盖板几乎相同的读数。</p><p>拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。</p><a class="trace-evidence" href="../open_laptop/case_note.md">12:46:58 · 首轮反馈 case_note.md</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="open_laptop-step-6"><div class="trace-prompt"><a href="prompt.html#L39">E/D prompt · §4</a><blockquote lang="en">Then implement a materially different extractor or representation motivated by that evidence. Regenerate all targets and refit the same learning procedure from scratch.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">06</span><span class="trace-step-title">第二轮 · 选辅助feature，写E → 写D → 验证集评估</span><span class="trace-task-title" hidden>改用转轴与盖边几何，重新拟合 D</span></button><button type="button" class="trace-toggle" aria-label="步骤 6 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-6-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-6-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>正视和斜视分别找底座、转轴或盖边。E 输出盖宽、锚点横坐标、转轴行、转轴方向和规则分数 q。按新 E 重算目标并训练同一种 D。019 第 112 帧的 E 改为 −10.9 px，开环 D 改为 −5.0 px。</p><a class="trace-evidence" href="media/open_laptop_revision_019.png">12:48:02–12:48:36 · 修订 E 与重训结果的同帧对照</a></div></article><figure id="open_laptop-revised-features" class="trace-sample" data-version="revised"><figcaption><b>修订版 E 的特征读数</b><span>开发 039 · 第 228 帧</span></figcaption><div class="feature-groups" id="open_laptop-revised-features-feature-groups" role="group" aria-label="修订版采样带"></div><div class="measurement-map" id="open_laptop-revised-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="open_laptop-revised-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="open_laptop-revised-features-evidence-photo"><img class="frame-photo" id="open_laptop-revised-features-frame-photo" alt=""><div class="feature-layers" id="open_laptop-revised-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="open_laptop-revised-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="open_laptop-step-7"><div class="trace-prompt"><a href="prompt.html#L41">E/D prompt · §4</a><blockquote lang="en">Freeze the choice on development, retaining the first pair if warranted.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">07</span><span class="trace-step-title">冻结E/D</span><span class="trace-task-title" hidden>按 59 个可读开发终点冻结几何版</span></button><button type="button" class="trace-toggle" aria-label="步骤 7 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-7-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-7-detail" hidden><div class="trace-author">E/D 作者 · state_b</div><p>对独立 RGB 读数，盖宽的平均绝对误差从 15.82 降到 8.85 px，从起点开环的 D 从 13.09 降到 6.90 px。开发 039 第 20 帧仍有较大误差。外盖约 −36 px，修订 E 读成了 0 px。</p><p>两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。</p><a class="trace-evidence" href="../open_laptop/author_notes.md">12:49:19 · 版本选择与未解决的失败</a></div></article></li><li class="trace-event" data-stage="E/D" id="open_laptop-step-8"><div class="trace-prompt"><a href="prompt.html#L45">E/D prompt · §5</a><blockquote lang="en">The external evaluator refits frozen code on all 50 after selection. No access to test inputs or scores during search.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">08</span><span class="trace-step-title">测试集评估（useless）</span><span class="trace-task-title" hidden>用全部 50 条示范重拟合，在 3 条外评轨迹上测试</span></button><button type="button" class="trace-toggle" aria-label="步骤 8 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-8-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-8-detail" hidden><div class="trace-author">独立外评</div><p>这里的「useless」指测试误差不会反馈给 agent 继续修改 E/D。版本已经选定，评估器用原来的 45 条拟合示范加上 5 条验证示范，为两版冻结的程序重新拟合。独立外评器在另外 3 条测试轨迹上各选 12 个时刻读图，用这些参考读数报告 E 和开环 D 在新轨迹上的误差。</p><a class="trace-evidence" href="../open_laptop/test/rgb_scores.json">独立 RGB 读数的外评结果 · rgb_scores.json</a></div></article></li><li class="trace-event" data-stage="R" id="open_laptop-step-9"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use helper.py to obtain the fixed 45 fit and five development episodes.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">09</span><span class="trace-step-title">接手冻结的 E/D，配对状态与 RGB</span><span class="trace-task-title" hidden>新作者对照开盖画面与 5 维状态</span></button><button type="button" class="trace-toggle" aria-label="步骤 9 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-9-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-9-detail" hidden><div class="trace-author">R 作者 · render_b</div><p>render_b 读取 R prompt、状态定义和已选定的 E/D 代码，再从拟合与开发录像各取若干示范，每条查看五个时刻。随后按示范统计有符号盖宽的分位数和其余四维的中位数。</p><a class="trace-evidence" href="../rgb_decoder/helper.py">render_b 会话 16:41:10–16:41:29（纽约） · 状态与 RGB 配对程序</a></div></article></li><li class="trace-event" data-stage="R" id="open_laptop-step-10"><div class="trace-prompt"><a href="rprompt.html#L7">R prompt · 第 3 段</a><blockquote lang="en">Your decoder may use nonparametric retrieval, local regression, spatial compositing, or other non-neural approaches.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">10</span><span class="trace-step-title">构建并拟合解码器 R</span><span class="trace-task-title" hidden>用转轴位置和有符号盖宽摆放笔记本纹理</span></button><button type="button" class="trace-toggle" aria-label="步骤 10 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-10-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-10-detail" hidden><div class="trace-author">R 作者 · render_b</div><p>从拟合照片取出键盘、外盖与屏幕纹理，投到随状态改变的四边形上。作者还试过剪下机械臂一起合成，手臂在图上断成几块，冻结版本只绘制桌面与笔记本。</p><a class="trace-evidence" href="../rgb_decoder/open_laptop/notes.md">笔记本 R 的纹理选取、投影与机械臂试验记录</a></div></article></li><li class="trace-event" data-stage="R" id="open_laptop-step-11"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use the five development episodes to choose a decoding approach and inspect real-vs-reconstructed images of held-out configurations.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">11</span><span class="trace-step-title">根据验证集结果选择并冻结 R</span><span class="trace-task-title" hidden>比较连续开盖效果，选用几何渲染</span></button><button type="button" class="trace-toggle" aria-label="步骤 11 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-11-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-11-detail" hidden><div class="trace-author">R 作者 · render_b</div><p>在五条开发示范上，整图 RGB 平均绝对误差（0–255）为几何渲染 23.94、静态均值 32.65、最近邻照片 27.42。最近邻照片切换时外观会跳变，但用 E 重读盖宽的误差只有 1.46 px，几何渲染为 15.28 px。作者保留了能连续显示盖宽变化的几何方案。</p><a class="trace-evidence" href="../rgb_decoder/open_laptop/notes.md">开发集的像素、盖宽与连续性比较</a></div></article></li><li class="trace-event" data-stage="R" id="open_laptop-step-12"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">All 50 observations can be used for a final refit only after freezing the code.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">12</span><span class="trace-step-title">全量重拟合 R，生成测试回放</span><span class="trace-task-title" hidden>重拟合 R，生成 3 条外评回放</span></button><button type="button" class="trace-toggle" aria-label="步骤 12 的具体操作" aria-expanded="false" aria-controls="open_laptop-step-12-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="open_laptop-step-12-detail" hidden><div class="trace-author">独立外评</div><p>评估器用全部 50 条示范的 2,400 对状态与 RGB 重拟合 R。回放按帧并排显示实拍 RGB、R 解码的 E 实测状态，以及 R 解码的 D 开环预测。</p><a class="trace-evidence" href="../rgb_decoder/open_laptop/rollout_000.mp4">查看外评回放 · 轨迹 000</a></div></article></li></ol>
+<ol class="trace" data-trace="lift" aria-label="提起方块的迭代过程" hidden><li class="trace-event" data-stage="E/D" id="lift-step-1"><div class="trace-prompt"><a href="prompt.html#L7">E/D prompt · 输入与目标</a><blockquote lang="en">Read interface.md and schema.txt. Audit all 50 anonymous episodes under train/ for counts, timing, shape and action alignment.</blockquote><a href="prompt.html#L13">E/D prompt · §1</a><blockquote lang="en">Inspect diverse fit demonstrations before coding. Identify recurring interactions, relevant entities, relations, changes and plausible subgoals.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">01</span><span class="trace-step-title">定义一级feature</span><span class="trace-task-title" hidden>核对 RGB 和动作，观察红块何时离开桌面</span></button><button type="button" class="trace-toggle" aria-label="步骤 1 的具体操作" aria-expanded="false" aria-controls="lift-step-1-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-1-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>夹爪移动时，红块横向移了多少，又被提起了多少？</p><p>agent 首先读 prompt 和接口，然后核对数据格式，列出 50 条示范的长度和形状，再从 5 条拟合示范各取 7 帧。拼图里夹爪先移动，红块仍在原处。夹爪合拢后，红块才随手上移。</p><a class="trace-evidence" href="../lift/look.jpg">12:44:23–12:44:32 · 拟合示范拼图 look.jpg</a></div></article></li><li class="trace-event" data-stage="E/D" id="lift-step-2"><div class="trace-prompt"><a href="prompt.html#L15">E/D prompt · §1</a><blockquote lang="en">Before comparing models, define one or more simple, falsifiable task questions with answers that a reader could check on RGB.</blockquote><a href="prompt.html#L23">E/D prompt · §2</a><blockquote lang="en">On development RGB, check answers independently using direct visual inspection or a distinct measurement.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">02</span><span class="trace-step-title">partial annotation</span><span class="trace-task-title" hidden>定下红块横向中点与底行两把尺</span></button><button type="button" class="trace-toggle" aria-label="步骤 2 的具体操作" aria-expanded="false" aria-controls="lift-step-2-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-2-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>横向位置取可见红块最左和最右列的平均值，底行取方块轮廓最下方的像素行。agent 在放大的开发帧上读坐标，保留暗红棱角，排除灰色手指。边缘读不清时记为未知。</p><p>两版 E 可以用不同的像素规则找红块，但都要对照同一组中点与底行读数。</p><a class="trace-evidence" href="../lift/manual.txt">12:45:07–12:45:45 · 固定的逐帧读数 manual.txt</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="lift-step-3"><div class="trace-prompt"><a href="prompt.html#L19">E/D prompt · §2</a><blockquote lang="en">Choose the representation, dimensionality and units to suit the task.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">03</span><span class="trace-step-title">选辅助feature，写E</span><span class="trace-task-title" hidden>选取红块中点、底行、夹爪横梁行和可见标记</span></button><button type="button" class="trace-toggle" aria-label="步骤 3 的具体操作" aria-expanded="false" aria-controls="lift-step-3-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-3-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>初版 E 用高饱和红像素的边界确定方块的横向中点与底行，再加入夹爪横梁行和方块可见标记，得到 4 维状态。</p><a class="trace-evidence" href="../lift/model.py">初版 E 的特征定义 · model.py</a></div></article><figure id="lift-first-features" class="trace-sample" data-version="first"><figcaption><b>初版 E 的特征读数</b><span>开发 009 · 第 28 帧</span></figcaption><div class="feature-groups" id="lift-first-features-feature-groups" role="group" aria-label="初版采样带"></div><div class="measurement-map" id="lift-first-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="lift-first-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="lift-first-features-evidence-photo"><img class="frame-photo" id="lift-first-features-frame-photo" alt=""><div class="feature-layers" id="lift-first-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="lift-first-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="lift-step-4"><div class="trace-prompt"><a href="prompt.html#L31">E/D prompt · §3</a><blockquote lang="en">Fit D numerically on (E(I_t), a_t) against E(I_{t+1}).</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">04</span><span class="trace-step-title">写D</span><span class="trace-task-title" hidden>固定 4 维 E，用岭回归学习位移</span></button><button type="button" class="trace-toggle" aria-label="步骤 4 的具体操作" aria-expanded="false" aria-controls="lift-step-4-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-4-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>用这个 E 编码 45 条拟合示范中的 2,199 对相邻帧。D 用岭回归拟合状态变化，把夹爪与红块的距离及开合命令纳入预测。</p><a class="trace-evidence" href="../lift/first_metrics.json">初版拟合后的开发记录 · first_metrics.json</a></div></article></li><li class="trace-event" data-stage="E/D" id="lift-step-5"><div class="trace-prompt"><a href="prompt.html#L37">E/D prompt · §4</a><blockquote lang="en">Compare forecasts against fresh measurements by this round&#x27;s E and independently check task answers on the actual images.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">05</span><span class="trace-step-title">验证集评估：一级feature监督E，E result（所有feature）监督D</span><span class="trace-task-title" hidden>发现低饱和度的暗红尖角被漏掉</span></button><button type="button" class="trace-toggle" aria-label="步骤 5 的具体操作" aria-expanded="false" aria-controls="lift-step-5-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-5-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>开发 009 第 28 帧，RGB 可见的最低点在第 48 行。第一版 E 只读到 45 行，开环 D 给出 45.62 行。核对原图还发现，第 0 帧 E 的底行已经偏上，部分开环误差从起点就存在。</p><p>拟合 D 时，下一帧 E 输出的所有 feature 都作为训练目标。验证时，代码从 E 的输出和 D 的预测中分别读出一级 feature，再比较这两个读数，并与独立标注对照。</p><a class="trace-evidence" href="../lift/case_note.md">12:46:54 · 首轮反馈 case_note.md</a></div></article></li><li class="trace-event with-sample" data-stage="E/D" id="lift-step-6"><div class="trace-prompt"><a href="prompt.html#L39">E/D prompt · §4</a><blockquote lang="en">Then implement a materially different extractor or representation motivated by that evidence. Regenerate all targets and refit the same learning procedure from scratch.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">06</span><span class="trace-step-title">第二轮 · 选辅助feature，写E → 写D → 验证集评估</span><span class="trace-task-title" hidden>从强红核心扩展到相连暗边，重新训练 D</span></button><button type="button" class="trace-toggle" aria-label="步骤 6 的具体操作" aria-expanded="false" aria-controls="lift-step-6-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-6-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>保留原来的 4 个状态量。E 从高饱和红区向相连的暗色表面扩展，对底端的单个像素要求上一行有相邻像素支撑。用新轮廓重算目标并重训岭回归后，009 同一帧的 E 读到 48 行，D 给出 47.62 行。</p><a class="trace-evidence" href="media/lift_revision.png">12:47:22–12:47:25 · 两版 E/D 的同帧对照</a></div></article><figure id="lift-revised-features" class="trace-sample" data-version="revised"><figcaption><b>修订版 E 的特征读数</b><span>开发 009 · 第 28 帧</span></figcaption><div class="feature-groups" id="lift-revised-features-feature-groups" role="group" aria-label="修订版采样带"></div><div class="measurement-map" id="lift-revised-features-measurement-map">
+  <div class="reading-table"><table aria-label="特征、数值和测量方法"><thead><tr><th scope="col">特征</th><th scope="col">本帧数值</th><th scope="col">在图上怎么量</th></tr></thead><tbody id="lift-revised-features-feature-rows"></tbody></table></div>
+  <div class="evidence-photo" id="lift-revised-features-evidence-photo"><img class="frame-photo" id="lift-revised-features-frame-photo" alt=""><div class="feature-layers" id="lift-revised-features-feature-layers" aria-hidden="true"></div></div>
+  <svg class="feature-wires" id="lift-revised-features-feature-wires" aria-hidden="true"></svg>
+</div>
+</figure></li><li class="trace-event" data-stage="E/D" id="lift-step-7"><div class="trace-prompt"><a href="prompt.html#L41">E/D prompt · §4</a><blockquote lang="en">Freeze the choice on development, retaining the first pair if warranted.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">07</span><span class="trace-step-title">冻结E/D</span><span class="trace-task-title" hidden>底行观测和开环预测都改善，冻结新轮廓</span></button><button type="button" class="trace-toggle" aria-label="步骤 7 的具体操作" aria-expanded="false" aria-controls="lift-step-7-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-7-detail" hidden><div class="trace-author">E/D 作者 · state_c</div><p>60 个开发终点上，底行 E 的平均绝对误差从 0.850 降到 0.167 px，开环 D 从 1.266 降到 0.568 px。横向开环误差为 0.245 px，直接保持初始横向位置也有 0.241 px。改进最明显的是竖直方向。</p><p>两版 D 各自在 45 条拟合示范上训练。作者用另外 5 条验证示范选择版本，此时 3 条测试轨迹仍对作者隔离。</p><a class="trace-evidence" href="../lift/author_notes.md">12:47:46 · 版本选择与逐项误差</a></div></article></li><li class="trace-event" data-stage="E/D" id="lift-step-8"><div class="trace-prompt"><a href="prompt.html#L45">E/D prompt · §5</a><blockquote lang="en">The external evaluator refits frozen code on all 50 after selection. No access to test inputs or scores during search.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">08</span><span class="trace-step-title">测试集评估（useless）</span><span class="trace-task-title" hidden>用全部 50 条示范重拟合，在 3 条外评轨迹上测试</span></button><button type="button" class="trace-toggle" aria-label="步骤 8 的具体操作" aria-expanded="false" aria-controls="lift-step-8-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-8-detail" hidden><div class="trace-author">独立外评</div><p>这里的「useless」指测试误差不会反馈给 agent 继续修改 E/D。版本已经选定，评估器用原来的 45 条拟合示范加上 5 条验证示范，为两版冻结的程序重新拟合。独立外评器在另外 3 条测试轨迹上各选 12 个时刻读图，用这些参考读数报告 E 和开环 D 在新轨迹上的误差。</p><a class="trace-evidence" href="../lift/test/rgb_scores.json">独立 RGB 读数的外评结果 · rgb_scores.json</a></div></article></li><li class="trace-event" data-stage="R" id="lift-step-9"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use helper.py to obtain the fixed 45 fit and five development episodes.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">09</span><span class="trace-step-title">接手冻结的 E/D，配对状态与 RGB</span><span class="trace-task-title" hidden>新作者查看方块和夹爪的 4 维状态</span></button><button type="button" class="trace-toggle" aria-label="步骤 9 的具体操作" aria-expanded="false" aria-controls="lift-step-9-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-9-detail" hidden><div class="trace-author">R 作者 · render_c</div><p>render_c 读取 R prompt、采样程序和冻结的 E/D 代码。作者查看拟合帧与开发帧，在图下标出方块横向中点、底行和夹爪横梁行，核对数字在画面中的位置。</p><a class="trace-evidence" href="../rgb_decoder/helper.py">render_c 会话 16:41:13–16:41:37（纽约） · 状态与 RGB 配对程序</a></div></article></li><li class="trace-event" data-stage="R" id="lift-step-10"><div class="trace-prompt"><a href="rprompt.html#L7">R prompt · 第 3 段</a><blockquote lang="en">Your decoder may use nonparametric retrieval, local regression, spatial compositing, or other non-neural approaches.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">10</span><span class="trace-step-title">构建并拟合解码器 R</span><span class="trace-task-title" hidden>按目标位置合成夹爪与红块</span></button><button type="button" class="trace-toggle" aria-label="步骤 10 的具体操作" aria-expanded="false" aria-controls="lift-step-10-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-10-detail" hidden><div class="trace-author">R 作者 · render_c</div><p>用拟合照片估计夹爪的中心、倾斜和开合，选出相似姿态，用光流对齐夹爪纹理再混合。把一张清晰的红块图像移到状态指定的横向中点和底行。</p><a class="trace-evidence" href="../rgb_decoder/lift/decoder.py">方块 R 的姿态拟合、光流配准与红块放置</a></div></article></li><li class="trace-event" data-stage="R" id="lift-step-11"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">Use the five development episodes to choose a decoding approach and inspect real-vs-reconstructed images of held-out configurations.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">11</span><span class="trace-step-title">根据验证集结果选择并冻结 R</span><span class="trace-task-title" hidden>比较静态图、最近邻与合成图，保留合成方案</span></button><button type="button" class="trace-toggle" aria-label="步骤 11 的具体操作" aria-expanded="false" aria-controls="lift-step-11-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-11-detail" hidden><div class="trace-author">R 作者 · render_c</div><p>在五条开发示范的 226 帧上，整图 RGB 平均绝对误差（0–255）为静态中位图 10.07、最近邻照片 7.68、合成图 5.71。用 E 重读合成图，方块底行与输入状态的平均绝对差为 0.00 px。两条腕部旋转明显的示范里，画出的手腕转幅仍偏小。</p><a class="trace-evidence" href="../rgb_decoder/lift/notes.md">五条开发示范的数值与逐图检查</a></div></article></li><li class="trace-event" data-stage="R" id="lift-step-12"><div class="trace-prompt"><a href="rprompt.html#L5">R prompt · 第 2 段</a><blockquote lang="en">All 50 observations can be used for a final refit only after freezing the code.</blockquote></div><i class="trace-arrow" aria-hidden="true"></i><article class="trace-action"><h4><button type="button" class="trace-zoom-step"><span class="trace-number">12</span><span class="trace-step-title">全量重拟合 R，生成测试回放</span><span class="trace-task-title" hidden>重拟合 R，生成 3 条外评回放</span></button><button type="button" class="trace-toggle" aria-label="步骤 12 的具体操作" aria-expanded="false" aria-controls="lift-step-12-detail" title="查看或收起具体操作"><span class="trace-switch-icon" aria-hidden="true"></span></button></h4><div class="trace-detail" id="lift-step-12-detail" hidden><div class="trace-author">独立外评</div><p>评估器用全部 50 条示范的 2,331 对状态与 RGB 重拟合 R。回放按帧并排显示实拍 RGB、R 解码的 E 实测状态，以及 R 解码的 D 开环预测。</p><a class="trace-evidence" href="../rgb_decoder/lift/rollout_000.mp4">查看外评回放 · 轨迹 000</a></div></article></li></ol>
+</section>
+<section id="proposed-pipeline" aria-labelledby="proposed-title">
+  <h2 id="proposed-title">Proposed pipeline</h2>
+  <section class="proposal-explore">
+    <h3><button class="proposal-toggle" type="button" aria-expanded="false" aria-controls="proposal-definition">Operation · 探索一级feature</button></h3>
+    <div id="proposal-definition" hidden>
+      <div class="proposal-rule">
+        <h4><button class="proposal-toggle" type="button" aria-expanded="false" aria-controls="proposal-feature-steps">迭代探索一级feature，直到比较验证通过</button></h4>
+        <p>在一级feature提取正确的前提下，找出哪些一级feature能让 D 学到正确的 dynamics。</p>
+      </div>
+      <ol id="proposal-feature-steps" class="proposal-steps" hidden>
+        <li>定义一级feature</li>
+        <li>full annotation（完整标注一级feature）</li>
+        <li>写D，用标注的一级feature拟合 D</li>
+        <li>验证一级feature在 dynamics 意义下的 distinguishability<p>找出一级feature相近的两帧，检查 D 在这两帧上的 prediction error 是否低于门槛。通过即结束探索，否则返回「定义一级feature」。</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="proposal-encoder">
+    <h3><button class="proposal-toggle" type="button" aria-expanded="true" aria-controls="proposal-encoder-steps">迭代写 E，直到 E 在验证集上的误差低于门槛</button></h3>
+    <ol id="proposal-encoder-steps" class="proposal-steps">
+      <li>写E，提取选定的一级feature</li>
+      <li>验证集评估<p>将 E 的输出与验证集的一级feature标注比较。误差低于门槛时结束，否则返回「写E」。</p></li>
+    </ol>
+  </section>
+</section>
+</div>
+</main>
+<script>
+const D={"place_dual_shoes": {"name": "双鞋入盒", "legend": "每列只放大左侧对应采样框内的像素。三条带都宽 125 px，远排与盒口上方高 24 px，近排高 22 px。绿色量跨度，橙色量中点偏移，蓝色标达标列，紫色标暗像素，金色标灰色挡片。", "summary": {"test": [{"id": "000", "frames": 279, "native_shape": [240, 320, 3], "state_dimension": 15, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "f03fe5db5d70"}, {"id": "001", "frames": 287, "native_shape": [240, 320, 3], "state_dimension": 15, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "811463547539"}, {"id": "002", "frames": 301, "native_shape": [240, 320, 3], "state_dimension": 15, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "d586f290cc5e"}]}, "example": {"title": "鞋盒的每一排，哪里能看见鞋面？", "summary": "E 固定看鞋盒远排、近排和盒口上方三条水平带。它按颜色挑出像鞋面的像素，剔除灰色挡片，再逐列数像素。每条带的前三个数描述可见鞋材的分布，两只鞋落入同一条带时会合在一起量。后两个数描述这条带里有多少暗处、多少像挡片的区域。每条带测同样五项，共 15 维。", "frame": "开发 039 · 第 142 帧", "image": "media/examples/shoes/frame.png", "width": 648, "height": 468, "groups": [{"label": "远排", "rows": [{"name": "鞋材跨度", "value": "42 px", "how": "像鞋面的部分横跨多宽？最左一列在 x＝192，最右一列在 233。把尺子搭在两端，中间没检出的列也算进跨度。", "index": 4, "target": [560, 266], "layer": "media/examples/shoes/s04.png"}, {"name": "跨度中点偏移", "value": "+35.5 px", "how": "这一段偏哪边？取两端正中间的 x＝212.5，它在盒心虚线（x＝177）右边 35.5 px。", "index": 5, "target": [476, 234], "layer": "media/examples/shoes/s05.png"}, {"name": "检出鞋材的列数", "value": "28 列", "how": "跨度内有几列真的满足判据？每列有至少 4 个鞋材候选像素才画一条蓝刻线。这 42 列里有 28 列达标，另 14 列未达标。", "index": 6, "target": [470, 190], "layer": "media/examples/shoes/s06.png"}, {"name": "暗像素占比", "value": "40.87%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 1226 像素 ÷ 整条带 3000 像素。", "index": 7, "target": [286, 230], "layer": "media/examples/shoes/s07.png"}, {"name": "灰色挡片占比", "value": "16.37%", "how": "夹爪的灰色片状部件占了多少画面？E 按灰度和形状框出它，连同边缘一起从鞋材候选中剔除。 着色 491 像素 ÷ 整条带 3000 像素。", "index": 13, "target": [150, 222], "layer": "media/examples/shoes/s13.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [192, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 216, 226, 229, 230, 231, 232, 233]}}, {"label": "近排", "rows": [{"name": "鞋材跨度", "value": "114 px", "how": "像鞋面的部分横跨多宽？最左一列在 x＝119，最右一列在 232。把尺子搭在两端，中间没检出的列也算进跨度。", "index": 0, "target": [556, 394], "layer": "media/examples/shoes/s00.png"}, {"name": "跨度中点偏移", "value": "-1.5 px", "how": "这一段偏哪边？取两端正中间的 x＝175.5，它在盒心虚线（x＝177）左边 1.5 px。", "index": 1, "target": [328, 366], "layer": "media/examples/shoes/s01.png"}, {"name": "检出鞋材的列数", "value": "92 列", "how": "跨度内有几列真的满足判据？每列有至少 4 个鞋材候选像素才画一条蓝刻线。这 114 列里有 92 列达标，另 22 列未达标。", "index": 2, "target": [434, 326], "layer": "media/examples/shoes/s02.png"}, {"name": "暗像素占比", "value": "24.62%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 677 像素 ÷ 整条带 2750 像素。", "index": 3, "target": [338, 370], "layer": "media/examples/shoes/s03.png"}, {"name": "灰色挡片占比", "value": "2.55%", "how": "夹爪的灰色片状部件占了多少画面？E 按灰度和形状框出它，连同边缘一起从鞋材候选中剔除。 着色 70 像素 ÷ 整条带 2750 像素。", "index": 12, "target": [134, 326], "layer": "media/examples/shoes/s12.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 171, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232]}}, {"label": "盒口上方", "rows": [{"name": "鞋材跨度", "value": "86 px", "how": "像鞋面的部分横跨多宽？最左一列在 x＝154，最右一列在 239。把尺子搭在两端，中间没检出的列也算进跨度。", "index": 8, "target": [584, 170], "layer": "media/examples/shoes/s08.png"}, {"name": "跨度中点偏移", "value": "+19.5 px", "how": "这一段偏哪边？取两端正中间的 x＝196.5，它在盒心虚线（x＝177）右边 19.5 px。", "index": 9, "target": [412, 138], "layer": "media/examples/shoes/s09.png"}, {"name": "检出鞋材的列数", "value": "30 列", "how": "跨度内有几列真的满足判据？每列有至少 4 个鞋材候选像素才画一条蓝刻线。这 86 列里有 30 列达标，另 56 列未达标。", "index": 10, "target": [322, 94], "layer": "media/examples/shoes/s10.png"}, {"name": "暗像素占比", "value": "39.57%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 1187 像素 ÷ 整条带 3000 像素。", "index": 11, "target": [370, 142], "layer": "media/examples/shoes/s11.png"}, {"name": "灰色挡片占比", "value": "10.70%", "how": "夹爪的灰色片状部件占了多少画面？E 按灰度和形状框出它，连同边缘一起从鞋材候选中剔除。 着色 321 像素 ÷ 整条带 3000 像素。", "index": 14, "target": [154, 150], "layer": "media/examples/shoes/s14.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 238, 239]}}]}, "firstExample": {"title": "鞋盒的每一排，哪里能看见鞋面？", "summary": "初版 E 在远排、近排和盒口上方三条带按颜色找鞋材候选。每条带量跨度、中点偏移、达标列数与暗像素占比，共 12 维。远排左侧的灰色夹爪挡片也满足颜色规则，拉长了测出的跨度。", "frame": "开发 039 · 第 142 帧", "image": "media/examples/shoes/frame.png", "width": 648, "height": 468, "groups": [{"label": "远排", "rows": [{"name": "鞋材跨度", "value": "109 px", "how": "最左达标列在 x＝125，最右达标列在 233，从左到右共 109 列，中间的空列也计入跨度。", "index": 4, "target": [560, 266], "layer": "examples/first/place_dual_shoes/s04.png"}, {"name": "跨度中点偏移", "value": "+2.0 px", "how": "两端的中点在 x＝179，位于盒心虚线（x＝177）右边 2 px。", "index": 5, "target": [342, 234], "layer": "examples/first/place_dual_shoes/s05.png"}, {"name": "检出鞋材的列数", "value": "42 列", "how": "每列至少有 4 个颜色符合条件的像素才画蓝刻线。这 109 列中有 42 列达标，另 67 列未达标。", "index": 6, "target": [454, 190], "layer": "examples/first/place_dual_shoes/s06.png"}, {"name": "暗像素占比", "value": "40.87%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 1226 像素 ÷ 整条带 3000 像素。", "index": 7, "target": [286, 230], "layer": "media/examples/shoes/s07.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 192, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 216, 226, 229, 230, 231, 232, 233]}}, {"label": "近排", "rows": [{"name": "鞋材跨度", "value": "114 px", "how": "最左达标列在 x＝119，最右达标列在 232，从左到右共 114 列，中间的空列也计入跨度。", "index": 0, "target": [556, 394], "layer": "media/examples/shoes/s00.png"}, {"name": "跨度中点偏移", "value": "-1.5 px", "how": "两端的中点在 x＝175.5，位于盒心虚线（x＝177）左边 1.5 px。", "index": 1, "target": [328, 366], "layer": "media/examples/shoes/s01.png"}, {"name": "检出鞋材的列数", "value": "92 列", "how": "每列至少有 4 个颜色符合条件的像素才画蓝刻线。这 114 列中有 92 列达标，另 22 列未达标。", "index": 2, "target": [434, 326], "layer": "examples/first/place_dual_shoes/s02.png"}, {"name": "暗像素占比", "value": "24.62%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 677 像素 ÷ 整条带 2750 像素。", "index": 3, "target": [338, 370], "layer": "media/examples/shoes/s03.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 171, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232]}}, {"label": "盒口上方", "rows": [{"name": "鞋材跨度", "value": "114 px", "how": "最左达标列在 x＝126，最右达标列在 239，从左到右共 114 列，中间的空列也计入跨度。", "index": 8, "target": [584, 170], "layer": "examples/first/place_dual_shoes/s08.png"}, {"name": "跨度中点偏移", "value": "+5.5 px", "how": "两端的中点在 x＝182.5，位于盒心虚线（x＝177）右边 5.5 px。", "index": 9, "target": [356, 138], "layer": "examples/first/place_dual_shoes/s09.png"}, {"name": "检出鞋材的列数", "value": "44 列", "how": "每列至少有 4 个颜色符合条件的像素才画蓝刻线。这 114 列中有 44 列达标，另 70 列未达标。", "index": 10, "target": [302, 94], "layer": "examples/first/place_dual_shoes/s10.png"}, {"name": "暗像素占比", "value": "39.57%", "how": "整条带有多大面积很暗？阴影、深色鞋面和机械臂暗处，只要 G＜55 且 R＜60 都算。 着色 1187 像素 ÷ 整条带 3000 像素。", "index": 11, "target": [370, 142], "layer": "media/examples/shoes/s11.png"}], "columnRuler": {"left": 115, "right": 239, "center": 177, "supported": [126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 238, 239]}}]}}, "open_laptop": {"name": "打开笔记本", "legend": "绿色标盖宽，橙色标锚点列，蓝色标转轴位置，紫色标方向，金色标本帧规则用到的依据。", "summary": {"test": [{"id": "000", "frames": 357, "native_shape": [240, 320, 3], "state_dimension": 5, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "399997ad00f6"}, {"id": "001", "frames": 268, "native_shape": [240, 320, 3], "state_dimension": 5, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "9c402430fcd3"}, {"id": "002", "frames": 386, "native_shape": [240, 320, 3], "state_dimension": 5, "fps": "50/3", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "ee50db8fd238"}]}, "example": {"title": "盖板相对转轴露出了多宽？", "summary": "E 沿垂直于转轴的方向量盖板投影，用正负号区分屏幕面和外盖。另有三个数定位转轴和测量方向，最后一项 q 是作者给所用规则预设的置信档位。本帧保持原图左右方向。", "frame": "开发 039 · 第 228 帧", "image": "media/examples/laptop/frame.png", "width": 712, "height": 608, "groups": [{"label": "盖板", "rows": [{"name": "盖板投影宽度 d", "value": "+41.61 px", "how": "从屏幕上沿左端向转轴作垂线。两端的距离是盖宽，露出内屏时取正值。", "index": 0, "target": [214, 259], "layer": "media/examples/laptop/width.png"}, {"name": "锚点横坐标 x", "value": "144 px", "how": "从左向右累计灰度低于 201 的像素。第 6 个暗像素所在的列就是锚点。", "index": 1, "target": [178, 214], "layer": "media/examples/laptop/anchor-x.png"}, {"name": "转轴纵坐标 y", "value": "145.85 px", "how": "把检测到的转轴边延长到锚点列，取交点在原图中的行号。", "index": 2, "target": [178, 369], "layer": "media/examples/laptop/hinge-y.png"}, {"name": "转轴方向 θ", "value": "−0.453 rad", "how": "读转轴边与向右水平线的夹角。图像的纵轴向下，这条边向右上倾斜，角度为负。", "index": 3, "target": [304, 322], "layer": "media/examples/laptop/angle.png"}, {"name": "预设置信档位 q", "value": "0.86", "how": "本帧选中了转轴候选边和近似平行的屏幕上沿。E 用它们量出 +41.61 px，并返回这条规则预设的 0.86。另一条测外盖的规则也取 0.86，单看 q 分不出两者。", "index": 4, "target": [301, 130], "layer": "media/examples/laptop/rule-score.png"}]}], "ruleComparison": {"title": "同样的 0.86，怎么会量出相反的盖宽？", "headers": ["示范 / 帧", "E 怎么量", "盖宽 d（E / RGB 估读）", "规则分数 q"], "rows": [["039 / 228", "斜视。转轴边上方有一条近似平行的屏幕上沿，沿垂直方向量两边的间距。", "+41.61 / 约 +39 px", "0.86"], ["019 / 0", "正视。用底座前沿估计转轴，再用外盖的两条边估算露出的盖宽。外盖朝向相机，取负值。", "−23.17 / 约 −21 px", "0.86"], ["039 / 20", "斜视。E 把一条边当作转轴，剩下的线没有通过盖边筛选。E 在这条规则里直接填 0 px。", "0 / 约 −36 px", "0.50"]], "images": [{"src": "media/examples/laptop/rule-039-228.png", "alt": "开发 039 第 228 帧。斜视。转轴边上方有一条近似平行的屏幕上沿，沿垂直方向量两边的间距。"}, {"src": "media/examples/laptop/rule-019-0.png", "alt": "开发 019 第 0 帧。正视。用底座前沿估计转轴，再用外盖的两条边估算露出的盖宽。外盖朝向相机，取负值。"}, {"src": "media/examples/laptop/rule-039-20.png", "alt": "开发 039 第 20 帧。斜视。E 把一条边当作转轴，剩下的线没有通过盖边筛选。E 在这条规则里直接填 0 px。"}], "note": "橙线标出 E 采用的底座或转轴边，绿线标出参与测量的盖边。RGB 估读是从原帧独立量出的近似值。前两帧的测量规则和盖宽符号都不同，两条规则却都写了 0.86。最后一帧的 0 px 暴露了漏检，银色外盖在画面里仍有明显宽度。"}}, "firstExample": {"title": "初版 E 怎样从暗轮廓估计盖宽？", "summary": "初版用锚点右侧 12 列的暗轮廓估算盖宽，另记锚点列、轮廓底行和有效列占比。", "frame": "开发 039 · 第 228 帧", "image": "media/examples/laptop/frame.png", "width": 712, "height": 608, "groups": [{"label": "盖板", "rows": [{"name": "暗轮廓换算盖宽 d", "value": "+36.10 px", "how": "在锚点右侧 12 列分别取最下与最上暗像素的行号差。绿线标出排序后居中的两个高度 84 和 86 px。中位数 85 px 代入 1.06 × 高度 − 54 得到盖宽估计。", "index": 0, "target": [246, 318], "layer": "examples/first/open_laptop/silhouette-height.png"}, {"name": "锚点横坐标 x", "value": "144 px", "how": "从左向右累计灰度低于 201 的像素。第 6 个暗像素所在的列就是锚点。", "index": 1, "target": [178, 214], "layer": "media/examples/laptop/anchor-x.png"}, {"name": "暗轮廓底行", "value": "176 px", "how": "每列取最下方暗像素的行号。12 个底行的中间两项为 175 和 177，蓝色虚线标出中位数第 176 行。", "index": 2, "target": [278, 490], "layer": "examples/first/open_laptop/bottom-row.png"}, {"name": "有效采样列占比", "value": "12 / 12 = 1.00", "how": "采样范围是 x = 156 至 167。列中有至少一个灰度 < 201 的像素就算有效。紫色短线逐列标出有效位置。", "index": 3, "target": [250, 554], "layer": "examples/first/open_laptop/valid-columns.png"}]}]}}, "lift": {"name": "提起方块", "legend": "绿色量方块横向中点，橙色标方块底行，蓝色标横梁行，紫色标参与可见性判断的红像素。", "summary": {"test": [{"id": "000", "frames": 40, "native_shape": [84, 84, 3], "state_dimension": 4, "fps": "20", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "75711910b064"}, {"id": "001", "frames": 49, "native_shape": [84, 84, 3], "state_dimension": 4, "fps": "20", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "c0aaefe7a8f6"}, {"id": "002", "frames": 42, "native_shape": [84, 84, 3], "state_dimension": 4, "fps": "20", "max_abs_state_diff": {"measured": 0.0, "predicted": 0.0}, "media_version": "378b36c02d72"}]}, "example": {"title": "方块在哪里，夹爪离它还有多远？", "summary": "E 量方块的横向中点、可见底行和夹爪横梁的底行，同时记录是否检测到方块。读数沿用 84 × 84 原图坐标，从左上角向右数列、向下数行。", "frame": "开发 009 · 第 28 帧", "image": "media/examples/lift/frame.png", "width": 640, "height": 480, "groups": [{"label": "方块与夹爪", "rows": [{"name": "方块横向中点 x", "value": "40.5 px", "how": "轮廓中每列至少有 2 个 R−G>17 的像素才入选。取两端第 37、44 列的中点。", "index": 0, "target": [304, 414], "layer": "media/examples/lift/midpoint.png"}, {"name": "方块底行 y", "value": "48 px", "how": "第 48 行的尖角上方有 3 个相邻轮廓像素。这是满足至少 2 个支撑像素的最低一行。", "index": 1, "target": [312, 360], "layer": "media/examples/lift/bottom.png"}, {"name": "夹爪横杆底行 bar", "value": "39 px", "how": "在第 31–52 列找至少有 14 个灰色像素的行。最下方是第 39 行，有 19 个。", "index": 2, "target": [472, 216], "layer": "media/examples/lift/bar.png"}, {"name": "方块检测标记 v", "value": "1", "how": "全图共有 38 个强红像素，达到 6 个就记为 1。每个紫点代表一个计入的像素。", "index": 3, "target": [264, 264], "layer": "media/examples/lift/detected.png"}]}]}, "firstExample": {"title": "方块在哪里，夹爪离它还有多远？", "summary": "初版 E 从强红像素量出方块中点与底行，并记录夹爪横杆底行及方块检测标记。四个读数使用页首同一帧。", "frame": "开发 009 · 第 28 帧", "image": "media/examples/lift/frame.png", "width": 640, "height": 480, "groups": [{"label": "方块与夹爪", "rows": [{"name": "方块横向中点 x", "value": "39.5 px", "how": "在满足 R−G>40、R−B>22、G<135 的强红像素中，取最左第 36 列与最右第 43 列的中点。", "index": 0, "target": [288, 414], "layer": "examples/first/lift/midpoint.png"}, {"name": "方块底行 y", "value": "45 px", "how": "取强红像素的最低一行。第 45 行仍有 6 个像素达标，下方暗红尖角未通过颜色阈值。", "index": 1, "target": [312, 312], "layer": "examples/first/lift/bottom.png"}, {"name": "夹爪横杆底行 bar", "value": "39 px", "how": "在第 31–52 列找至少有 14 个灰色像素的行。最下方是第 39 行，有 19 个。", "index": 2, "target": [472, 216], "layer": "media/examples/lift/bar.png"}, {"name": "方块检测标记 v", "value": "1", "how": "全图共有 38 个强红像素，达到 6 个就记为 1。每个紫点代表一个计入的像素。", "index": 3, "target": [264, 264], "layer": "media/examples/lift/detected.png"}]}]}}};
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const laptopRuleAnchor = ['#laptop-q', '#laptop-q-origin'].includes(location.hash);
+let task = Object.hasOwn(D, params.get('task')) ? params.get('task') :
+  (laptopRuleAnchor ? 'open_laptop' : 'place_dual_shoes');
+
+function selectTask(key, startFrame = 0) {
+  task = key;
+  exampleView.setTask(D[key]);
+  for (const button of $('tasks').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.task === key));
+  }
+  $('timeline-view-toggle').textContent = D[key].name + '的迭代过程';
+  for (const list of document.querySelectorAll('[data-trace]')) {
+    list.hidden = list.dataset.trace !== key;
+    if (!list.hidden) {
+      for (const sample of list.querySelectorAll('.trace-sample')) {
+        if (sample.dataset.ready) continue;
+        const example = sample.dataset.version === 'first' ? D[key].firstExample : D[key].example;
+        createFeatureExample(sample.id + '-').setTask({name: D[key].name, example});
+        sample.dataset.ready = 'true';
+      }
+    }
+  }
+  for (const tab of document.querySelectorAll('[data-timeline-task]')) {
+    if (tab.dataset.timelineTask === key) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  video(startFrame);
+}
+
+function replayRow() {
+  return D[task].summary.test[Number($('ep').value)];
+}
+function video(startFrame=0){
+  const id=$('ep').value, t=D[task], row=t.summary.test[Number(id)], v=$('vid');
+  const media='media/'+task+'_'+id, stamp=row.media_version?'?v='+row.media_version:'';
+  v.pause();
+  $('inspect-frame').disabled=true;
+  v.onloadeddata=()=>{ $('inspect-frame').disabled=false; };
+  v.onloadedmetadata=()=>{ if(startFrame>0) seekFrame(startFrame); };
+  v.poster=media+'.jpg'+stamp;
+  v.src=media+'.mp4'+stamp;
+  $('download').href=v.src;
+  $('readout').textContent=row.frames+' 帧 · 原图 '+row.native_shape[1]+' × '+row.native_shape[0]+' · '+row.state_dimension+' 维状态 · '+(row.fps==='20'?'20':'16⅔')+' 帧/秒';
+  $('legend').textContent=t.legend+' 底部对照同一时刻 E 的实测读数和 D 从第 0 帧起的开环预测。';
+}
+function replayFps(){return replayRow().fps==='20'?20:50/3;}
+function currentFrame(){return Math.min(replayRow().frames-1,Math.floor($('vid').currentTime*replayFps()+0.00001));}
+function seekFrame(frame){const v=$('vid');if(v.readyState<1)return;v.pause();const i=Math.min(replayRow().frames-1,Math.max(0,frame));v.currentTime=(i+.15)/replayFps();}
+function inspectFrame(){
+  const v=$('vid');if(v.seeking || v.readyState<2)return;v.pause();
+  const canvas=$('frame-detail');canvas.width=v.videoWidth;canvas.height=v.videoHeight;
+  canvas.getContext('2d').drawImage(v,0,0);
+  $('frame-label').textContent=D[task].name+' · 轨迹 '+$('ep').value+' · 第 '+currentFrame()+' 帧';
+  $('frame-dialog').showModal();
+}
+function createFeatureExample(prefix = '') {
+  const $ = id => document.getElementById(prefix + id);
+  const colors = ['#007967', '#b34e23', '#3565b2', '#795395', '#9a6b08'];
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const table = $('feature-rows'), map = $('measurement-map'), photo = $('evidence-photo');
+  const groups = $('feature-groups'), layers = $('feature-layers'), wires = $('feature-wires');
+  let example, rows = [], pinned = null, preview = null, repaint = 0;
+
+  function svg(name, attributes) {
+    const node = document.createElementNS(svgNS, name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  }
+
+  function highlight() {
+    const active = preview ?? pinned;
+    rows.forEach((_, i) => {
+      const row = table.rows[i];
+      row.querySelector('button').setAttribute('aria-pressed', String(pinned === i));
+      row.classList.toggle('selected', active === i);
+      layers.children[i].classList.toggle('dim', active !== null && active !== i);
+      wires.querySelector('[data-wire="'+i+'"]')?.classList.toggle('dim', active !== null && active !== i);
+    });
+    if (active !== null) {
+      const selected = wires.querySelector('[data-wire="'+active+'"]');
+      if (selected) wires.append(selected);
+    }
+  }
+
+  function drawWires() {
+    if (!example || !rows.length) return;
+    const box = map.getBoundingClientRect(), frame = photo.getBoundingClientRect();
+    if (!box.width || !frame.width) return;
+    const stacked = getComputedStyle(map).display === 'flex';
+    wires.setAttribute('viewBox', '0 0 '+box.width+' '+box.height);
+    const defs = svg('defs', {});
+    wires.replaceChildren(defs);
+    rows.forEach((field, i) => {
+      const anchor = table.rows[i].querySelector('.wire-start').getBoundingClientRect();
+      const x = anchor.left + anchor.width / 2 - box.left;
+      const y = anchor.top + anchor.height / 2 - box.top;
+      const tx = frame.left - box.left + field.target[0] * frame.width / example.width;
+      const ty = frame.top - box.top + field.target[1] * frame.height / example.height;
+      const marker = svg('marker', {id:prefix+'arrow-'+i, viewBox:'0 0 12 10', refX:10.7, refY:5,
+        markerWidth:11, markerHeight:9, markerUnits:'userSpaceOnUse', orient:'auto'});
+      marker.append(svg('path',{d:'M1 1 L11 5 L1 9 L3.3 5 Z',fill:colors[i],stroke:'#fff','stroke-width':0.8}));
+      defs.append(marker);
+      let route;
+      if (stacked) {
+        // Keep the vertical runs in a dedicated gutter, outside all table text.
+        const lane = box.width - 30 + i*4.8;
+        route = 'M'+x+','+y+' H'+lane+' V'+ty+' H'+tx;
+      } else {
+        const gap = frame.left - box.left - x;
+        const startBend = x + Math.max(7, gap * .55);
+        const endBend = frame.left - box.left + (tx - frame.left + box.left) * .44;
+        route = 'M'+x+','+y+' C'+startBend+','+y+' '+endBend+','+ty+' '+tx+','+ty;
+      }
+      const group = svg('g', {'data-wire':i});
+      group.append(svg('path',{d:route,fill:'none',stroke:'#fff','stroke-opacity':.86,'stroke-width':3.5,'stroke-linejoin':'round'}));
+      group.append(svg('path',{d:route,fill:'none',stroke:colors[i],'stroke-width':1.65,'stroke-linejoin':'round','marker-end':'url(#'+prefix+'arrow-'+i+')'}));
+      wires.append(group);
+    });
+    highlight();
+  }
+
+  function scheduleDraw() {
+    cancelAnimationFrame(repaint);
+    repaint = requestAnimationFrame(drawWires);
+  }
+
+  function showColumnRuler(group) {
+    const ruler = group.columnRuler;
+    $('column-guide').hidden = !ruler;
+    if (!ruler) return;
+    const {left, right, center, supported} = ruler;
+    const lo = supported[0], hi = supported[supported.length - 1];
+    const span = supported.length ? hi - lo + 1 : 0;
+    $('ruler-title').textContent = group.label+'的跨度和列数为什么不同？';
+    $('ruler-left').textContent = 'x = '+left;
+    $('ruler-center').textContent = '盒心 '+center;
+    $('ruler-right').textContent = 'x = '+right;
+    const spanStrip = $('span-strip'), countStrip = $('count-strip');
+    for (const strip of [spanStrip, countStrip]) {
+      strip.replaceChildren();
+      strip.setAttribute('viewBox', left+' 0 '+(right-left+1)+' 10');
+    }
+    if (span) spanStrip.append(svg('rect', {x:lo, y:2, width:span, height:6, fill:colors[0]}));
+    for (const x of supported) {
+      countStrip.append(svg('rect', {x:x+.08, y:1, width:.84, height:8, fill:colors[2]}));
+    }
+    for (const strip of [spanStrip, countStrip]) {
+      strip.append(svg('line', {x1:center+.5, y1:0, x2:center+.5, y2:10,
+        stroke:'#273d3f', 'stroke-dasharray':'3 2', 'vector-effect':'non-scaling-stroke'}));
+    }
+    $('ruler-caption').textContent = span
+      ? '绿色横条从第 '+lo+' 列连到第 '+hi+' 列，共 '+span+' 列。逐列检查，蓝色的 '+supported.length+
+        ' 列各有至少 4 个鞋材候选像素，其间另有 '+(span-supported.length)+' 列未达标。'
+      : '这条带没有达标列，E 将跨度、偏移和列数都记为 0。';
+  }
+
+  function showRuleComparison(comparison) {
+    $('rule-guide').hidden = !comparison;
+    if (!comparison) return;
+    $('rule-title').textContent = comparison.title || '同一个 E 在不同帧如何给分？';
+    $('rule-note').textContent = comparison.note || '';
+    const frames = $('rule-frames');
+    frames.replaceChildren();
+    comparison.rows.forEach((values, i) => {
+      const card = document.createElement('section'), title = document.createElement('h4');
+      title.textContent = comparison.headers[0]+'　'+values[0];
+      card.append(title);
+      const photo = comparison.images?.[i];
+      if (photo) {
+        const img = document.createElement('img');
+        img.src = photo.src; img.alt = photo.alt;
+        card.append(img);
+      }
+      const details = document.createElement('dl');
+      values.slice(1).forEach((value, j) => {
+        const term = document.createElement('dt'), desc = document.createElement('dd');
+        term.textContent = comparison.headers[j + 1]; desc.textContent = value;
+        details.append(term, desc);
+      });
+      card.append(details);
+      frames.append(card);
+    });
+  }
+
+  function setGroup(index) {
+    for (const [n, b] of [...groups.children].entries()) b.setAttribute('aria-pressed', String(index === n));
+    const group = example.groups[index];
+    rows = group.rows;
+    if (!prefix) showColumnRuler(group);
+    pinned = preview = null;
+    layers.replaceChildren();
+    table.replaceChildren();
+    rows.forEach((field, i) => {
+      const tr = table.insertRow();
+      tr.style.setProperty('--field', colors[i]);
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'field-button';
+      button.textContent = field.name;
+      button.setAttribute('aria-label', field.name+'，'+field.value+'，突出显示对应测量');
+      heading.append(button); tr.append(heading);
+      const value = tr.insertCell(), how = tr.insertCell();
+      value.className = 'field-value'; value.textContent = field.value;
+      how.className = 'field-how'; how.textContent = field.how;
+      const anchor = document.createElement('span'); anchor.className = 'wire-start'; how.append(anchor);
+      const layer = document.createElement('img'); layer.alt = ''; layer.src = field.layer;
+      layers.append(layer);
+      tr.onclick = () => { pinned = pinned === i ? null : i; preview = null; highlight(); };
+      tr.onpointerenter = e => { if (e.pointerType === 'mouse' && pinned === null) { preview = i; highlight(); } };
+      tr.onpointerleave = () => { preview = null; highlight(); };
+    });
+    drawWires();
+    scheduleDraw();
+  }
+
+  function setTask(taskData) {
+    example = taskData.example;
+    if (!prefix) {
+      $('feature-title').textContent = example.title;
+      $('feature-summary').textContent = example.summary;
+      showRuleComparison(example.ruleComparison);
+      $('example-caption').textContent = example.frame+' · 原始 RGB 局部放大 · 读数按原图像素计算';
+    }
+    const base = $('frame-photo');
+    base.src = example.image;
+    base.alt = taskData.name+'的单帧 RGB，表中每个数值用箭头连接到对应测量依据。';
+    base.onload = scheduleDraw;
+    photo.style.aspectRatio = example.width+' / '+example.height;
+    photo.style.maxWidth = 'min(100%, '+(example.width/example.height*(prefix ? 210 : 405))+'px)';
+    groups.replaceChildren();
+    if (example.groups.length > 1) {
+      example.groups.forEach((group, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = group.label; b.onclick = () => setGroup(i);
+        groups.append(b);
+      });
+    }
+    setGroup(0);
+  }
+
+  new ResizeObserver(scheduleDraw).observe(map);
+  window.addEventListener('resize', scheduleDraw);
+  document.fonts?.ready.then(scheduleDraw);
+  return {setTask};
+}
+
+const exampleView = createFeatureExample();
+const timeline = $('iterations');
+const viewToggle = $('timeline-view-toggle');
+let fullScrollY = null;
+
+$('proposed-pipeline').addEventListener('click', event => {
+  const toggle = event.target.closest('.proposal-toggle');
+  if (!toggle) return;
+  const panel = $(toggle.getAttribute('aria-controls'));
+  panel.hidden = !panel.hidden;
+  toggle.setAttribute('aria-expanded', String(!panel.hidden));
+});
+
+function setTimelineView(overview) {
+  timeline.classList.toggle('is-overview', overview);
+  viewToggle.setAttribute('aria-pressed', String(overview));
+  viewToggle.title = overview ? '还原完整时间轴' : '缩小为半宽总览';
+  for (const toggle of timeline.querySelectorAll('.trace-toggle[aria-expanded="true"]')) {
+    const action = toggle.closest('.trace-action');
+    action.querySelector('.trace-step-title').hidden = !overview;
+    action.querySelector('.trace-task-title').hidden = overview;
+    action.querySelector('.trace-detail').hidden = overview;
+  }
+}
+
+timeline.addEventListener('click', event => {
+  const target = event.target;
+  const toggle = target.closest('.trace-toggle');
+  if (toggle) {
+    const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    const action = toggle.closest('.trace-action');
+    action.querySelector('.trace-step-title').hidden = expanded;
+    action.querySelector('.trace-task-title').hidden = !expanded;
+    action.querySelector('.trace-detail').hidden = !expanded;
+    return;
+  }
+  if (target.closest('a, details, .feature-groups, .reading-table tbody tr')) return;
+  if (!target.closest('button') && window.getSelection()?.toString()) return;
+  if (!timeline.classList.contains('is-overview')) {
+    fullScrollY = window.scrollY;
+    setTimelineView(true);
+    viewToggle.focus({preventScroll:true});
+    timeline.scrollIntoView({block:'start'});
+  } else {
+    const step = target.closest('.trace-event')?.querySelector('.trace-zoom-step');
+    setTimelineView(false);
+    (step || viewToggle).focus({preventScroll:true});
+    if (step) step.scrollIntoView({block:'center'});
+    else if (fullScrollY !== null) window.scrollTo(0, fullScrollY);
+    else timeline.scrollIntoView({block:'start'});
+  }
+});
+for (const [key, data] of Object.entries(D)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = data.name;
+  button.dataset.task = key;
+  button.onclick = () => selectTask(key);
+  $('tasks').append(button);
+}
+if (['000', '001', '002'].includes(params.get('ep'))) $('ep').value = params.get('ep');
+$('ep').onchange = () => video();
+$('next').onclick = () => seekFrame(currentFrame() + 1);
+$('back').onclick = () => seekFrame(currentFrame() - 1);
+$('inspect-frame').onclick = inspectFrame;
+$('close-frame').onclick = () => $('frame-dialog').close();
+
+if (laptopRuleAnchor) $('laptop-q').open = true;
+const initialFrame = Number(params.get('frame'));
+selectTask(task, Number.isInteger(initialFrame) ? initialFrame : 0);
+if (params.get('view') === 'overview') setTimelineView(true);
+</script>
+</body>
+</html>

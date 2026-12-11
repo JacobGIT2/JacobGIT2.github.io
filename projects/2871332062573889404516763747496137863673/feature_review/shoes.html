@@ -1,0 +1,28 @@
+<h3>从两只鞋的身份，改看盒内两行的可见宽度</h3>
+<p>先看训练录像。一只鞋从后沿掠过，落在靠镜头的一排。另一只随后进入远排。两只鞋可能外形相同，路径也会重叠。于是作者把问题定在盒子上：此刻近排、远排各有多宽的一段被可见鞋材占据？悬在盒子上方的鞋也会计入。这让同一把尺子能量整段视频，同时保留了一个限制：仅凭宽度无法判断鞋底是否已经接触盒底。<a href="../place_dual_shoes/fit2.png">训练录像抽帧</a> · <a href="../place_dual_shoes/questions.md">原始问题与尺规</a></p>
+
+<h3>E 怎样把一帧变成 15 个数</h3>
+<p>在 320 × 240 的原图中，以左上角为原点，从零计数。三个色带都取横坐标 <code>x = 115…239</code>。初版 <code>ColorEncoder.encode</code> 用 RGB 通道的原始 0–255 数值挑鞋材候选像素。满足 <code>(R−B &lt; 30 且 G &gt; 85)</code>、<code>R−G &gt; 42</code>、<code>G−R &gt; 10</code> 三项中任意一项即可入选。单独用 <code>G &lt; 55 且 R &lt; 60</code> 计暗像素。修订版先从候选里扣掉检测到的夹爪挡片。<a href="../place_dual_shoes/model.py">place_dual_shoes/model.py · ColorEncoder.encode、ShapeEncoder.paddle_mask</a></p>
+<table>
+  <thead><tr><th>原图条带（含两端）</th><th>跨度 / 中点偏移 / 支持列数 / 暗像素比例</th><th>挡片比例</th></tr></thead>
+  <tbody>
+    <tr><td>N 近排，y = 198…219</td><td>s[0] / s[1] / s[2] / s[3]</td><td>s[12]</td></tr>
+    <tr><td>F 远排，y = 164…187</td><td>s[4] / s[5] / s[6] / s[7]</td><td>s[13]</td></tr>
+    <tr><td>U 上方接近区，y = 140…163</td><td>s[8] / s[9] / s[10] / s[11]</td><td>s[14]</td></tr>
+  </tbody>
+</table>
+<p><code>support</code> 在每个条带内逐列计数。某列至少含 4 个候选像素才算一列支持。设最左、最右支持列为 L、H，跨度是 H−L+1（0–125 px），中点偏移是 (H+L)/2−177（−62 至 +62 px），支持列数是实际达标列的数量（0–125）。当中有空隙时，跨度大于列数。没有支持时，前三个数都取零。暗像素和挡片各自除以整个条带的像素数，取值 0–1。初版保留表中前 12 维，修订版追加三个挡片比例。<code>readout</code> 只取近排 s[0] 和远排 s[4]。<a href="../place_dual_shoes/model.py">support、readout 与条带顺序</a></p>
+<p><strong>逐帧回放的读法。</strong> 左侧把三条采样带框在当前 RGB 上，右侧每一列单独放大一条带。绿色括线跨过两端之间的空隙，橙线从盒心连到跨度中点，蓝刻线逐列标出达标位置。紫色与金色分别着在暗像素和估计的灰色挡片上，各以整条带为分母。空带的跨度和列数都是零，此时中点一格显示“无达标列”。<a href="shoes.py">逐帧回放实现</a> · <a href="examples/make_shoes.py">静态示例与回放共用的测量图层</a></p>
+
+<h3>第 039 段，第 142 帧，灰色挡片为什么把 42 px 拉成了 109 px？</h3>
+<p>8.52 秒时，远排右边露出鞋跟，左边的灰色挡片也通过了初版颜色筛选。初版从 x = 125 量到 233，报 109 px；从第 0 帧推到这里的 D 报 111.0 px。看上去两者只差 2 px。原图尺规读到的鞋跟跨度是 42 px，初版 E 实际多算了 67 px。作者先写下这个分歧，再去训练图像里检查挡片的形状和色值。<a href="../place_dual_shoes/case_note.md">修订前的病例记录</a> · <a href="../place_dual_shoes/rulers_039.png">039 原图尺规</a> · <a href="../place_dual_shoes/fit_paddles.png">训练集挡片实例</a></p>
+<p><code>ShapeEncoder.paddle_mask</code> 将视野放宽到 <code>x = 85…269，y = 90…224</code>，选取通道极差 ≤ 9 且 G 在 70–150 的中灰像素。用 9 行 × 4 列的核做形态学开运算，保留高 ≥ 16 px、宽 ≤ 45 px、面积 ≥ 80 px 的连通分量，再用 5 行 × 7 列的核膨胀后裁回盒子。该帧远排的挡片比例为 0.164。修订版余下 28 个支持列，最左 192、最右 233，所以绿线长 42 px，中点在 x = 212.5。修订后的 D 仍报 85.4 px：量尺已经对上鞋跟，但模型仍把穿过远排的时机预测错了。<a href="../place_dual_shoes/model.py">修订版遮挡检测</a> · <a href="../place_dual_shoes/revised_cases.json">修订后逐例预测</a> · <a href="../place_dual_shoes/independent.json">人工读数</a></p>
+
+<h3>D 怎样从示范学到下一步</h3>
+<p>用 45 段示范拟合，编号以 9 结尾的 5 段做开发验证。<code>pipeline.fit</code> 在每段均匀选 64 个起点，将相邻观测与中间命令组成 2,880 组 <code>(sᵢ = E(Iᵢ), aᵢ, sᵢ⁺ = E(Iᵢ₊₁))</code>。每条命令跨 0.060 秒，包含左右臂各六个关节的绝对目标角（弧度）和一个夹爪开度目标。两版 E 各自生成训练对并重新拟合 D。选定修订版以后，外部测试前用全部 50 段重新拟合，共 3,200 对。<a href="../pipeline.py">pipeline.py · fit、rollout</a> · <a href="../place_dual_shoes/audit.json">训练数据审计</a> · <a href="../place_dual_shoes/test/scores.json">外测重拟合记录</a></p>
+<p><code>LocalTransition</code> 储存示范样本。给定当前状态 s 和命令 a，每个状态维度按 <code>0.10 / (√维数 × max(训练极差, 0.01))</code> 缩放，每只手的七个命令分量分别乘 <code>[1, 1, 1, 0.8, 0.5, 0.075, 0.4]</code>。用拼接向量的欧氏距离检索最近 14 组。设距离为 dᵢ，第 14 邻距离为 d₁₄，<code>h = max(0.015, 0.55 d₁₄)</code>，权重 <code>wᵢ ∝ exp(−dᵢ²/(2h²))</code> 并归一化。一步预测为 <code>ŝ⁺ = clip(0.8s + Σ wᵢ(sᵢ⁺ − 0.8sᵢ))</code>。每个坐标的裁剪上下界取自训练起点与终点。0.8 是预设斜率，邻域样本决定截距。多步时只在起点读一次图，此后每条命令作用于上一步预测。<a href="../place_dual_shoes/model.py">LocalTransition.__init__、step</a></p>
+<p>以开发集 60 个时刻的人工尺规为准，近排有 60 个可读值，远排有 58 个。修订后，远排 E 的平均绝对误差从 3.84 降到 1.02 px，从第 0 帧起推的 D 从 8.87 降到 8.10 px。近排 E 则从 0.45 升到 0.77 px，D 从 3.99 升到 4.07 px。五段录像的最终姿态很相似，只看最后一帧会漏掉中途的大误差。另一个实物失败出现在训练段 031 的最后一帧：深棕鞋和纸盒颜色接近，两版都读成 0 / 0。<a href="../place_dual_shoes/first_metrics.json">初版开发指标</a> · <a href="../place_dual_shoes/revised_metrics.json">修订开发指标</a> · <a href="../place_dual_shoes/fit_end.png">训练段末帧实图</a> · <a href="../place_dual_shoes/author_notes.md">选择依据与失败案例</a></p>
+
+<h3>R 如何从 15 个数选出整张彩色照片</h3>
+<p><code>fit_decoder</code> 在开发阶段从每段均匀取 48 帧，训练集得 2,160 对状态与原图。<code>_coordinates</code> 把各带的跨度除以 95、中点偏移除以 40、支持列数除以 100，两种比例乘 3。中点还要乘 <code>min(跨度/25, 1)</code>，减少几个边缘像素对整幅照片选择的影响。<code>_compact_library</code> 在这个空间中由中央位置开始，依次选择距现有中心最远的样本，最多建 600 组。每组选一张真实训练照片，兼顾与组内外观中位数、状态中位数的距离。外观描述由整帧缩略图和盒子局部缩略图组成。最终用全部 50 段的 2,400 对数据重建照片库。<a href="../rgb_decoder/place_dual_shoes/decoder.py">rgb_decoder/place_dual_shoes/decoder.py · 拟合和检索</a> · <a href="../rgb_decoder/place_dual_shoes/fit_details.json">开发拟合</a> · <a href="../rgb_decoder/place_dual_shoes/fit.json">最终拟合</a></p>
+<p><code>ExampleDecoder.render(s)</code> 先按训练范围裁剪输入，返回与 s 最近的代表照片（原尺寸 JPEG，质量 98，4:4:4）。因此 <code>R(E(Iₜ))</code> 显示与实测盒内状态最像的照片，<code>R(ŝₜ)</code> 显示与开环预测最像的照片。相同带宽可能对应不同鞋色、趾向或盒外臂姿；照片切换时，手臂会看起来突然跳动。开发段 039 的浅色鞋曾被还原成红鞋。在三条独立测试录像的 867 帧上，整帧 RGB 通道平均绝对误差（0–255）分别为 16.46（实测状态还原）、19.37（开环状态还原）；静态训练中位图为 26.14。<a href="../rgb_decoder/place_dual_shoes/inspection-representative.jpg">开发实图与还原对照</a> · <a href="../rgb_decoder/place_dual_shoes/notes.md">对比方案与视觉检查</a> · <a href="../rgb_decoder/place_dual_shoes/test_metrics.json">三条录像的外测 RGB 指标</a></p>

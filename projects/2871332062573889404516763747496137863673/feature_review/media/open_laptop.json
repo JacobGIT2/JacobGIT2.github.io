@@ -1,0 +1,100 @@
+{
+  "task": "open_laptop",
+  "version": "revised",
+  "ed_sha256": "4e0cdc3267fc31d2b20322c2dfd3c8fe2d6eb050121855793034c6cdda500fe3",
+  "decoder_sha256": "a860776a71dcf9d5ca80ba809a23e500f4dc347532bcf5479007adb4108964e2",
+  "dev_comparison": {
+    "episode": "039",
+    "frame": 20,
+    "versions": {
+      "first": {
+        "readout": [
+          -1.529999999999994
+        ],
+        "forecast": [
+          -1.5356293494713658
+        ]
+      },
+      "revised": {
+        "readout": [
+          0.0
+        ],
+        "forecast": [
+          -0.5335082454259921
+        ]
+      }
+    }
+  },
+  "test": [
+    {
+      "id": "000",
+      "frames": 357,
+      "native_shape": [
+        240,
+        320,
+        3
+      ],
+      "state_dimension": 5,
+      "fps": "50/3",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "399997ad00f6"
+    },
+    {
+      "id": "001",
+      "frames": 268,
+      "native_shape": [
+        240,
+        320,
+        3
+      ],
+      "state_dimension": 5,
+      "fps": "50/3",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "9c402430fcd3"
+    },
+    {
+      "id": "002",
+      "frames": 386,
+      "native_shape": [
+        240,
+        320,
+        3
+      ],
+      "state_dimension": 5,
+      "fps": "50/3",
+      "max_abs_state_diff": {
+        "measured": 0.0,
+        "predicted": 0.0
+      },
+      "media_version": "ee50db8fd238"
+    }
+  ],
+  "second_dev_comparison": {
+    "episode": "019",
+    "frame": 112,
+    "versions": {
+      "first": {
+        "readout": [
+          40.34
+        ],
+        "forecast": [
+          20.234859978487346
+        ]
+      },
+      "revised": {
+        "readout": [
+          -10.946420422234112
+        ],
+        "forecast": [
+          -5.033023606993065
+        ]
+      }
+    }
+  }
+}

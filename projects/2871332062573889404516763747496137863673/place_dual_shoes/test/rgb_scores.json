@@ -1,0 +1,234 @@
+{
+  "selected": "revised",
+  "effects": [
+    "Near row visible shoe span (px)",
+    "Far row visible shoe span (px)"
+  ],
+  "scores": {
+    "1": {
+      "possible": 36,
+      "readable": [
+        36,
+        33
+      ],
+      "common": [
+        36,
+        33
+      ],
+      "first_fresh": [
+        1.6666666666666667,
+        3.1818181818181817
+      ],
+      "first_hold": [
+        1.6666666666666667,
+        2.757575757575758
+      ],
+      "first_D": [
+        2.015396289263121,
+        3.701222936944945
+      ],
+      "first_shifted": [
+        18.004575465030808,
+        10.6345457510068
+      ],
+      "revised_fresh": [
+        1.6944444444444444,
+        1.2727272727272727
+      ],
+      "revised_hold": [
+        1.6944444444444444,
+        1.3636363636363635
+      ],
+      "revised_D": [
+        1.9268952178737966,
+        2.6392736240382604
+      ],
+      "revised_shifted": [
+        18.188508807525224,
+        10.45816001136599
+      ]
+    },
+    "5": {
+      "possible": 36,
+      "readable": [
+        36,
+        33
+      ],
+      "common": [
+        36,
+        33
+      ],
+      "first_fresh": [
+        1.6666666666666667,
+        3.1818181818181817
+      ],
+      "first_hold": [
+        0.5555555555555556,
+        1.7272727272727273
+      ],
+      "first_D": [
+        2.311760017500161,
+        4.431399687718166
+      ],
+      "first_shifted": [
+        57.18915982145337,
+        31.79848688696268
+      ],
+      "revised_fresh": [
+        1.6944444444444444,
+        1.2727272727272727
+      ],
+      "revised_hold": [
+        0.5833333333333334,
+        1.7575757575757576
+      ],
+      "revised_D": [
+        2.2005023049456716,
+        4.714431166243258
+      ],
+      "revised_shifted": [
+        57.51925593645483,
+        35.04800055957833
+      ]
+    },
+    "20": {
+      "possible": 36,
+      "readable": [
+        36,
+        33
+      ],
+      "common": [
+        36,
+        33
+      ],
+      "first_fresh": [
+        1.6666666666666667,
+        3.1818181818181817
+      ],
+      "first_hold": [
+        10.472222222222221,
+        16.606060606060606
+      ],
+      "first_D": [
+        3.803526996845969,
+        5.353633834173477
+      ],
+      "first_shifted": [
+        86.00785928987328,
+        48.13104728075451
+      ],
+      "revised_fresh": [
+        1.6944444444444444,
+        1.2727272727272727
+      ],
+      "revised_hold": [
+        10.416666666666666,
+        9.515151515151516
+      ],
+      "revised_D": [
+        3.682748624007712,
+        5.331797888094744
+      ],
+      "revised_shifted": [
+        85.99657577293614,
+        52.5959094364872
+      ]
+    },
+    "from_start": {
+      "possible": 36,
+      "readable": [
+        36,
+        33
+      ],
+      "common": [
+        36,
+        33
+      ],
+      "first_fresh": [
+        1.6666666666666667,
+        3.1818181818181817
+      ],
+      "first_hold": [
+        61.80555555555556,
+        36.696969696969695
+      ],
+      "first_D": [
+        3.85374714297596,
+        5.317204810318606
+      ],
+      "first_shifted": [
+        86.80834551185762,
+        48.679944137666084
+      ],
+      "revised_fresh": [
+        1.6944444444444444,
+        1.2727272727272727
+      ],
+      "revised_hold": [
+        61.80555555555556,
+        36.696969696969695
+      ],
+      "revised_D": [
+        3.671363430035422,
+        5.2304550422031095
+      ],
+      "revised_shifted": [
+        86.73781506272331,
+        53.10029751894277
+      ],
+      "first_swapped_start": [
+        3.853747142975961,
+        5.317204810318606
+      ],
+      "revised_swapped_start": [
+        3.6713634300354223,
+        5.230455042203109
+      ]
+    },
+    "final_from_start": {
+      "possible": 3,
+      "readable": [
+        3,
+        3
+      ],
+      "common": [
+        3,
+        3
+      ],
+      "first_fresh": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "first_hold": [
+        104.66666666666667,
+        99.33333333333333
+      ],
+      "first_D": [
+        0.834970981783826,
+        1.6152556886650633
+      ],
+      "first_shifted": [
+        13.98225020375628,
+        8.132450543312197
+      ],
+      "revised_fresh": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "revised_hold": [
+        104.66666666666667,
+        99.33333333333333
+      ],
+      "revised_D": [
+        0.6453356822813608,
+        1.45770455140926
+      ],
+      "revised_shifted": [
+        11.933728389426108,
+        53.675066039114576
+      ]
+    }
+  },
+  "reference": "Approximate inclusive span (px) of shoe material across near and far bands, respectively. Used magnified RGB crops x=115..239, y=198..219 and 164..187 with tick marks, estimating which columns have at least four shoe pixels. A shoe crossing the box can contribute to both rows. Far-band extent at first entry is uncertain due to gripper overlap and is omitted. Band-edge decisions can change the span by tens of pixels.",
+  "units": "Per-effect MAE in native pixels. Common finite support for both versions, E, D, hold and shifted commands. Swapped-start averages available pairs separately."
+}

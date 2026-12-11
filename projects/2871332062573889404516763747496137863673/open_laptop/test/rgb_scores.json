@@ -1,0 +1,181 @@
+{
+  "selected": "revised",
+  "effects": [
+    "Signed lid projection normal to hinge (px, display positive)"
+  ],
+  "scores": {
+    "1": {
+      "possible": 36,
+      "readable": [
+        36
+      ],
+      "common": [
+        36
+      ],
+      "first_fresh": [
+        19.3325
+      ],
+      "first_hold": [
+        18.31555555555556
+      ],
+      "first_D": [
+        17.37430469094059
+      ],
+      "first_shifted": [
+        19.109206057136113
+      ],
+      "revised_fresh": [
+        14.516895455057494
+      ],
+      "revised_hold": [
+        16.223743976318712
+      ],
+      "revised_D": [
+        15.184562708830969
+      ],
+      "revised_shifted": [
+        16.87598391091384
+      ]
+    },
+    "5": {
+      "possible": 36,
+      "readable": [
+        36
+      ],
+      "common": [
+        36
+      ],
+      "first_fresh": [
+        19.3325
+      ],
+      "first_hold": [
+        18.93388888888889
+      ],
+      "first_D": [
+        14.55645506172539
+      ],
+      "first_shifted": [
+        23.483501832209456
+      ],
+      "revised_fresh": [
+        14.516895455057494
+      ],
+      "revised_hold": [
+        15.3590887179311
+      ],
+      "revised_D": [
+        12.15788710604599
+      ],
+      "revised_shifted": [
+        19.673834019796523
+      ]
+    },
+    "20": {
+      "possible": 36,
+      "readable": [
+        36
+      ],
+      "common": [
+        36
+      ],
+      "first_fresh": [
+        19.3325
+      ],
+      "first_hold": [
+        18.80916666666667
+      ],
+      "first_D": [
+        12.991336683337032
+      ],
+      "first_shifted": [
+        36.5601182612808
+      ],
+      "revised_fresh": [
+        14.516895455057494
+      ],
+      "revised_hold": [
+        16.571037686791705
+      ],
+      "revised_D": [
+        11.05600823983905
+      ],
+      "revised_shifted": [
+        34.612833693850035
+      ]
+    },
+    "from_start": {
+      "possible": 36,
+      "readable": [
+        36
+      ],
+      "common": [
+        36
+      ],
+      "first_fresh": [
+        19.3325
+      ],
+      "first_hold": [
+        24.96222222222222
+      ],
+      "first_D": [
+        14.401459846693383
+      ],
+      "first_shifted": [
+        43.463661375279656
+      ],
+      "revised_fresh": [
+        14.516895455057494
+      ],
+      "revised_hold": [
+        31.777850043314466
+      ],
+      "revised_D": [
+        12.583342266481225
+      ],
+      "revised_shifted": [
+        43.59730631700228
+      ],
+      "first_swapped_start": [
+        14.657837928333196
+      ],
+      "revised_swapped_start": [
+        14.90434657765301
+      ]
+    },
+    "final_from_start": {
+      "possible": 3,
+      "readable": [
+        3
+      ],
+      "common": [
+        3
+      ],
+      "first_fresh": [
+        19.069999999999997
+      ],
+      "first_hold": [
+        39.82666666666666
+      ],
+      "first_D": [
+        7.219854625690161
+      ],
+      "first_shifted": [
+        47.19629573025077
+      ],
+      "revised_fresh": [
+        24.874476131521238
+      ],
+      "revised_hold": [
+        37.43476552663359
+      ],
+      "revised_D": [
+        5.628455357778848
+      ],
+      "revised_shifted": [
+        38.6676499523883
+      ]
+    }
+  },
+  "reference": "Approximate signed perpendicular separation of hinge and lid free edge, negative on the outer face and positive when the inner face is visible. Read on 1.5x RGB with grid, using the exposed side and stationary hinge direction across views to estimate obscured edges. Several px uncertainty, especially around the edge-on transition. This is a projected width, not an angle.",
+  "units": "Per-effect MAE in native pixels. Common finite support for both versions, E, D, hold and shifted commands. Swapped-start averages available pairs separately."
+}

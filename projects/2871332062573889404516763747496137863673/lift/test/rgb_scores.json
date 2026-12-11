@@ -1,0 +1,234 @@
+{
+  "selected": "revised",
+  "effects": [
+    "Red block horizontal span midpoint (px right)",
+    "Red block lowest visible row (px down)"
+  ],
+  "scores": {
+    "1": {
+      "possible": 36,
+      "readable": [
+        36,
+        36
+      ],
+      "common": [
+        36,
+        36
+      ],
+      "first_fresh": [
+        0.2638888888888889,
+        0.2777777777777778
+      ],
+      "first_hold": [
+        0.2916666666666667,
+        0.2222222222222222
+      ],
+      "first_D": [
+        0.3160468533726125,
+        0.24052339956857358
+      ],
+      "first_shifted": [
+        0.31007616848982267,
+        0.3079587146621936
+      ],
+      "revised_fresh": [
+        0.2777777777777778,
+        0.4722222222222222
+      ],
+      "revised_hold": [
+        0.3194444444444444,
+        0.6944444444444444
+      ],
+      "revised_D": [
+        0.33791545272660134,
+        0.5273631645986947
+      ],
+      "revised_shifted": [
+        0.33435138222929495,
+        0.7016156230455708
+      ]
+    },
+    "5": {
+      "possible": 36,
+      "readable": [
+        36,
+        36
+      ],
+      "common": [
+        36,
+        36
+      ],
+      "first_fresh": [
+        0.2638888888888889,
+        0.2777777777777778
+      ],
+      "first_hold": [
+        0.3472222222222222,
+        0.8888888888888888
+      ],
+      "first_D": [
+        0.3401717382668898,
+        0.3285381084993985
+      ],
+      "first_shifted": [
+        0.4124063322629511,
+        1.2361903070245877
+      ],
+      "revised_fresh": [
+        0.2777777777777778,
+        0.4722222222222222
+      ],
+      "revised_hold": [
+        0.3888888888888889,
+        1.3888888888888888
+      ],
+      "revised_D": [
+        0.3046752112820719,
+        0.589932748533971
+      ],
+      "revised_shifted": [
+        0.4539191122802515,
+        1.6087083207717834
+      ]
+    },
+    "20": {
+      "possible": 36,
+      "readable": [
+        36,
+        36
+      ],
+      "common": [
+        36,
+        36
+      ],
+      "first_fresh": [
+        0.2638888888888889,
+        0.2777777777777778
+      ],
+      "first_hold": [
+        0.4583333333333333,
+        1.0555555555555556
+      ],
+      "first_D": [
+        0.4010963150104902,
+        0.48302601814125384
+      ],
+      "first_shifted": [
+        0.4699975458430639,
+        0.8691722469704608
+      ],
+      "revised_fresh": [
+        0.2777777777777778,
+        0.4722222222222222
+      ],
+      "revised_hold": [
+        0.4444444444444444,
+        1.3888888888888888
+      ],
+      "revised_D": [
+        0.3718490897683129,
+        0.6390242811637273
+      ],
+      "revised_shifted": [
+        0.4534034596908217,
+        1.2036243793281463
+      ]
+    },
+    "from_start": {
+      "possible": 36,
+      "readable": [
+        36,
+        36
+      ],
+      "common": [
+        36,
+        36
+      ],
+      "first_fresh": [
+        0.2638888888888889,
+        0.2777777777777778
+      ],
+      "first_hold": [
+        0.4583333333333333,
+        1.3333333333333333
+      ],
+      "first_D": [
+        0.41717964287292614,
+        0.9124788904676819
+      ],
+      "first_shifted": [
+        0.46533409973635703,
+        1.4412611314430461
+      ],
+      "revised_fresh": [
+        0.2777777777777778,
+        0.4722222222222222
+      ],
+      "revised_hold": [
+        0.2916666666666667,
+        1.1666666666666667
+      ],
+      "revised_D": [
+        0.21631261833401202,
+        0.5684095076499871
+      ],
+      "revised_shifted": [
+        0.3016598884106752,
+        1.2672982487877593
+      ],
+      "first_swapped_start": [
+        3.444206937605397,
+        3.5339122813437975
+      ],
+      "revised_swapped_start": [
+        3.4200772747146795,
+        3.1992731877645784
+      ]
+    },
+    "final_from_start": {
+      "possible": 3,
+      "readable": [
+        3,
+        3
+      ],
+      "common": [
+        3,
+        3
+      ],
+      "first_fresh": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "first_hold": [
+        1.0,
+        6.0
+      ],
+      "first_D": [
+        0.45261636683195644,
+        1.107773238430229
+      ],
+      "first_shifted": [
+        0.9897854155430394,
+        6.427557026847128
+      ],
+      "revised_fresh": [
+        0.3333333333333333,
+        0.0
+      ],
+      "revised_hold": [
+        0.8333333333333334,
+        6.333333333333333
+      ],
+      "revised_D": [
+        0.24930060031328338,
+        0.7541332922626651
+      ],
+      "revised_shifted": [
+        0.8384904334487236,
+        6.739455190477632
+      ]
+    }
+  },
+  "reference": "Horizontal center of visible red extent and lowest visible red row, origin at upper left, in 84x84 pixels. Inspected enlarged RGB, including dark red faces, with red-dominance ranges as a guide. Compression and partial occlusion give about one pixel uncertainty.",
+  "units": "Per-effect MAE in native pixels. Common finite support for both versions, E, D, hold and shifted commands. Swapped-start averages available pairs separately."
+}
