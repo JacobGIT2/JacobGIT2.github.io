@@ -19,8 +19,8 @@
     },
     {
       "path": "backend-config.json",
-      "bytes": 480,
-      "sha256": "c1a4963a8892a36d53d175271efb7ef8b316cab44b5031ef1a56fee615d01bef"
+      "bytes": 474,
+      "sha256": "1cff05103ecace6a3ef888f6f70dce8d51f6ab160aac144542fc1ff4eae0ec49"
     },
     {
       "path": "env/assets/conservative_environment.ply",
